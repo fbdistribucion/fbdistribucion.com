@@ -1,104 +1,101 @@
-document.getElementById("year").textContent = new Date().getFullYear();
+const express = require("express");
+const cors = require("cors");
+const { ImapFlow } = require("imapflow");
 
-const dropdown = document.querySelector(".dropdown");
-const dropdownButton = document.querySelector(".nav-button");
+const app = express();
+const PORT = process.env.PORT || 3000;
 
-if (dropdown && dropdownButton) {
-  dropdownButton.addEventListener("click", () => {
-    const isOpen = dropdown.classList.toggle("open");
-    dropdownButton.setAttribute("aria-expanded", String(isOpen));
+app.use(cors());
+app.use(express.json());
+
+// Todas tus cuentas registradas (la original + las 3 nuevas)
+const ACCOUNTS = {
+  "ffbdistribuciones@gmail.com": process.env.GMAIL_APP_PASSWORD || process.env.APP_PASSWORD,
+  "facundobservicios@gmail.com": process.env.PASS_FACUNDO,
+  "nahiaraservicios@gmail.com": process.env.PASS_NAHIARA,
+  "bligeguneysu0@gmail.com": process.env.PASS_BLIGE,
+};
+
+function extractVerificationCode(subject, body) {
+  const cleanBody = body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  const fullText = `${subject} ${cleanBody}`;
+
+  // 1. Prioridad alta: número de 4 a 6 dígitos junto a palabras clave de verificación
+  const keywordRegex =
+    /(?:c[oó]digo|code|verificaci[oó]n|verification|pin|otp|seguridad|security|acceso|clave|token)[^\d]{0,35}\b(\d{4,6})\b/i;
+  const keywordMatch = fullText.match(keywordRegex);
+  if (keywordMatch) return keywordMatch[1];
+
+  // 2. Prioridad media: código de 4 a 6 dígitos en el asunto
+  const subjectMatch = subject.match(/\b(\d{4,6})\b/);
+  if (subjectMatch) return subjectMatch[1];
+
+  // 3. Respaldo: primer número de 4 a 6 dígitos en el cuerpo (ignorando años 2020-2029)
+  const allMatches = cleanBody.match(/\b\d{4,6}\b/g) || [];
+  const validCode = allMatches.find((num) => !/^202[0-9]$/.test(num));
+  return validCode || null;
+}
+
+async function checkRecentCode(email, appPassword, maxAgeMinutes = 10) {
+  const client = new ImapFlow({
+    host: "imap.gmail.com",
+    port: 993,
+    secure: true,
+    auth: { user: email, pass: appPassword },
+    logger: false,
   });
-}
 
-const guidanceButton = document.getElementById("show-guidance");
-const accountEmail = document.getElementById("account-email");
-const guidance = document.getElementById("guidance");
+  await client.connect();
+  const lock = await client.getMailboxLock("INBOX");
 
-const BACKEND_URL = "https://backend-codigos-fb.onrender.com";
+  try {
+    const totalMessages = client.mailbox.exists;
+    if (totalMessages === 0) return null;
 
-let fuenteActiva = null;
+    const startSeq = Math.max(1, totalMessages - 4);
+    const messages = [];
 
-function mostrarMensaje(titulo, texto, codigo = null) {
-  guidance.hidden = false;
-  guidance.replaceChildren();
-
-  const b = document.createElement("b");
-  b.textContent = titulo;
-  guidance.appendChild(b);
-
-  if (codigo) {
-    const digitos = document.createElement("div");
-    digitos.textContent = codigo;
-    digitos.style.fontSize = "30px";
-    digitos.style.fontWeight = "800";
-    digitos.style.letterSpacing = "0.2em";
-    digitos.style.margin = "10px 0 6px";
-    digitos.style.color = "#ffffff";
-    guidance.appendChild(digitos);
-  }
-
-  if (texto) {
-    const p = document.createElement("p");
-    p.textContent = texto;
-    guidance.appendChild(p);
-  }
-}
-
-if (guidanceButton && accountEmail && guidance) {
-  guidanceButton.addEventListener("click", () => {
-    const correo = accountEmail.value.trim();
-
-    if (fuenteActiva) {
-      fuenteActiva.close();
-      fuenteActiva = null;
+    for await (const msg of client.fetch(`${startSeq}:*`, {
+      envelope: true,
+      source: true,
+    })) {
+      messages.push(msg);
     }
 
-    const textoOriginal = guidanceButton.innerHTML;
-    guidanceButton.disabled = true;
-    guidanceButton.textContent = "Esperando código...";
-    mostrarMensaje(
-      "Buscando código...",
-      "Esperando que llegue el correo a ffbdistribuciones@gmail.com. No recargues la página."
-    );
+    messages.reverse();
+    const cutoffTime = Date.now() - maxAgeMinutes * 60 * 1000;
 
-    const url = `${BACKEND_URL}/api/watch-code?email=${encodeURIComponent(correo)}`;
-    const es = new EventSource(url);
-    fuenteActiva = es;
+    for (const msg of messages) {
+      const msgDate = msg.envelope?.date ? new Date(msg.envelope.date).getTime() : 0;
+      if (msgDate && msgDate < cutoffTime) continue;
 
-    const terminar = () => {
-      es.close();
-      if (fuenteActiva === es) fuenteActiva = null;
-      guidanceButton.disabled = false;
-      guidanceButton.innerHTML = textoOriginal;
-    };
+      const subject = msg.envelope?.subject || "";
+      const rawBody = msg.source ? msg.source.toString("utf8") : "";
+      const code = extractVerificationCode(subject, rawBody);
 
-    es.addEventListener("status", (e) => {
-      const datos = JSON.parse(e.data);
-      mostrarMensaje("Esperando código...", datos.message);
-    });
+      if (code) {
+        return {
+          code,
+          subject,
+          from: msg.envelope?.from?.[0]?.address || "Desconocido",
+        };
+      }
+    }
 
-    es.addEventListener("code", (e) => {
-      const datos = JSON.parse(e.data);
-      mostrarMensaje(
-        "Código de 6 dígitos encontrado",
-        datos.subject ? `Correo: ${datos.subject}` : "Listo para usar.",
-        datos.code
-      );
-      terminar();
-    });
-
-    es.addEventListener("timeout", (e) => {
-      const datos = JSON.parse(e.data);
-      mostrarMensaje("Tiempo agotado", datos.message);
-      terminar();
-    });
-
-    es.addEventListener("error", () => {
-      mostrarMensaje(
-        "No se pudo conectar",
-        "Verificá que el servidor esté encendido y que la dirección del backend sea correcta."
-      );
-      terminar();
-    });
-  });
+    return null;
+  } finally {
+    lock.release();
+    await client.logout();
+  }
 }
+
+app.get("/", (req, res) => {
+  res.send("Backend FB Distribucion activo");
+});
+
+// Ruta en tiempo real (SSE) que usa tu página web
+app.get("/api/watch-code", async (req, res) => {
+  const email = String(req.query?.email || "").trim().toLowerCase();
+
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-
