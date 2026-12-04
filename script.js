@@ -1,101 +1,126 @@
-const express = require("express");
-const cors = require("cors");
-const { ImapFlow } = require("imapflow");
-
-const app = express();
-const PORT = process.env.PORT || 3000;
-
-app.use(cors());
-app.use(express.json());
-
-// Todas tus cuentas registradas (la original + las 3 nuevas)
-const ACCOUNTS = {
-  "ffbdistribuciones@gmail.com": process.env.GMAIL_APP_PASSWORD || process.env.APP_PASSWORD,
-  "facundobservicios@gmail.com": process.env.PASS_FACUNDO,
-  "nahiaraservicios@gmail.com": process.env.PASS_NAHIARA,
-  "bligeguneysu0@gmail.com": process.env.PASS_BLIGE,
-};
-
-function extractVerificationCode(subject, body) {
-  const cleanBody = body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
-  const fullText = `${subject} ${cleanBody}`;
-
-  // 1. Prioridad alta: número de 4 a 6 dígitos junto a palabras clave de verificación
-  const keywordRegex =
-    /(?:c[oó]digo|code|verificaci[oó]n|verification|pin|otp|seguridad|security|acceso|clave|token)[^\d]{0,35}\b(\d{4,6})\b/i;
-  const keywordMatch = fullText.match(keywordRegex);
-  if (keywordMatch) return keywordMatch[1];
-
-  // 2. Prioridad media: código de 4 a 6 dígitos en el asunto
-  const subjectMatch = subject.match(/\b(\d{4,6})\b/);
-  if (subjectMatch) return subjectMatch[1];
-
-  // 3. Respaldo: primer número de 4 a 6 dígitos en el cuerpo (ignorando años 2020-2029)
-  const allMatches = cleanBody.match(/\b\d{4,6}\b/g) || [];
-  const validCode = allMatches.find((num) => !/^202[0-9]$/.test(num));
-  return validCode || null;
-}
-
-async function checkRecentCode(email, appPassword, maxAgeMinutes = 10) {
-  const client = new ImapFlow({
-    host: "imap.gmail.com",
-    port: 993,
-    secure: true,
-    auth: { user: email, pass: appPassword },
-    logger: false,
-  });
-
-  await client.connect();
-  const lock = await client.getMailboxLock("INBOX");
-
-  try {
-    const totalMessages = client.mailbox.exists;
-    if (totalMessages === 0) return null;
-
-    const startSeq = Math.max(1, totalMessages - 4);
-    const messages = [];
-
-    for await (const msg of client.fetch(`${startSeq}:*`, {
-      envelope: true,
-      source: true,
-    })) {
-      messages.push(msg);
-    }
-
-    messages.reverse();
-    const cutoffTime = Date.now() - maxAgeMinutes * 60 * 1000;
-
-    for (const msg of messages) {
-      const msgDate = msg.envelope?.date ? new Date(msg.envelope.date).getTime() : 0;
-      if (msgDate && msgDate < cutoffTime) continue;
-
-      const subject = msg.envelope?.subject || "";
-      const rawBody = msg.source ? msg.source.toString("utf8") : "";
-      const code = extractVerificationCode(subject, rawBody);
-
-      if (code) {
-        return {
-          code,
-          subject,
-          from: msg.envelope?.from?.[0]?.address || "Desconocido",
-        };
-      }
-    }
-
-    return null;
-  } finally {
-    lock.release();
-    await client.logout();
+document.addEventListener("DOMContentLoaded", () => {
+  const yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
   }
-}
 
-app.get("/", (req, res) => {
-  res.send("Backend FB Distribucion activo");
+  const dropdown = document.querySelector(".dropdown");
+  const dropdownButton = document.querySelector(".nav-button");
+
+  if (dropdown && dropdownButton) {
+    dropdownButton.addEventListener("click", () => {
+      const isOpen = dropdown.classList.toggle("open");
+      dropdownButton.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+
+  const guidanceButton =
+    document.getElementById("show-guidance") ||
+    document.querySelector("button[type='button'], button[type='submit'], .cta-button");
+  const accountEmail =
+    document.getElementById("account-email") ||
+    document.querySelector("input[type='email'], input[type='text']");
+  const guidance =
+    document.getElementById("guidance") ||
+    document.querySelector(".guidance, #result, #resultado");
+
+  const BACKEND_URL = "https://backend-codigos-fb.onrender.com";
+  let fuenteActiva = null;
+
+  function mostrarMensaje(titulo, texto, codigo = null) {
+    if (!guidance) {
+      alert(`${titulo}${codigo ? `: ${codigo}` : ""}\n${texto || ""}`);
+      return;
+    }
+
+    guidance.hidden = false;
+    guidance.style.display = "block";
+    guidance.replaceChildren();
+
+    const b = document.createElement("b");
+    b.textContent = titulo;
+    guidance.appendChild(b);
+
+    if (codigo) {
+      const digitos = document.createElement("div");
+      digitos.textContent = codigo;
+      digitos.style.fontSize = "30px";
+      digitos.style.fontWeight = "800";
+      digitos.style.letterSpacing = "0.2em";
+      digitos.style.margin = "10px 0 6px";
+      digitos.style.color = "#ffffff";
+      guidance.appendChild(digitos);
+    }
+
+    if (texto) {
+      const p = document.createElement("p");
+      p.textContent = texto;
+      guidance.appendChild(p);
+    }
+  }
+
+  if (guidanceButton && accountEmail) {
+    guidanceButton.addEventListener("click", (e) => {
+      e.preventDefault();
+      const correo = accountEmail.value.trim().toLowerCase();
+
+      if (!correo) {
+        mostrarMensaje("Falta el correo", "Ingresá un correo válido antes de continuar.");
+        return;
+      }
+
+      if (fuenteActiva) {
+        fuenteActiva.close();
+        fuenteActiva = null;
+      }
+
+      const textoOriginal = guidanceButton.innerHTML;
+      guidanceButton.disabled = true;
+      guidanceButton.textContent = "Buscando código...";
+      mostrarMensaje(
+        "Buscando código...",
+        `Revisando ${correo}. Si el servidor estaba en reposo puede demorar hasta 50 segundos.`
+      );
+
+      const url = `${BACKEND_URL}/api/watch-code?email=${encodeURIComponent(correo)}`;
+      const es = new EventSource(url);
+      fuenteActiva = es;
+
+      const terminar = () => {
+        es.close();
+        if (fuenteActiva === es) fuenteActiva = null;
+        guidanceButton.disabled = false;
+        guidanceButton.innerHTML = textoOriginal;
+      };
+
+      es.addEventListener("status", (ev) => {
+        const datos = JSON.parse(ev.data);
+        mostrarMensaje("Esperando código...", datos.message);
+      });
+
+      es.addEventListener("code", (ev) => {
+        const datos = JSON.parse(ev.data);
+        mostrarMensaje(
+          `Código de ${datos.code.length} dígitos encontrado`,
+          datos.subject ? `Correo: ${datos.subject}` : "Listo para usar.",
+          datos.code
+        );
+        terminar();
+      });
+
+      es.addEventListener("timeout", (ev) => {
+        const datos = JSON.parse(ev.data);
+        mostrarMensaje("Aviso", datos.message);
+        terminar();
+      });
+
+      es.addEventListener("error", () => {
+        mostrarMensaje(
+          "No se pudo conectar",
+          "Verificá que el servidor esté encendido y que la dirección del backend sea correcta."
+        );
+        terminar();
+      });
+    });
+  }
 });
-
-// Ruta en tiempo real (SSE) que usa tu página web
-app.get("/api/watch-code", async (req, res) => {
-  const email = String(req.query?.email || "").trim().toLowerCase();
-
-  res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-
