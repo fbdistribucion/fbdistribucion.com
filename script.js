@@ -27,9 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const BACKEND_URL = "https://backend-codigos-fb.onrender.com";
   let fuenteActiva = null;
 
-  function mostrarMensaje(titulo, texto, codigo = null) {
+  function mostrarMensaje(titulo, texto, codigo = null, loginLink = null) {
     if (!guidance) {
-      alert(`${titulo}${codigo ? `: ${codigo}` : ""}\n${texto || ""}`);
+      alert(`${titulo}${codigo ? `: ${codigo}` : ""}${loginLink ? `\n${loginLink}` : ""}\n${texto || ""}`);
       return;
     }
 
@@ -50,6 +50,23 @@ document.addEventListener("DOMContentLoaded", () => {
       digitos.style.margin = "10px 0 6px";
       digitos.style.color = "#ffffff";
       guidance.appendChild(digitos);
+    }
+
+    if (loginLink) {
+      const link = document.createElement("a");
+      link.href = loginLink;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Abrir enlace de ingreso";
+      link.style.display = "inline-block";
+      link.style.margin = "10px 0 6px";
+      link.style.padding = "10px 14px";
+      link.style.borderRadius = "8px";
+      link.style.background = "#e11d48";
+      link.style.color = "#ffffff";
+      link.style.fontWeight = "700";
+      link.style.textDecoration = "none";
+      guidance.appendChild(link);
     }
 
     if (texto) {
@@ -85,8 +102,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const url = `${BACKEND_URL}/api/watch-code?email=${encodeURIComponent(correo)}`;
       const es = new EventSource(url);
       fuenteActiva = es;
+      let finalizado = false;
 
       const terminar = () => {
+        finalizado = true;
         es.close();
         if (fuenteActiva === es) fuenteActiva = null;
         guidanceButton.disabled = false;
@@ -95,16 +114,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
       es.addEventListener("status", (ev) => {
         const datos = JSON.parse(ev.data);
-        mostrarMensaje("Esperando código...", datos.message);
+        mostrarMensaje("Esperando...", datos.message);
       });
 
       es.addEventListener("code", (ev) => {
         const datos = JSON.parse(ev.data);
-        mostrarMensaje(
-          `Código de ${datos.code.length} dígitos encontrado`,
-          datos.subject ? `Correo: ${datos.subject}` : "Listo para usar.",
-          datos.code
-        );
+        const detalle = datos.subject ? `Correo: ${datos.subject}` : "Listo para usar.";
+
+        if (datos.loginLink && !datos.code) {
+          mostrarMensaje("Enlace de ingreso encontrado", detalle, null, datos.loginLink);
+        } else if (datos.code) {
+          mostrarMensaje(
+            `Código de ${String(datos.code).length} dígitos encontrado`,
+            detalle,
+            datos.code,
+            datos.loginLink || null
+          );
+        } else {
+          mostrarMensaje("Aviso", "Se recibió el correo pero sin código ni enlace.");
+        }
+
         terminar();
       });
 
@@ -115,6 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       es.addEventListener("error", () => {
+        if (finalizado) return;
         mostrarMensaje(
           "No se pudo conectar",
           "Verificá que el servidor esté encendido y que la dirección del backend sea correcta."
