@@ -14,11 +14,11 @@
 #service-page[hidden],
 #detail-page[hidden]{display:none!important}
 
-body{min-height:auto!important;display:block!important;background:var(--bg)!important}
+body{min-height:auto!important;display:block!important;background:var(--bg,#090909)!important;color:var(--text,#f7f7f7)!important}
 
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 /* Barra superior fija */
-header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a0b;box-shadow:0 0 0 100vmax #0a0a0b;clip-path:inset(0 -100vmax)}
+header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a0b;box-shadow:0 0 0 100vmax #0a0a0b}
 .head-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .menu-btn{border:0;background:transparent;box-shadow:none;color:#d92332;padding:8px;font:inherit;line-height:1;cursor:pointer;font-size:1.9rem}
 .nav-backdrop{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -50,7 +50,7 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 #home-main .code-panel input{width:100%;box-sizing:border-box;text-align:center}
 
 /* Vistas secundarias aisladas con fondo sólido */
-#faq-page,#terms-page,#service-page,#detail-page{background:var(--bg);position:relative;z-index:2}
+#faq-page,#terms-page,#service-page,#detail-page{background:var(--bg,#090909);position:relative;z-index:2}
 
 #faq-page{text-align:center;max-width:760px;margin:16px auto 0!important;padding:0 14px 16px!important}
 #faq-page details{background:#12151a;border:1px solid #2d3542;border-radius:12px;padding:12px 14px;margin:10px auto;text-align:left}
