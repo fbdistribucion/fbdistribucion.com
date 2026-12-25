@@ -36,6 +36,14 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .card:hover{box-shadow:0 0 18px rgba(224,182,76,.28)}
 .button{box-shadow:0 0 16px rgba(224,182,76,.25)}
 
+/* Más comprados (1 mes compartidos, sin aclarar detalles) */
+.top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:720px){.top-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.top-card{background:#15181c;border:1px solid #2d3440;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.top-card b{font-size:1rem}
+.top-price{color:#39d98a;font-weight:900;font-size:1.15rem}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+
 /* Vista separada del servicio */
 .service-page{max-width:1040px;margin:18px auto;padding:0 14px 40px}
 .service-page[hidden]{display:none}
@@ -226,20 +234,25 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 
     <!-- 1. Catálogo de servicios -->
     <section class="section" id="catalogo">
-      <p class="eyebrow">CATÁLOGO</p>
+      <p class="eyebrow">MÁS COMPRADOS</p>
+      <h2>Los más elegidos</h2>
+      <div class="top-grid" id="top-grid"></div>
+
+      <p class="eyebrow" style="margin-top:26px;">CATÁLOGO</p>
       <h2>Elegí tu servicio</h2>
       <input id="search" type="search" placeholder="Buscar un servicio..." aria-label="Buscar un servicio">
       <div class="row">
         <button class="chip cat on" type="button" data-f="todos">Todos</button>
         <button class="chip cat" type="button" data-f="ia">Inteligencia artificial</button>
+        <button class="chip cat" type="button" data-f="diseno">Diseño</button>
         <button class="chip cat" type="button" data-f="apps">Apps premium</button>
       </div>
       <div class="cards">
         <article class="card item" data-cat="ia" data-name="ChatGPT"><h3>ChatGPT</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
         <article class="card item" data-cat="ia" data-name="Claude"><h3>Claude</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
         <article class="card item" data-cat="ia" data-name="Gemini"><h3>Gemini</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
-        <article class="card item" data-cat="apps" data-name="CapCut"><h3>CapCut</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
-        <article class="card item" data-cat="apps" data-name="Canva"><h3>Canva</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="diseno apps" data-name="CapCut"><h3>CapCut</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="diseno apps" data-name="Canva"><h3>Canva</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
         <article class="card item" data-cat="apps" data-name="Microsoft Office"><h3>Microsoft Office</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
       </div>
     </section>
@@ -351,8 +364,8 @@ const SVC={
   'ChatGPT':{cat:'IA',desc:'Razonamiento, archivos, código y redacción.',badges:['🏆 #1 IA','⚡ Rápido','💻 Código PRO'],base:9000,bg:'linear-gradient(135deg,#0f766e,#10b981)'},
   'Claude':{cat:'IA',desc:'Redacción natural, contextos largos y programación.',badges:['✍️ Redacción','📚 Contexto','🛠️ Dev PRO'],base:10000,bg:'linear-gradient(135deg,#9a3412,#f97316)'},
   'Gemini':{cat:'IA',desc:'Multimodalidad, búsqueda y productividad.',badges:['🌐 Multimodal','🔎 Veloz','☁️ Google'],base:8500,bg:'linear-gradient(135deg,#1d4ed8,#7c3aed)'},
-  'CapCut':{cat:'APPS',desc:'Edición de video, plantillas y efectos.',badges:['🎬 Reels','✨ Efectos','📱 HD'],base:7000,bg:'linear-gradient(135deg,#111827,#ec4899)'},
-  'Canva':{cat:'APPS',desc:'Diseño gráfico, plantillas y kit de marca.',badges:['🎨 Diseño','🪄 PRO','📦 Marca'],base:5500,bg:'linear-gradient(135deg,#06b6d4,#6366f1)'},
+  'CapCut':{cat:'DISEÑO',desc:'Edición de video, plantillas y efectos.',badges:['🎬 Reels','✨ Efectos','📱 HD'],base:7000,bg:'linear-gradient(135deg,#111827,#ec4899)'},
+  'Canva':{cat:'DISEÑO',desc:'Diseño gráfico, plantillas y kit de marca.',badges:['🎨 Diseño','🪄 PRO','📦 Marca'],base:5500,bg:'linear-gradient(135deg,#06b6d4,#6366f1)'},
   'Microsoft Office':{cat:'APPS',desc:'Word, Excel, PowerPoint y suite laboral.',badges:['📊 Excel','📄 Docs','💼 Office'],base:7500,bg:'linear-gradient(135deg,#991b1b,#dc2626)'}
 };
 const MOD_DESC={
@@ -392,6 +405,40 @@ try{
 
 function saveCart(){
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify({items:cart,email:$('recharge-email').value.trim()}));}catch(_){}
+}
+
+function renderTopGrid(){
+  const names=Object.keys(SVC);
+  $('top-grid').innerHTML=names.map(name=>{
+    const info=SVC[name];
+    const price=Math.round(info.base/500)*500;
+    const transferPrice=Math.round(price*0.85);
+    const plan={id:`${name}|1 mes|Compartida`,name,mod:'Compartida',days:'30 días',price,transferPrice,delivery:'Entrega inmediata'};
+    return `
+      <article class="top-card">
+        <div>
+          <b>${name}</b>
+          <div class="top-price">${fmt(transferPrice)}</div>
+        </div>
+        <div class="top-actions">
+          <button class="chip" type="button" data-add="${name}">Agregar</button>
+          <button class="chip" type="button" data-open="${name}">Ver</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  $('top-grid').querySelectorAll('[data-add]').forEach(btn=>{
+    const name=btn.dataset.add;
+    const info=SVC[name];
+    const price=Math.round(info.base/500)*500;
+    const plan={id:`${name}|1 mes|Compartida`,name,mod:'Compartida',days:'30 días',price,transferPrice:Math.round(price*0.85),delivery:'Entrega inmediata'};
+    btn.onclick=()=>addCart(plan,btn);
+  });
+
+  $('top-grid').querySelectorAll('[data-open]').forEach(btn=>{
+    btn.onclick=()=>openServicePage(btn.dataset.open);
+  });
 }
 
 function closeDropdown(){
@@ -590,7 +637,8 @@ let f='todos';
 const items=[...document.querySelectorAll('.item')];
 function filter(){
   const q=$('search').value.toLowerCase();
-  items.forEach(i=>i.hidden=!((f==='todos'||i.dataset.cat===f)&&i.dataset.name.toLowerCase().includes(q)));
+  const cats=i=>i.dataset.cat.split(' ');
+  items.forEach(i=>i.hidden=!((f==='todos'||cats(i).includes(f))&&i.dataset.name.toLowerCase().includes(q)));
 }
 $('search').oninput=filter;
 document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));filter();});
@@ -606,6 +654,7 @@ const flakes=[...Array(25)].map(()=>{
 let on=true;
 $('snow').onclick=()=>{on=!on;flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos'};
 $('year').textContent=new Date().getFullYear();
+renderTopGrid();
 renderCart();
 })();
   </script>
