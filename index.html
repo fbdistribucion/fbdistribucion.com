@@ -265,10 +265,10 @@ box-sizing:border-box;
     <details><summary>¿Cómo comprar?</summary><ol><li>Seleccione su plan y agréguelo al carrito. Allí podrá revisar en detalle la modalidad elegida, la duración del servicio y el importe final antes de avanzar.</li><li>Elija el medio de pago desde el carrito según su preferencia. Dispone de distintas opciones para abonar y, en caso de optar por transferencia al alias <b>fb.digital.mp</b>, se aplica un 15% OFF sobre el total.</li><li>Envíe la confirmación del pago junto con el detalle del pedido a través de nuestro WhatsApp para que nuestro equipo valide la operación y proceda con la activación o coordinación de la entrega.</li></ol></details>
     <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> acceso compartido con otros usuarios bajo reglas de perfil y PIN. <b>Privada:</b> uso exclusivo para el cliente, sin acceso al correo principal. <b>Recargable:</b> recarga o activación aplicada sobre la cuenta del cliente. <b>Acceso Completo:</b> cuenta entregada con acceso completo desde nuestro correo.</p></details>
     <details><summary>¿Cuánto tarda la entrega?</summary><p>La mayoría de los servicios tienen <b>entrega inmediata</b> tras confirmar el pago. La modalidad <b>Recargable</b> o las gestiones manuales pueden demorar hasta <b>24 horas</b> según la verificación del proveedor.</p></details>
-    <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>En las compras realizadas a través del sitio web, los datos de acceso se entregan de forma automática una vez confirmado el pago, con excepción de la modalidad <b>Recargable</b>, que se gestiona manualmente. Si el pago se realiza por transferencia al alias <b>fb.digital.mp</b>, la entrega se coordina y envía por WhatsApp tras verificar el comprobante correspondiente. Ante cualquier consulta o inconveniente, puede comunicarse por nuestros canales de atención.</p></details>
+    <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>En las compras realizadas a través de la página web, los datos de acceso se entregan de forma automática una vez confirmado el pago, con excepción de la modalidad <b>Recargable</b>, que se gestiona manualmente. Si el pago se realiza por transferencia al alias <b>fb.digital.mp</b>, la entrega se coordina y envía por WhatsApp tras verificar el comprobante correspondiente. Ante cualquier consulta o inconveniente, puede comunicarse por nuestros canales de atención.</p></details>
     <details><summary>¿Cuándo es necesario brindar los datos de mi cuenta?</summary><p>La solicitud de credenciales (correo electrónico y contraseña, o el identificador correspondiente) aplica exclusivamente a la modalidad <b>Recargable</b>, ya que resulta indispensable para llevar a cabo la gestión en su cuenta. Al finalizar el servicio, se aconseja actualizar la clave y activar la autenticación en dos pasos como medida de seguridad. Para el resto de las modalidades, no deberá facilitar contraseñas ni códigos de verificación.</p></details>
     <div class="faq-ps">
-      <p><b>P.D.:</b> No modifiques datos de acceso, perfiles ajenos ni medios de pago en cuentas entregadas (salvo en <b>Recargable</b>), y no compartas accesos de cliente final con terceros. Incumplir estas reglas anula la garantía y puede revocar el servicio sin reembolso.</p>
+      <p><b>P.D.:</b> No modifique los datos de acceso, los perfiles ajenos ni los medios de pago en las cuentas entregadas (con excepción de la modalidad <b>Recargable</b>), y no comparta los accesos de cliente final con terceros. El incumplimiento de estas normas anula la garantía y puede derivar en la revocación del servicio sin derecho a reembolso.</p>
     </div>
   </section>
   <section class="service-page" id="service-page" hidden>
@@ -291,12 +291,11 @@ box-sizing:border-box;
           <div><small class="muted">Duración / monto</small><b id="dp-days"></b></div>
           <div><small class="muted">Precio</small><span class="detail-price-main" id="dp-price"></span><small class="muted">Por transferencia: <b id="dp-transfer"></b></small></div>
         </div>
-        <div class="inc-box"><b style="color:#39d98a">Qué ofrece</b><ul id="dp-includes"></ul></div>
-        <div class="inc-box" id="dp-mode-box"><b style="color:#f3d27a">Cómo se entrega</b><p id="dp-mod-desc" style="margin:8px 0 0"></p></div>
+        <div class="inc-box"><b style="color:#39d98a">Qué ofrece</b><p id="dp-intro" style="margin:8px 0 0;color:#cbd5e1"></p><ul id="dp-includes"></ul></div>
         <div class="detail-guarantee">
-          <b style="color:#39d98a">P.D.:</b> <span id="dp-guarantee"></span>
-          <p>En <b>FB Distribuciones</b> garantizamos la longevidad, estabilidad y correcto funcionamiento de cada servicio. Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p>
-          <p style="margin-bottom:0"><b>Para activar la garantía:</b> envianos tu comprobante de pago y el detalle del pedido por WhatsApp.</p>
+          <b style="color:#39d98a">P.D.:</b> Garantizamos el servicio y su funcionamiento durante todo el período contratado.
+          <p>En <b>FB Distribuciones</b> aseguramos la longevidad, estabilidad y correcto funcionamiento de cada servicio. Todas las entregas son inmediatas, a excepción de la modalidad <b>Recargable</b>, que puede demorar hasta <b>24 horas</b>.</p>
+          <p style="margin-bottom:0"><b>Para activar la garantía:</b> envíenos su comprobante de pago y el detalle del pedido por WhatsApp.</p>
         </div>
         <div class="alias-box"><div><small>Alias para transferencia (15% OFF)</small><br><b>fb.digital.mp</b></div><button class="chip" type="button" id="dp-copy-alias">Copiar alias</button></div>
         <button class="btn-cart" type="button" id="dp-add">Agregar al carrito</button>
@@ -415,6 +414,7 @@ box-sizing:border-box;
   </aside>
   <script src="script.js"></script>
   <script src="catalogo.js?v=2"></script>
+  <script src="descripciones.js"></script>
   <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -554,9 +554,9 @@ function openDetail(p){
   $('dp-title').textContent=p.name;$('dp-sub').textContent=`${p.tipo} · ${p.medida}`;
   $('dp-mod').textContent=p.tipo;$('dp-days').textContent=p.medida;
   $('dp-price').textContent=fmt(p.price);$('dp-transfer').textContent=fmt(p.price*0.85);
-  $('dp-includes').innerHTML=p.incluye.map(x=>`<li>${x}</li>`).join('');
-  $('dp-mode-box').hidden=!p.entrega;$('dp-mod-desc').textContent=p.entrega;
-  $('dp-guarantee').textContent=sec==='planes'||sec==='cuentas'?'Garantizamos el servicio y su funcionamiento durante todo el período contratado.':'Garantizamos el servicio y su funcionamiento: tu código o recarga llega y funciona.';
+  const info=typeof describir==='function'?describir(p,svc,sec):null;
+  $('dp-intro').hidden=!info;$('dp-intro').textContent=info?info.intro:'';
+  $('dp-includes').innerHTML=(info?info.incluye:p.incluye).map(x=>`<li>${x}</li>`).join('');
   $('dp-add').onclick=()=>{addCart(p,$('dp-add'));drawer(true);};
   $('back-to-service').textContent=`← Volver a ${svc.nombre}`;
   top0();
