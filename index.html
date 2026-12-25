@@ -6,13 +6,30 @@
   <meta name="theme-color" content="#090909">
   <meta name="description" content="FB Distribuciones: servicios digitales, orientación y atención al cliente.">
   <title>FB Distribuciones</title>
+  <link rel="icon" type="image/png" href="icono.png">
+  <link rel="apple-touch-icon" href="icono.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="FB Distribuciones">
+  <meta property="og:title" content="FB Distribuciones">
+  <meta property="og:description" content="Streaming, inteligencia artificial, música, recargas de juegos y tarjetas de regalo.">
+  <meta property="og:url" content="https://fbdistribucion.github.io/fbdistribucion.com/">
+  <meta property="og:image" content="https://fbdistribucion.github.io/fbdistribucion.com/vista-previa.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo de FB Distribuciones con cuernos de reno">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
 <style>
 /* Respetar siempre el atributo hidden en vistas secundarias */
 #terms-page[hidden],
 #faq-page[hidden],
 #service-page[hidden],
-#detail-page[hidden]{display:none!important}
+#detail-page[hidden],
+#acceso-page[hidden],
+#home-main #codigos[hidden],
+.side-nav .side-link[hidden]{display:none!important}
 body{min-height:auto!important;display:block!important;background:transparent!important}
 /* Fondo negro y rojo difuminado en toda la página */
 html{background:#090909}
@@ -36,7 +53,7 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 .side-sub a{color:#cbd5e1;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:.94rem}
 .side-group{color:#ff6b76;font-size:.76rem;font-weight:800;text-transform:uppercase;padding:12px 12px 2px}
 
-#home-main,#service-page,#detail-page,#terms-page,#faq-page{flex:none!important;width:100%}
+#home-main,#service-page,#detail-page,#terms-page,#faq-page,#acceso-page{flex:none!important;width:100%}
 
 /* Home limpio */
 #home-main .hero,
@@ -53,7 +70,7 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 #home-main .code-panel input{width:100%;box-sizing:border-box;text-align:center}
 
 /* Vistas secundarias aisladas */
-#faq-page,#terms-page,#service-page,#detail-page{background:transparent;position:relative;z-index:2}
+#faq-page,#terms-page,#service-page,#detail-page,#acceso-page{background:transparent;position:relative;z-index:2}
 
 #faq-page{text-align:center;max-width:760px;margin:16px auto 0!important;padding:0 14px 16px!important}
 #faq-page details{background:#12151a;border:1px solid #2d3542;border-radius:12px;padding:12px 14px;margin:10px auto;text-align:left}
@@ -143,6 +160,12 @@ body>footer{margin-top:auto!important}
 #faq-page details,.faq-ps{font-size:1.5rem;padding:26px 28px}
 #faq-page .chip{font-size:1.3rem}
 }
+
+/* Acceso autorizado */
+#acceso-page{text-align:center}
+#acceso-page .terms-box{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+#acceso-page .terms-box p{margin:0}
+#acceso-clave{width:100%;max-width:340px;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid #2e3440;background:#12151a;color:#fff;font:inherit;text-align:center}
 
 /* Comentario centrado mientras está vacío */
 #review-text{height:132px;resize:none;line-height:1.5}
@@ -252,11 +275,13 @@ body>footer{margin-top:auto!important}
       <button class="side-acc-btn" type="button" id="side-svc-toggle"><span>Servicios</span><span id="side-svc-arrow">▾</span></button>
       <div class="side-sub" id="side-service-menu" hidden></div>
       <a href="#oferta" class="side-link home-nav">Ofertas</a>
-      <a href="#codigos" class="side-link home-nav">Códigos</a>
+      <a href="#mas-vendidos" class="side-link home-nav">Más vendidos</a>
+      <a href="#codigos" class="side-link home-nav" id="side-codigos" hidden>Códigos</a>
       <a href="#asistencia" class="side-link home-nav">Asistencia</a>
       <button class="side-link" type="button" id="side-faq">Preguntas frecuentes</button>
       <a href="#resenas" class="side-link home-nav">Reseñas</a>
       <button class="side-link" type="button" id="side-terms">Términos y Condiciones</button>
+      <button class="side-link" type="button" id="side-acceso">Acceso autorizado</button>
       <a class="side-link" href="https://wa.me/5491178250353?text=Hola%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </aside>
@@ -315,9 +340,21 @@ body>footer{margin-top:auto!important}
     <details><summary>¿Cuánto tarda la entrega?</summary><p>La mayoría de los servicios tienen <b>entrega inmediata</b> tras confirmar el pago. La modalidad <b>Recargable</b> o las gestiones manuales pueden demorar hasta <b>24 horas</b> según la verificación del proveedor.</p></details>
     <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>En las compras realizadas a través de la página web, los datos de acceso se entregan de forma automática una vez confirmado el pago, con excepción de la modalidad <b>Recargable</b>, que se gestiona manualmente. Si el pago se realiza por transferencia al alias <b>fb.digital.mp</b>, la entrega se coordina y envía por WhatsApp tras verificar el comprobante correspondiente. Ante cualquier consulta o inconveniente, puede comunicarse por nuestros canales de atención.</p></details>
     <details><summary>¿Cuándo es necesario brindar los datos de mi cuenta?</summary><p>La solicitud de credenciales (correo electrónico y contraseña, o el identificador correspondiente) aplica exclusivamente a la modalidad <b>Recargable</b>, ya que resulta indispensable para llevar a cabo la gestión en su cuenta. Al finalizar el servicio, se aconseja actualizar la clave y activar la autenticación en dos pasos como medida de seguridad. Para el resto de las modalidades, no deberá facilitar contraseñas ni códigos de verificación.</p></details>
+    <details><summary>¿Cómo funcionan las tarjetas de regalo?</summary><p>Una tarjeta de regalo es un código digital con un saldo o un período de servicio ya pagado. Sirve para uso propio o para regalar, y no requiere cargar una tarjeta bancaria en la plataforma.</p><ol><li><b>Elija el servicio y el monto.</b> En el catálogo, filtre por <b>Tarjetas de regalo</b> y seleccione el valor que necesite.</li><li><b>Realice el pago.</b> Una vez confirmado, le enviamos el código correspondiente.</li><li><b>Canjee el código.</b> Ingréselo en la página oficial indicada en el detalle de cada tarjeta. El saldo o el tiempo se acredita en la cuenta donde lo canjee.</li></ol><p><b>Región:</b> la mayoría de las tarjetas son de Estados Unidos y solo funcionan en cuentas de esa región. Antes de comprar, revise el aviso que figura en el detalle o consúltenos por WhatsApp.</p><p><b>Importante:</b> cada código se usa una sola vez. Una vez canjeado, no se puede devolver, cambiar ni pasar a otra cuenta. No lo comparta con nadie hasta haberlo utilizado.</p></details>
     <div class="faq-ps">
       <p><b>P.D.:</b> No modifique los datos de acceso, los perfiles ajenos ni los medios de pago en las cuentas entregadas (con excepción de la modalidad <b>Recargable</b>), y no comparta los accesos de cliente final con terceros. El incumplimiento de estas normas anula la garantía y puede derivar en la revocación del servicio sin derecho a reembolso.</p>
     </div>
+    </div>
+  </section>
+  <section class="detail-page" id="acceso-page" hidden>
+    <div class="sp-topbar"><button class="chip on" type="button" id="acceso-back">← Volver al inicio</button></div>
+    <h2>Acceso autorizado</h2>
+    <div class="terms-box">
+      <p id="acceso-texto">Sección exclusiva para clientes y revendedores autorizados. Ingrese la clave que le entregamos.</p>
+      <input id="acceso-clave" type="text" inputmode="numeric" placeholder="Clave de 4 dígitos" autocomplete="off" maxlength="4">
+      <button class="button" type="button" id="acceso-entrar" style="justify-content:center">Ingresar</button>
+      <button class="chip" type="button" id="acceso-salir" hidden>Cerrar acceso</button>
+      <small class="muted" id="acceso-msg"></small>
     </div>
   </section>
   <section class="service-page" id="service-page" hidden>
@@ -372,6 +409,12 @@ body>footer{margin-top:auto!important}
   <div id="pie-navidad"></div>
 </section>
 
+<section class="section" id="mas-vendidos">
+  <p class="eyebrow">DESTACADOS</p>
+  <h2>Más vendidos</h2>
+  <div class="svc-grid" id="top-grid"></div>
+</section>
+
 <section class="section" id="catalogo">
   <p class="eyebrow">CATÁLOGO</p>
   <h2>Elegí tu servicio</h2>
@@ -388,7 +431,7 @@ body>footer{margin-top:auto!important}
   <div class="svc-grid" id="svc-grid"></div>
 </section>
 
-<section class="section code-help" id="codigos">
+<section class="section code-help" id="codigos" hidden>
   <p class="eyebrow">ORIENTACIÓN DE VERIFICACIÓN</p>
   <h2>Ayuda con códigos de verificación</h2>
   <p class="muted">Ingresá el correo asociado a tu cuenta para recibir indicaciones generales sobre dónde encontrar el mensaje de verificación.</p>
@@ -481,7 +524,7 @@ const ordenarModos=s=>[...(s.modos||[])].sort((a,b)=>ORDEN_MODOS.indexOf(a)-ORDE
 let svc=CATALOGO[0],sec='planes',plan=0,modo='Todas',cart=[],actual=[];
 
 /* Vistas aisladas (solo una visible a la vez) */
-const VISTAS=['home-main','service-page','detail-page','terms-page','faq-page'];
+const VISTAS=['home-main','service-page','detail-page','terms-page','faq-page','acceso-page'];
 function showView(id){
   VISTAS.forEach(v=>{
     const el=$(v);
@@ -555,13 +598,59 @@ const tarjetasDe=s=>{
   return valores.map(v=>{const [usd,extra]=[].concat(v);return {monto:`${moneda} ${String(usd).replace('.',',')}`+(extra?` (${extra})`:''),precio:Math.ceil(usd*(moneda==='EUR'?EURO:DOLAR)/100)*100,marca,incluye:[uso,'Código digital para canjear.',canje,region]};});
 };
 CATALOGO.forEach(s=>{s.tarjetas=tarjetasDe(s);});
+/* ===== RECARGAS DE JUEGOS =====
+   Cada paquete: [precio oficial en USD, contenido]. El precio en pesos se calcula con DOLAR.
+   El juego que no esté en esta lista no muestra recargas. */
+const HOYO=(moneda,pase)=>[[.99,`60 ${moneda}`],[4.99,`330 ${moneda}`],[14.99,`1.090 ${moneda}`],[29.99,`2.240 ${moneda}`],[49.99,`3.880 ${moneda}`],[99.99,`8.080 ${moneda}`],[4.99,pase]];
+const PACKS=[4.99,9.99,19.99,49.99,99.99].map(p=>[p,`Pack de la tienda de USD ${String(p).replace('.',',')}`]);
+const SUPERCELL=[[.99,'80 gemas'],[4.99,'500 gemas'],[9.99,'1.200 gemas'],[19.99,'2.500 gemas'],[49.99,'6.500 gemas'],[99.99,'14.000 gemas']];
+const RECARGAS_JUEGOS={
+'Roblox':[[4.99,'500 Robux'],[9.99,'1.000 Robux'],[19.99,'2.000 Robux'],[49.99,'5.250 Robux'],[99.99,'11.000 Robux'],[199.99,'24.000 Robux']],
+'Fortnite':[[8.99,'800 paVos'],[22.99,'2.400 paVos'],[36.99,'4.500 paVos'],[89.99,'12.500 paVos']],
+'Minecraft':[[9.99,'1.720 Minecoins'],[19.99,'3.500 Minecoins']],
+'Free Fire':[[.99,'100 diamantes'],[2.99,'310 diamantes'],[4.99,'520 diamantes'],[9.99,'1.060 diamantes'],[19.99,'2.180 diamantes'],[49.99,'5.600 diamantes']],
+'PUBG Mobile':[[.99,'60 UC'],[4.99,'325 UC'],[9.99,'660 UC'],[24.99,'1.800 UC'],[49.99,'3.850 UC'],[99.99,'8.100 UC']],
+'Call of Duty: Mobile':[[.99,'80 CP'],[4.99,'420 CP'],[9.99,'880 CP'],[24.99,'2.400 CP'],[49.99,'5.000 CP'],[99.99,'10.800 CP']],
+'Call of Duty':[[1.99,'200 Puntos COD'],[4.99,'500 Puntos COD'],[9.99,'1.100 Puntos COD'],[19.99,'2.400 Puntos COD'],[39.99,'5.000 Puntos COD'],[74.99,'9.500 Puntos COD'],[99.99,'13.000 Puntos COD']],
+'Valorant':[[4.99,'475 VP'],[9.99,'1.000 VP'],[19.99,'2.050 VP'],[34.99,'3.650 VP'],[49.99,'5.350 VP'],[99.99,'11.000 VP']],
+'League of Legends':[[4.99,'575 RP'],[10.99,'1.380 RP'],[21.99,'2.800 RP'],[34.99,'4.500 RP'],[49.99,'6.500 RP'],[99.99,'13.500 RP']],
+'GTA 5':[[4.99,'Tarjeta Tiburón Tigre: GTA$ 250.000'],[9.99,'Tarjeta Tiburón Toro: GTA$ 600.000'],[19.99,'Tarjeta Gran Tiburón Blanco: GTA$ 1.500.000'],[49.99,'Tarjeta Tiburón Ballena: GTA$ 4.250.000'],[99.99,'Tarjeta Megalodón: GTA$ 10.000.000']],
+'EA SPORTS FC':[[.99,'100 FC Points'],[4.99,'500 FC Points'],[9.99,'1.050 FC Points'],[14.99,'1.600 FC Points'],[24.99,'2.800 FC Points'],[49.99,'5.900 FC Points'],[99.99,'12.000 FC Points'],[149.99,'18.500 FC Points']],
+'Apex Legends':[[4.99,'500 Apex Coins'],[9.99,'1.000 Apex Coins'],[19.99,'2.150 Apex Coins'],[39.99,'4.350 Apex Coins'],[59.99,'6.700 Apex Coins'],[99.99,'11.500 Apex Coins']],
+'Genshin Impact':HOYO('Cristales Génesis','Bendición lunar (30 días)'),
+'Honkai: Star Rail':HOYO('Esquirlas Oníricas','Pase de suministros del Expreso (30 días)'),
+'Zenless Zone Zero':HOYO('Monocromos','Membresía Inter-Knot (30 días)'),
+'Wuthering Waves':HOYO('Lunitas','Suscripción de Lunitas (30 días)'),
+'Neverness to Everness':HOYO('Riftcrystal','Permiso de Riftcrystal (30 días)'),
+'Arknights: Endfield':[[1.99,'6 Origeometry'],[8.99,'26 Origeometry']],
+'Identity V':[[.99,'66 Ecos'],[2.99,'203 Ecos'],[4.99,'335 Ecos'],[9.99,'759 Ecos'],[29.99,'2.227 Ecos'],[49.99,'3.663 Ecos'],[99.99,'7.249 Ecos']],
+'Marvel Rivals':[[.99,'100 Lattice'],[4.99,'500 Lattice'],[9.99,'1.000 Lattice'],[19.99,'2.180 Lattice'],[49.99,'5.680 Lattice'],[99.99,'11.680 Lattice']],
+'Delta Force':[[.99,'60 Delta Coins'],[4.99,'320 Delta Coins'],[6.99,'460 Delta Coins'],[9.99,'750 Delta Coins'],[19.99,'1.480 Delta Coins'],[24.99,'1.980 Delta Coins'],[49.99,'3.950 Delta Coins'],[99.99,'8.100 Delta Coins']],
+'Arena Breakout':[[.99,'66 Bonos'],[4.99,'335 Bonos'],[9.99,'675 Bonos'],[24.99,'1.690 Bonos'],[49.99,'3.400 Bonos'],[99.99,'6.820 Bonos']],
+'Brawl Stars':[[1.99,'30 gemas'],[4.99,'80 gemas'],[9.99,'170 gemas'],[19.99,'360 gemas'],[49.99,'950 gemas'],[99.99,'2.000 gemas']],
+'Clash of Clans':SUPERCELL,'Clash Royale':SUPERCELL,
+'Pokémon GO':[[4.99,'600 Pokémonedas'],[9.99,'1.300 Pokémonedas'],[19.99,'2.700 Pokémonedas'],[39.99,'5.600 Pokémonedas'],[99.99,'15.500 Pokémonedas']],
+'Rise of Kingdoms':[[.99,'200 gemas'],[4.99,'1.050 gemas'],[9.99,'2.200 gemas'],[19.99,'4.600 gemas'],[49.99,'12.000 gemas'],[99.99,'25.000 gemas']],
+'Whiteout Survival':[[4.99,'499 Frost Stars'],[9.99,'999 Frost Stars'],[19.99,'1.999 Frost Stars'],[49.99,'4.999 Frost Stars'],[99.99,'9.999 Frost Stars']],
+'Last War: Survival':[[4.99,'500 diamantes'],[9.99,'1.000 diamantes'],[19.99,'2.000 diamantes'],[49.99,'5.000 diamantes'],[99.99,'10.000 diamantes']],
+'Kingshot':PACKS,'Monopoly GO':PACKS,
+'ARC Raiders':[[4.99,'500 Raider Tokens'],[9.99,'1.100 Raider Tokens'],[19.99,'2.400 Raider Tokens'],[39.99,'5.000 Raider Tokens']],
+'Helldivers 2':[[1.99,'150 Supercréditos'],[4.99,'350 Supercréditos'],[9.99,'1.000 Supercréditos'],[19.99,'2.100 Supercréditos']],
+'Diablo IV':[[1.99,'200 de platino'],[4.99,'500 de platino'],[9.99,'1.000 de platino'],[24.99,'2.800 de platino'],[49.99,'5.700 de platino'],[99.99,'11.500 de platino']],
+'Path of Exile 2':[[5,'50 puntos'],[10,'100 puntos'],[20,'200 puntos']],
+'ELDEN RING':[[39.99,'Expansión Shadow of the Erdtree']],
+'Albion Online':[[4.99,'600 de oro'],[9.99,'1.275 de oro'],[19.99,'2.625 de oro'],[99.99,'14.250 de oro'],[17.99,'Premium 1 mes']],
+'Final Fantasy XIV':[[29.99,'60 días de tiempo de juego']],
+'Old School RuneScape':[[9.99,'1 Bond (14 días de membresía)'],[14.99,'Membresía 1 mes'],[131.88,'Membresía 12 meses']]
+};
+const recargasDe=s=>RECARGAS_JUEGOS[s.nombre]?.map(([usd,nombre])=>({nombre,precio:Math.ceil(usd*DOLAR/100)*100,incluye:[`${nombre} para ${s.nombre}`,'Necesitamos tu ID o datos de la cuenta']}));
 CATALOGO.forEach(s=>{
   const juego=s.cat.includes('juegos');
   if(!juego&&!s.planes?.length)return;
   if(juego){
-    s.desc=s.tarjetas?'Cuentas, recargas y tarjetas de regalo.':'Cuentas y recargas para el juego.';
+    s.recargas=recargasDe(s);
+    s.desc=s.recargas?(s.tarjetas?'Cuentas, recargas y tarjetas de regalo.':'Cuentas y recargas para el juego.'):(s.tarjetas?'Cuentas y tarjetas de regalo.':'Cuentas del juego.');
     if(!s.cuentas?.length)s.cuentas=[{nombre:'Cuenta',precio:1000,incluye:[`Cuenta de ${s.nombre}`,'Nivel y contenido a confirmar por WhatsApp']}];
-    if(!s.recargas?.length)s.recargas=['chico','mediano','grande'].map((t,i)=>({nombre:`Recarga: paquete ${t}`,precio:(i+1)*1000,incluye:[`Recarga para ${s.nombre}`,'Cantidad exacta a confirmar por WhatsApp','Necesitamos tu ID o datos de la cuenta']}));
   }else if(!MUSICA.includes(s.nombre)){s.modos=[...ORDEN_MODOS];s.factores=null;}
 });
 
@@ -576,7 +665,11 @@ function desde(s){
 
 /* Descripciones cortas: se parten al medio en el celular para que todas ocupen dos renglones */
 const dosLineas=t=>{const e=[...t].map((c,i)=>c===' '?i:-1).filter(i=>i>0);if(t.length>34||!e.length)return t;const k=e.reduce((a,b)=>Math.abs(b-t.length/2)<Math.abs(a-t.length/2)?b:a);return t.slice(0,k)+' <br>'+t.slice(k+1);};
-$('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${dosLineas(s.desc)}</p><div class="svc-from">${desde(s)?`Desde<b>${fmt(desde(s))}</b>`:''}</div><button class="svc-btn" type="button">Ver opciones</button></article>`).join('');
+const ficha=(s,i,clase='')=>`<article class="svc-card ${clase}" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${dosLineas(s.desc)}</p><div class="svc-from">${desde(s)?`Desde<b>${fmt(desde(s))}</b>`:''}</div><button class="svc-btn" type="button">Ver opciones</button></article>`;
+$('svc-grid').innerHTML=CATALOGO.map((s,i)=>ficha(s,i,'item')).join('');
+/* Más vendidos: cambie los nombres de esta lista (deben estar escritos igual que en el catálogo) */
+const MAS_VENDIDOS=['ChatGPT','Netflix','Spotify','Disney+','Canva','Free Fire'];
+$('top-grid').innerHTML=MAS_VENDIDOS.map(n=>CATALOGO.findIndex(s=>s.nombre===n)).filter(i=>i>=0).map(i=>ficha(CATALOGO[i],i)).join('');
 const GRUPOS=[['ia','Inteligencia Artificial'],['streaming','Streaming'],['musica','Música'],['diseno','Diseño'],['juegos','Juegos'],['tarjetas','Tarjetas de regalo']];
 const SOLO_TARJETAS=['Cinemark','Ticketmaster'];
 const ORDEN=['ChatGPT','Gemini','Claude','Grok','Perplexity','DeepSeek','Midjourney','Suno','Google Veo','Runway','Kling AI','HeyGen','Adobe Firefly','Stable Diffusion','Flux AI','Ideogram','Rita AI',
@@ -603,7 +696,8 @@ $('side-service-menu').innerHTML=GRUPOS.map(([k,titulo])=>{
 }).join('');
 $('review-service').innerHTML+=CATALOGO.map(s=>`<option>${s.nombre}</option>`).join('');
 let f='todos';
-document.querySelectorAll('.svc-card button').forEach(b=>b.onclick=()=>openService(CATALOGO[b.closest('.item').dataset.i],f==='tarjetas'?'tarjetas':''));
+document.querySelectorAll('#svc-grid .svc-card button').forEach(b=>b.onclick=()=>openService(CATALOGO[b.closest('.item').dataset.i],f==='tarjetas'?'tarjetas':''));
+document.querySelectorAll('#top-grid .svc-card button').forEach(b=>b.onclick=()=>openService(CATALOGO[b.closest('.svc-card').dataset.i]));
 document.querySelectorAll('#side-service-menu a').forEach(a=>a.onclick=e=>{e.preventDefault();openService(CATALOGO[a.dataset.i]);});
 
 function openService(s,inicial){
@@ -658,7 +752,7 @@ function openDetail(p){
   top0();
 }
 
-try{const g=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(g?.items)cart=g.items.filter(x=>{const [n,k,m]=x.id.split('|');if(k!=='tarjetas')return true;const t=CATALOGO.find(s=>s.nombre===n)?.tarjetas?.find(t=>t.monto===m);if(t){x.price=t.precio;x.name=`Tarjeta ${t.marca} ${m}`;}return !!t;});if(g?.email)$('recharge-email').value=g.email;}catch(_){}
+try{const g=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(g?.items)cart=g.items.filter(x=>{const [n,k,m]=x.id.split('|');if(k!=='tarjetas'&&k!=='recargas')return true;const t=CATALOGO.find(s=>s.nombre===n)?.[k]?.find(t=>(t.nombre||t.monto)===m);if(t){x.price=t.precio;if(k==='tarjetas')x.name=`Tarjeta ${t.marca} ${m}`;}return !!t;});if(g?.email)$('recharge-email').value=g.email;}catch(_){}
 function saveCart(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({items:cart,email:$('recharge-email').value.trim()}));}catch(_){}}
 function addCart(p,btn){
   const f=cart.find(x=>x.id===p.id);
@@ -750,6 +844,30 @@ const copiar=(b,t,label)=>{navigator.clipboard?.writeText(t);b.textContent='Copi
 $('copy-summary').onclick=()=>copiar($('copy-summary'),resumen().text,'Copiar resumen del pedido');
 $('recharge-email').oninput=()=>{saveCart();renderCart();};
 $('pay-transfer').onchange=$('pay-other').onchange=renderCart;
+
+/* Acceso autorizado: una sola clave para todos. Acá se guarda cifrada; al cambiarla, la anterior deja de servir */
+const CLAVE_CIFRADA='59279341ea59fbf34025024596b670b6df2c9f80e71b9ad19aea71ba43b083fc';
+const ACCESO_KEY='fb_acceso';
+const cifrar=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const leerAcceso=()=>{try{return localStorage.getItem(ACCESO_KEY)||'';}catch(_){return '';}};
+const guardarAcceso=c=>{try{c?localStorage.setItem(ACCESO_KEY,c):localStorage.removeItem(ACCESO_KEY);}catch(_){}};
+function mostrarAcceso(ok){
+  $('codigos').hidden=$('side-codigos').hidden=!ok;
+  $('acceso-clave').hidden=$('acceso-entrar').hidden=ok;$('acceso-salir').hidden=!ok;
+  $('acceso-texto').textContent=ok?'Su acceso está activo en este dispositivo.':'Sección exclusiva para clientes y revendedores autorizados. Ingrese la clave que le entregamos.';
+}
+$('acceso-entrar').onclick=async()=>{
+  const clave=$('acceso-clave').value.trim(),msg=$('acceso-msg');
+  if(!clave){msg.textContent='Ingrese su clave.';return;}
+  if(await cifrar(clave)!==CLAVE_CIFRADA){msg.textContent='La clave no es válida.';return;}
+  guardarAcceso(CLAVE_CIFRADA);mostrarAcceso(true);$('acceso-clave').value='';msg.textContent='';
+  showView('home-main');$('codigos').scrollIntoView({behavior:'smooth'});
+};
+$('acceso-clave').onkeydown=e=>{if(e.key==='Enter')$('acceso-entrar').click();};
+$('acceso-salir').onclick=()=>{guardarAcceso('');mostrarAcceso(false);$('acceso-msg').textContent='Acceso cerrado en este dispositivo.';};
+$('side-acceso').onclick=()=>{menu(false);showView('acceso-page');top0();};
+$('acceso-back').onclick=goHome;
+mostrarAcceso(leerAcceso()===CLAVE_CIFRADA);
 
 function filtrar(){const q=$('search').value.toLowerCase();document.querySelectorAll('.item').forEach(el=>{const s=CATALOGO[el.dataset.i];el.hidden=!((f==='todos'||categorias(s).includes(f))&&s.nombre.toLowerCase().includes(q));});}
 $('search').oninput=filtrar;
