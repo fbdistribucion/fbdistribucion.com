@@ -8,6 +8,24 @@
   <title>FB DISTRIBUCION</title>
   <link rel="stylesheet" href="styles.css">
 <style>
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.menu-btn{border:1px solid #e0b64c88;background:#161920;color:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
+.menu-btn:hover{border-color:#e0b64c;box-shadow:0 0 12px rgba(224,182,76,.3)}
+
+/* Barra lateral derecha de navegación */
+.nav-backdrop{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.nav-backdrop.open{opacity:1;pointer-events:auto}
+.side-drawer{position:fixed;top:0;right:0;width:min(320px,88vw);height:100dvh;max-height:100dvh;z-index:48;background:#111318;border-left:1px solid #e0b64c;padding:18px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s ease}
+.side-drawer.open{transform:translateX(0);visibility:visible}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #2b3038}
+.side-nav{display:flex;flex-direction:column;gap:6px}
+.side-link,.side-acc-btn{width:100%;text-align:left;background:#171b22;border:1px solid #2b3038;color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
+.side-link:hover,.side-acc-btn:hover{border-color:#e0b64c;color:#f3d27a}
+.side-sub{display:flex;flex-direction:column;gap:4px;padding:4px 0 4px 10px}
+.side-sub[hidden]{display:none}
+.side-sub a{color:#cbd5e1;text-decoration:none;padding:9px 12px;border-radius:10px;border:1px solid transparent;font-size:.94rem}
+.side-sub a:hover{background:#1d222b;border-color:#e0b64c55;color:#f3d27a}
+
 .xmas{margin:16px;padding:28px 18px;border-radius:18px;text-align:center;color:#fff;border:1px solid #e0b64c;background:linear-gradient(135deg,#7a0c14,#0d3b24);box-shadow:0 0 24px rgba(224,182,76,.22)}
 .xmas h2{margin:6px 0}
 .count{display:flex;gap:10px;justify-content:center;margin:18px 0}
@@ -24,6 +42,7 @@
 .item[hidden]{display:none}
 .item button{margin-top:10px}
 details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
+.faq-ps{margin:14px 0 0;padding:12px 14px;border-left:3px solid #e0b64c;background:#15181c;border-radius:0 10px 10px 0;font-size:.9rem;line-height:1.55;color:#cbd5e1}
 #cart{position:fixed;right:16px;bottom:16px;z-index:20;background:#25d366;color:#08210f;padding:13px 18px;border-radius:99px;font-weight:700;border:0;cursor:pointer;box-shadow:0 0 20px rgba(37,211,102,.45);transition:transform .16s ease}
 #cart:active{transform:scale(.94)}
 #cart[hidden]{display:none}
@@ -111,25 +130,36 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 <body>
   <header class="topbar">
     <a class="brand" href="#" id="brand-home"><span class="brand-mark">FB</span><span>FB <b>DISTRIBUCION</b></span></a>
-    <nav>
-      <div class="dropdown" id="svc-dropdown">
-        <button class="nav-button" id="svc-toggle" type="button" aria-expanded="false" aria-controls="service-menu">Servicios <span aria-hidden="true">▾</span></button>
-        <div class="dropdown-menu" id="service-menu">
-          <a href="#servicio" data-service="ChatGPT">ChatGPT</a>
-          <a href="#servicio" data-service="Claude">Claude</a>
-          <a href="#servicio" data-service="Gemini">Gemini</a>
-          <a href="#servicio" data-service="CapCut">CapCut</a>
-          <a href="#servicio" data-service="Canva">Canva</a>
-          <a href="#servicio" data-service="Microsoft Office">Microsoft Office</a>
-        </div>
-      </div>
-      <a href="#oferta" class="home-nav">Ofertas</a>
-      <a href="#catalogo" class="home-nav">Catálogo</a>
-      <a href="#codigos" class="home-nav">Códigos</a>
-      <a href="#asistencia" class="home-nav">Asistencia</a>
-      <a href="#ayuda" class="home-nav">FAQ</a>
-    </nav>
+    <button class="menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="side-drawer">☰ Menú</button>
   </header>
+
+  <!-- BARRA LATERAL DERECHA -->
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="Menú lateral">
+    <div class="side-head">
+      <b>Navegación</b>
+      <button class="chip" type="button" id="menu-close">Cerrar ✕</button>
+    </div>
+    <nav class="side-nav">
+      <button class="side-acc-btn" type="button" id="side-svc-toggle" aria-expanded="false" aria-controls="side-service-menu">
+        <span>Servicios</span>
+        <span id="side-svc-arrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="side-sub" id="side-service-menu" hidden>
+        <a href="#servicio" data-service="ChatGPT">ChatGPT</a>
+        <a href="#servicio" data-service="Claude">Claude</a>
+        <a href="#servicio" data-service="Gemini">Gemini</a>
+        <a href="#servicio" data-service="CapCut">CapCut</a>
+        <a href="#servicio" data-service="Canva">Canva</a>
+        <a href="#servicio" data-service="Microsoft Office">Microsoft Office</a>
+      </div>
+      <a href="#oferta" class="side-link home-nav">Ofertas</a>
+      <a href="#catalogo" class="side-link home-nav">Catálogo</a>
+      <a href="#codigos" class="side-link home-nav">Códigos</a>
+      <a href="#asistencia" class="side-link home-nav">Asistencia</a>
+      <a href="#ayuda" class="side-link home-nav">FAQ</a>
+    </nav>
+  </aside>
 
   <!-- APARTADO SEPARADO DEL SERVICIO -->
   <section class="service-page" id="service-page" hidden>
@@ -295,9 +325,9 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <h2>Preguntas frecuentes</h2>
       <details><summary>¿Cómo hago un pedido?</summary><p>Agregá servicios al carrito y tocá el botón para enviarlo por WhatsApp.</p></details>
       <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> ingreso compartido con demás usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
-      <details><summary>¿Necesitan acceso a mi correo para hacer una recarga?</summary><p>Dependiendo del servicio y la modalidad que pidas (en especial en los planes <b>Recargables</b>), necesitaremos el correo asociado a tu cuenta para cumplir con la recarga. Nunca te pediremos contraseñas ni códigos de verificación por este sitio.</p></details>
       <details><summary>¿Cuánto tarda la entrega?</summary><p>Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p></details>
-      <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>No. Nunca compartas códigos de verificación ni contraseñas.</p></details>
+      <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>No. Nunca compartas códigos de verificación ni contraseñas. Cabe señalar que, según el servicio y la modalidad solicitada —en particular en los planes <b>Recargables</b>—, será necesario indicar el correo electrónico asociado a tu cuenta para procesar la recarga, sin que ello implique solicitar claves ni códigos de acceso por este medio.</p></details>
+      <p class="faq-ps"><b>P.D.:</b> En resguardo de la integridad operativa y la seguridad de las cuentas provistas, cualquier intento de modificar el correo electrónico, la contraseña, el número de teléfono, el método de pago y/o el PIN —con excepción de los planes en modalidad <b>Recargable</b>— implicará la revocación inmediata del servicio, sin derecho a reembolso.</p>
     </section>
 
     <section class="hero">
@@ -407,13 +437,24 @@ function saveCart(){
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify({items:cart,email:$('recharge-email').value.trim()}));}catch(_){}
 }
 
+function openSideMenu(){
+  $('nav-backdrop').classList.add('open');
+  $('side-drawer').classList.add('open');
+  $('menu-open').setAttribute('aria-expanded','true');
+}
+
+function closeSideMenu(){
+  $('nav-backdrop').classList.remove('open');
+  $('side-drawer').classList.remove('open');
+  $('menu-open').setAttribute('aria-expanded','false');
+}
+
 function renderTopGrid(){
   const names=Object.keys(SVC);
   $('top-grid').innerHTML=names.map(name=>{
     const info=SVC[name];
     const price=Math.round(info.base/500)*500;
     const transferPrice=Math.round(price*0.85);
-    const plan={id:`${name}|1 mes|Compartida`,name,mod:'Compartida',days:'30 días',price,transferPrice,delivery:'Entrega inmediata'};
     return `
       <article class="top-card">
         <div>
@@ -441,16 +482,8 @@ function renderTopGrid(){
   });
 }
 
-function closeDropdown(){
-  const dd=$('svc-dropdown'), btn=$('svc-toggle');
-  if(dd) dd.classList.remove('open');
-  if(btn) btn.setAttribute('aria-expanded','false');
-  const menu=$('service-menu');
-  if(menu) menu.style.display='';
-}
-
 function openServicePage(name){
-  closeDropdown();
+  closeSideMenu();
   activeSvc=name; activeMod='Todas';
   const info=SVC[name];
   $('home-main').hidden=true;
@@ -466,7 +499,7 @@ function openServicePage(name){
 }
 
 function closeServicePage(){
-  closeDropdown();
+  closeSideMenu();
   $('service-page').hidden=true;
   $('detail-page').hidden=true;
   $('home-main').hidden=false;
@@ -476,7 +509,7 @@ function openDetailPage(p){
   const info=SVC[activeSvc];
   const transferPrice=Math.round(p.price*0.85);
   const guide=MOD_GUIDE[p.mod];
-  closeDropdown();
+  closeSideMenu();
   $('home-main').hidden=true;
   $('service-page').hidden=true;
   $('detail-page').hidden=false;
@@ -598,9 +631,23 @@ function renderCart(){
   $('cart-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 }
 
-function openCart(){$('cart-backdrop').classList.add('open');$('cart-drawer').classList.add('open');}
+function openCart(){closeSideMenu();$('cart-backdrop').classList.add('open');$('cart-drawer').classList.add('open');}
 function closeCart(){$('cart-backdrop').classList.remove('open');$('cart-drawer').classList.remove('open');}
 function copyAlias(btn){navigator.clipboard?.writeText(ALIAS);btn.textContent='Copiado ✓';setTimeout(()=>btn.textContent='Copiar alias',1600);}
+
+$('menu-open').onclick=openSideMenu;
+$('menu-close').onclick=closeSideMenu;
+$('nav-backdrop').onclick=closeSideMenu;
+$('side-svc-toggle').onclick=()=>{
+  const sub=$('side-service-menu');
+  const open=sub.hidden;
+  sub.hidden=!open;
+  $('side-svc-toggle').setAttribute('aria-expanded',String(open));
+  $('side-svc-arrow').textContent=open?'▴':'▾';
+};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeSideMenu();closeCart();}
+});
 
 $('recharge-email').oninput=()=>{saveCart();renderCart();};
 $('copy-summary').onclick=()=>{
@@ -610,7 +657,7 @@ $('copy-summary').onclick=()=>{
   setTimeout(()=>$('copy-summary').textContent='Copiar resumen del pedido',1600);
 };
 
-document.querySelectorAll('#service-menu a').forEach(a=>a.onclick=e=>{
+document.querySelectorAll('#side-service-menu a').forEach(a=>a.onclick=e=>{
   e.preventDefault();
   e.stopPropagation();
   openServicePage(a.dataset.service);
