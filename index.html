@@ -3,131 +3,394 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
+  <meta name="theme-color" content="#07080d">
   <meta name="description" content="FB DISTRIBUCION: servicios digitales, orientación y atención al cliente.">
   <title>FB DISTRIBUCION</title>
-  <link rel="stylesheet" href="styles.css">
-<style>
-.xmas{margin:16px;padding:28px 18px;border-radius:18px;text-align:center;color:#fff;border:1px solid #e0b64c;background:linear-gradient(135deg,#7a0c14,#0d3b24)}
-.xmas h2{margin:6px 0}
-.count{display:flex;gap:10px;justify-content:center;margin:18px 0}
-.count div{background:#0008;border-radius:10px;padding:10px;min-width:64px}
-.count b{display:block;font-size:1.7rem}
-.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
-.chip{border:1px solid #888;background:transparent;color:inherit;border-radius:99px;padding:8px 14px;cursor:pointer;font:inherit}
-.chip.on{background:#e0b64c;border-color:#e0b64c;color:#111}
-#search{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #888;font:inherit}
-.item[hidden]{display:none}
-.item button{margin-top:10px}
-details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
-#cart{position:fixed;right:16px;bottom:16px;z-index:20;background:#25d366;color:#08210f;padding:13px 18px;border-radius:99px;font-weight:700;text-decoration:none}
-#cart[hidden]{display:none}
-.flake{position:fixed;top:-20px;z-index:15;pointer-events:none;color:#fff;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh)}}
-@media(prefers-reduced-motion:reduce){.flake{display:none}}
-</style>
+  <style>
+    :root {
+      --bg: #07080d;
+      --bg-2: #0d101a;
+      --card: #121624;
+      --card-2: #171c2e;
+      --line: rgba(255,255,255,0.11);
+      --text: #f5f7ff;
+      --muted: #a7b0ca;
+      --pink: #ff2e63;
+      --cyan: #00e5ff;
+      --violet: #9b5cff;
+      --gold: #f5c451;
+      --green: #25d366;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255,46,99,0.18), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(0,229,255,0.16), transparent 38%),
+        radial-gradient(circle at 50% 65%, rgba(155,92,255,0.14), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Luces festivas */
+    .lights {
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 12px 2px;
+      background: #05060a;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .lights span {
+      width: 9px; height: 9px; border-radius: 50%;
+      animation: blink 1.6s infinite alternate;
+    }
+    .lights span:nth-child(4n+1) { background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+    .lights span:nth-child(4n+2) { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); animation-delay: .3s; }
+    .lights span:nth-child(4n+3) { background: var(--gold); box-shadow: 0 0 10px var(--gold); animation-delay: .6s; }
+    .lights span:nth-child(4n+4) { background: var(--green); box-shadow: 0 0 10px var(--green); animation-delay: .9s; }
+    @keyframes blink { from { opacity: .35; transform: scale(.85); } to { opacity: 1; transform: scale(1.15); } }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 20px;
+      background: rgba(7,8,13,0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: .5px;
+    }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--pink), var(--violet), var(--cyan));
+      color: #07080d; font-weight: 900;
+      box-shadow: 0 0 22px rgba(0,229,255,0.45);
+    }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    nav > a, .nav-button {
+      color: var(--text); text-decoration: none; font-size: .92rem; font-weight: 600;
+      padding: 8px 13px; border-radius: 999px; border: 1px solid transparent;
+      background: transparent; cursor: pointer; font-family: inherit;
+      transition: .2s ease;
+    }
+    nav > a:hover, .nav-button:hover {
+      border-color: rgba(0,229,255,0.45);
+      background: rgba(0,229,255,0.08);
+      box-shadow: 0 0 18px rgba(0,229,255,0.18);
+    }
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 8px); left: 0; min-width: 215px;
+      display: none; flex-direction: column; padding: 8px; gap: 4px;
+      border-radius: 16px; background: #0e1322; border: 1px solid rgba(0,229,255,0.35);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.65); z-index: 60;
+    }
+    .dropdown.open .dropdown-menu { display: flex; }
+    .dropdown-menu button {
+      text-align: left; background: transparent; border: 0; color: var(--text);
+      padding: 10px 12px; border-radius: 10px; cursor: pointer; font: inherit; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .dropdown-menu button:hover { background: linear-gradient(90deg, rgba(255,46,99,0.22), rgba(0,229,255,0.2)); }
+
+    .cart-top-btn {
+      background: linear-gradient(135deg, var(--pink), #ff5c85) !important;
+      color: #fff !important; border: 0 !important;
+      box-shadow: 0 0 20px rgba(255,46,99,0.45);
+    }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 96px; }
+
+    /* Xmas banner */
+    .xmas {
+      padding: 28px 20px; border-radius: 22px; text-align: center;
+      border: 1px solid rgba(245,196,81,0.55);
+      background: linear-gradient(135deg, rgba(122,12,20,0.88), rgba(13,59,36,0.88));
+      box-shadow: 0 0 35px rgba(245,196,81,0.18);
+    }
+    .count { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px 0; }
+    .count div { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 10px 14px; min-width: 74px; }
+    .count b { display: block; font-size: 1.65rem; color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      margin-top: 22px; padding: 44px 24px; border-radius: 24px; text-align: center;
+      background: linear-gradient(160deg, rgba(23,28,46,0.9), rgba(10,13,22,0.95));
+      border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 700;
+      padding: 6px 14px; border-radius: 999px; background: rgba(0,229,255,0.12);
+      border: 1px solid rgba(0,229,255,0.4); color: var(--cyan);
+    }
+    .status span { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+    h1 { font-size: clamp(2rem, 5vw, 3.3rem); margin: 16px 0 10px; line-height: 1.08; }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--pink), var(--gold), var(--cyan));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .muted { color: var(--muted); }
+    .button {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; border: 0; cursor: pointer;
+      font-weight: 700; text-decoration: none; color: #07080d;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+      box-shadow: 0 0 24px rgba(0,229,255,0.35);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(255,46,99,0.5); }
+
+    /* Sections */
+    .section { margin-top: 44px; }
+    .eyebrow { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: 1.5px; margin: 0 0 6px; }
+    h2 { margin: 0 0 16px; font-size: clamp(1.5rem, 3vw, 2.15rem); }
+
+    /* Chips & search */
+    .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 20px; }
+    .chip {
+      border: 1px solid var(--line); background: var(--card); color: var(--text);
+      border-radius: 999px; padding: 9px 16px; cursor: pointer; font: inherit; font-weight: 600;
+      transition: .18s ease;
+    }
+    .chip:hover { border-color: var(--cyan); box-shadow: 0 0 16px rgba(0,229,255,0.22); }
+    .chip.on {
+      background: linear-gradient(90deg, var(--pink), var(--violet));
+      border-color: transparent; color: #fff; box-shadow: 0 0 20px rgba(255,46,99,0.45);
+    }
+    #search {
+      width: 100%; padding: 13px 16px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit;
+    }
+    #search:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 18px rgba(0,229,255,0.25); }
+
+    /* Cards & Store Grid */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: linear-gradient(180deg, var(--card-2), var(--card));
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow); transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(0,229,255,0.45); }
+
+    /* Vista dedicada por servicio */
+    .service-view {
+      margin-top: 26px; padding: 24px; border-radius: 24px;
+      background: linear-gradient(160deg, rgba(18,22,36,0.98), rgba(10,13,22,0.98));
+      border: 1px solid rgba(0,229,255,0.45);
+      box-shadow: 0 0 40px rgba(0,229,255,0.16), var(--shadow);
+    }
+    .service-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    }
+    .achievements { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .ach-badge {
+      font-size: .82rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      background: rgba(245,196,81,0.12); border: 1px solid rgba(245,196,81,0.45); color: var(--gold);
+    }
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 16px; }
+    .plan-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      background: #101422; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 16px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+    .plan-banner {
+      border-radius: 13px; padding: 14px; font-weight: 800; font-size: 1rem;
+      background: linear-gradient(135deg, rgba(255,46,99,0.28), rgba(155,92,255,0.28), rgba(0,229,255,0.22));
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .stock { font-size: .82rem; color: #5cf29c; font-weight: 700; }
+    .price { font-size: 1.55rem; font-weight: 900; color: #fff; }
+    .plan-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-detail {
+      width: 100%; padding: 10px 12px; border-radius: 11px; cursor: pointer; font: inherit; font-weight: 700;
+      background: rgba(155,92,255,0.22); border: 1px solid rgba(155,92,255,0.55); color: #fff;
+    }
+    .btn-add {
+      width: 100%; padding: 11px 12px; border-radius: 11px; cursor: pointer; font: inherit; font-weight: 800;
+      background: linear-gradient(90deg, var(--pink), #ff5c85); border: 0; color: #fff;
+      box-shadow: 0 0 18px rgba(255,46,99,0.35);
+    }
+
+    /* Alias box */
+    .alias-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 14px; margin: 12px 0;
+      background: rgba(0,229,255,0.09); border: 1px dashed rgba(0,229,255,0.65);
+    }
+    .alias-box code { font-size: 1.05rem; font-weight: 900; color: var(--cyan); }
+    .copy-btn {
+      padding: 7px 12px; border-radius: 9px; border: 1px solid var(--cyan);
+      background: transparent; color: var(--cyan); font-weight: 700; cursor: pointer;
+    }
+
+    /* Drawer Carrito */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 80; display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: -440px; width: min(420px, 100vw); height: 100vh;
+      background: #0d111e; border-left: 1px solid rgba(0,229,255,0.35);
+      z-index: 90; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      transition: right .25s ease; overflow-y: auto;
+    }
+    .drawer.open { right: 0; }
+    .cart-item {
+      padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 10px; align-items: center;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-controls button {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--bg-2); color: #fff; cursor: pointer; font-weight: 700;
+    }
+
+    /* Modal Detalle */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100;
+      display: none; place-items: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: min(500px, 100%); background: #101526; border: 1px solid rgba(0,229,255,0.45);
+      border-radius: 22px; padding: 24px; box-shadow: 0 25px 60px rgba(0,0,0,0.75);
+    }
+
+    /* Flotante */
+    #cart-float {
+      position: fixed; right: 18px; bottom: 18px; z-index: 50;
+      background: linear-gradient(135deg, var(--green), #16a34a); color: #05200e;
+      border: 0; padding: 14px 20px; border-radius: 999px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 0 26px rgba(37,211,102,0.5);
+    }
+    .flake { position: fixed; top: -20px; z-index: 15; pointer-events: none; color: #fff; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(110vh); } }
+    @media (prefers-reduced-motion: reduce) { .flake { display: none; } }
+
+    details { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 10px 0; background: var(--card); }
+    footer { text-align: center; padding: 36px 16px; border-top: 1px solid var(--line); color: var(--muted); }
+    .code-panel { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--card); padding: 18px; border-radius: 18px; border: 1px solid var(--line); }
+    .code-panel input { flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-2); color: #fff; }
+    .guidance { width: 100%; margin-top: 12px; padding: 14px; border-radius: 12px; background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.3); }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+      background: #11172a; color: var(--cyan); border: 1px solid var(--cyan);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: .25s ease; z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
 </head>
 <body>
+  <div class="lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">FB</span><span>FB <b>DISTRIBUCION</b></span></a>
     <nav>
-      <div class="dropdown">
-        <button class="nav-button" type="button" aria-expanded="false" aria-controls="service-menu">Servicios <span aria-hidden="true">▾</span></button>
+      <div class="dropdown" id="service-dropdown">
+        <button class="nav-button" type="button" id="service-toggle" aria-expanded="false">
+          Servicios <span aria-hidden="true">▾</span>
+        </button>
         <div class="dropdown-menu" id="service-menu">
-          <a href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20tu%20servicio%20de%20ChatGPT." target="_blank" rel="noopener">ChatGPT</a>
-          <a href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20tu%20servicio%20de%20Claude." target="_blank" rel="noopener">Claude</a>
-          <a href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20tu%20servicio%20de%20Gemini." target="_blank" rel="noopener">Gemini</a>
-          <a href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20tu%20servicio%20de%20CapCut." target="_blank" rel="noopener">CapCut</a>
-          <a href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20tu%20servicio%20de%20Canva." target="_blank" rel="noopener">Canva</a>
-          <a href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20tu%20servicio%20de%20Microsoft%20Office." target="_blank" rel="noopener">Microsoft Office</a>
+          <button type="button" data-service="ChatGPT">ChatGPT <span>→</span></button>
+          <button type="button" data-service="Claude">Claude <span>→</span></button>
+          <button type="button" data-service="Gemini">Gemini <span>→</span></button>
+          <button type="button" data-service="CapCut">CapCut <span>→</span></button>
+          <button type="button" data-service="Canva">Canva <span>→</span></button>
+          <button type="button" data-service="Microsoft Office">Microsoft Office <span>→</span></button>
         </div>
       </div>
       <a href="#oferta">Ofertas</a>
       <a href="#catalogo">Catálogo</a>
       <a href="#codigos">Códigos</a>
       <a href="#asistencia">Asistencia</a>
+      <button class="nav-button cart-top-btn" type="button" id="open-cart-top">Carrito (<span id="cart-count-top">0</span>)</button>
     </nav>
   </header>
 
   <main>
+    <!-- APARTADO DINÁMICO POR SERVICIO -->
+    <section class="service-view" id="service-view" hidden>
+      <div class="service-header">
+        <div>
+          <p class="eyebrow" id="sv-eyebrow">PLANES Y MODALIDADES</p>
+          <h2 id="sv-title" style="margin:0;">ChatGPT</h2>
+          <p class="muted" id="sv-desc" style="margin:6px 0 0;"></p>
+        </div>
+        <button class="chip" type="button" id="close-service-view">← Volver al catálogo</button>
+      </div>
+
+      <div class="achievements" id="sv-achievements"></div>
+
+      <div class="row" id="modality-filters" style="justify-content:flex-start;">
+        <button class="chip mod on" type="button" data-mod="Todas">Todas las modalidades</button>
+        <button class="chip mod" type="button" data-mod="Compartida">Compartida</button>
+        <button class="chip mod" type="button" data-mod="Privada">Privada</button>
+        <button class="chip mod" type="button" data-mod="Recargable">Recargable</button>
+        <button class="chip mod" type="button" data-mod="Acceso Completo">Acceso Completo</button>
+      </div>
+
+      <div class="plan-grid" id="plan-grid"></div>
+    </section>
+
     <section class="xmas" id="oferta">
       <p>🎄 ¡Felices fiestas te desea FB DISTRIBUCION! 🎅</p>
       <h2>Oferta de Navidad</h2>
-      <p>Consultá las promociones especiales en nuestros servicios digitales.</p>
+      <p>Promociones especiales en cuentas IA y apps premium.</p>
       <div class="count" id="count" role="timer">
-        <div><b id="d">0</b>días</div><div><b id="h">0</b>horas</div><div><b id="m">0</b>min</div><div><b id="sec">0</b>seg</div>
+        <div><b id="d">0</b>días</div>
+        <div><b id="h">0</b>horas</div>
+        <div><b id="m">0</b>min</div>
+        <div><b id="sec">0</b>seg</div>
       </div>
       <p>Válida hasta el 25 de enero de 2027.</p>
-      <a class="button" id="promo" href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quiero%20consultar%20la%20oferta%20de%20Navidad." target="_blank" rel="noopener">Ver oferta <b>→</b></a>
+      <a class="button" id="promo" href="#catalogo">Ver catálogo <b>→</b></a>
       <div class="row"><button class="chip" id="snow" type="button">Pausar efectos</button></div>
     </section>
 
     <section class="hero">
       <div class="status"><span></span> CENTRO DE SERVICIOS Y ATENCIÓN</div>
       <h1>Bienvenido a <em>FB DISTRIBUCION</em></h1>
-      <p>Un espacio profesional para conocer nuestros servicios digitales, solicitar asistencia y recibir orientación sobre los procesos de verificación de las distintas plataformas.</p>
-      <a class="button" href="#servicios-disponibles">Conocer los servicios <b>→</b></a>
-      <div class="accent-line"></div>
-    </section>
-
-    <section class="section" id="servicios-disponibles">
-      <p class="eyebrow">QUÉ OFRECEMOS</p>
-      <h2>Servicios disponibles</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="symbol">✓</div>
-          <h3>Ayuda con códigos de verificación</h3>
-          <p>Orientación para completar el código de verificación de una cuenta propia.</p>
-          <a class="text-link" href="#codigos">Solicitar orientación →</a>
-        </article>
-        <article class="card">
-          <div class="symbol">↗</div>
-          <h3>Soporte de acceso</h3>
-          <p>Orientación para resolver inconvenientes de inicio de sesión mediante los canales oficiales.</p>
-          <a class="text-link" href="#asistencia">Consultar →</a>
-        </article>
-        <article class="card">
-          <div class="symbol">✉</div>
-          <h3>Atención al cliente</h3>
-          <p>Enviá consultas sobre nuestros servicios o solicitá asistencia.</p>
-          <a class="text-link" href="#asistencia">Contactar →</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section code-help" id="codigos">
-      <p class="eyebrow">ORIENTACIÓN DE VERIFICACIÓN</p>
-      <h2>Ayuda con códigos de verificación</h2>
-      <p class="muted">Ingresá el correo asociado a tu cuenta para recibir indicaciones generales sobre dónde encontrar el mensaje de verificación.</p>
-      <div class="code-panel">
-        <label for="account-email">Correo de tu cuenta</label>
-        <input id="account-email" type="email" placeholder="fbdistribuciones@gmail.com.ar" autocomplete="email">
-        <button class="button" id="show-guidance" type="button">Ver indicaciones <b>→</b></button>
-        <p class="form-note">Ejemplo de correo: fbdistribuciones@gmail.com.ar. Es solo ilustrativo.</p>
-        <div class="guidance" id="guidance" hidden aria-live="polite">
-          <b>Cómo encontrar tu código</b>
-          <p>Solicitá el código desde la aplicación o el sitio oficial del servicio. Luego revisá la bandeja de entrada y las carpetas de spam o correo no deseado. El código se muestra únicamente en tu propio correo y debés ingresarlo directamente en el sitio oficial.</p>
-          <p class="security-note">Por seguridad, este sitio no lee correos ni muestra, almacena o comparte códigos de acceso. Nunca compartas un código de verificación con otra persona.</p>
-        </div>
-      </div>
+      <p class="muted">Elegí un servicio desde la flecha <b>Servicios ▾</b> o el catálogo para ver planes de 1, 3, 6 meses y 1 año en modalidades compartidas, privadas, recargables y de acceso completo.</p>
+      <button class="button" type="button" onclick="openServiceView('ChatGPT')">Explorar ChatGPT <b>→</b></button>
     </section>
 
     <section class="section" id="catalogo">
       <p class="eyebrow">CATÁLOGO</p>
       <h2>Elegí tu servicio</h2>
-      <input id="search" type="search" placeholder="Buscar un servicio..." aria-label="Buscar un servicio">
+      <input id="search" type="search" placeholder="Buscar un servicio (ChatGPT, Claude, Gemini, CapCut, Canva, Office)...">
       <div class="row">
         <button class="chip cat on" type="button" data-f="todos">Todos</button>
         <button class="chip cat" type="button" data-f="ia">Inteligencia artificial</button>
         <button class="chip cat" type="button" data-f="apps">Apps premium</button>
       </div>
-      <div class="cards">
-        <article class="card item" data-cat="ia" data-name="ChatGPT"><h3>ChatGPT</h3><p>Consultá planes, duración y precio.</p><button class="chip add" type="button" aria-pressed="false">Agregar al pedido</button></article>
-        <article class="card item" data-cat="ia" data-name="Claude"><h3>Claude</h3><p>Consultá planes, duración y precio.</p><button class="chip add" type="button" aria-pressed="false">Agregar al pedido</button></article>
-        <article class="card item" data-cat="ia" data-name="Gemini"><h3>Gemini</h3><p>Consultá planes, duración y precio.</p><button class="chip add" type="button" aria-pressed="false">Agregar al pedido</button></article>
-        <article class="card item" data-cat="apps" data-name="CapCut"><h3>CapCut</h3><p>Consultá planes, duración y precio.</p><button class="chip add" type="button" aria-pressed="false">Agregar al pedido</button></article>
-        <article class="card item" data-cat="apps" data-name="Canva"><h3>Canva</h3><p>Consultá planes, duración y precio.</p><button class="chip add" type="button" aria-pressed="false">Agregar al pedido</button></article>
-        <article class="card item" data-cat="apps" data-name="Microsoft Office"><h3>Microsoft Office</h3><p>Consultá planes, duración y precio.</p><button class="chip add" type="button" aria-pressed="false">Agregar al pedido</button></article>
+      <div class="cards" id="catalog-cards"></div>
+    </section>
+
+    <section class="section" id="codigos">
+      <p class="eyebrow">ORIENTACIÓN DE VERIFICACIÓN</p>
+      <h2>Ayuda con códigos de verificación</h2>
+      <div class="code-panel">
+        <input id="account-email" type="email" placeholder="fbdistribuciones@gmail.com.ar" autocomplete="email">
+        <button class="button" id="show-guidance" type="button">Ver indicaciones <b>→</b></button>
+        <div class="guidance" id="guidance" hidden>
+          <b>Cómo encontrar tu código</b>
+          <p class="muted" style="margin:6px 0 0;">Solicitá el código desde la app oficial y revisá bandeja de entrada o spam. Nunca compartas códigos de verificación con terceros.</p>
+        </div>
       </div>
     </section>
 
@@ -135,89 +398,399 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <p class="eyebrow">CÓMO COMPRAR</p>
       <h2>En tres pasos</h2>
       <div class="cards">
-        <article class="card"><div class="symbol">1</div><h3>Elegí</h3><p>Agregá los servicios que te interesan a tu pedido.</p></article>
-        <article class="card"><div class="symbol">2</div><h3>Consultá</h3><p>Envianos el pedido por WhatsApp y confirmá precio y condiciones.</p></article>
-        <article class="card"><div class="symbol">3</div><h3>Pagá</h3><p>Usá el medio de pago acordado y enviá el comprobante.</p></article>
+        <article class="card"><h3>1. Elegí</h3><p class="muted">Entrá al servicio, elegí duración y modalidad, y agregá al carrito.</p></article>
+        <article class="card"><h3>2. Transferí</h3><p class="muted">Transferí el total al alias <b>fb.digital.mp</b> desde el carrito.</p></article>
+        <article class="card"><h3>3. Confirmá</h3><p class="muted">Enviá el pedido y comprobante por WhatsApp.</p></article>
       </div>
     </section>
 
     <section class="section" id="ayuda">
       <p class="eyebrow">CENTRO DE AYUDA</p>
       <h2>Preguntas frecuentes</h2>
-      <details><summary>¿Cómo hago un pedido?</summary><p>Agregá servicios y tocá el botón verde para enviarlo por WhatsApp.</p></details>
-      <details><summary>¿Cuánto cuesta cada servicio?</summary><p>Consultanos por WhatsApp para recibir el precio actualizado.</p></details>
-      <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>No. Nunca compartas códigos de verificación ni contraseñas.</p></details>
+      <details><summary>¿Qué significa cada modalidad?</summary><p class="muted"><b>Compartida:</b> ingreso compartido con otros usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> se recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
+      <details><summary>¿Cuál es el alias de pago?</summary><p class="muted">El alias oficial es <b>fb.digital.mp</b>.</p></details>
     </section>
 
-    <section class="section request" id="asistencia">
-      <div>
-        <p class="eyebrow">CONTACTO</p>
-        <h2>Solicitar asistencia</h2>
-        <div class="notice"><b>Atención al cliente:</b> este espacio está destinado exclusivamente a consultas y solicitudes de asistencia. Para comunicarte con nuestro equipo, utilizá el botón de WhatsApp.</div>
-      </div>
-      <div class="form contact-whatsapp">
-        <p class="muted">Podés comunicarte directamente con nuestro equipo de atención al cliente mediante WhatsApp. Se abrirá una conversación con un mensaje preparado.</p>
-        <a class="button" href="https://wa.me/5493585133408?text=Hola%2C%20me%20comunico%20con%20FB%20DISTRIBUCION%20para%20solicitar%20atenci%C3%B3n%20al%20cliente.%20Quisiera%20realizar%20una%20consulta%20y%20recibir%20asistencia.%20Muchas%20gracias." target="_blank" rel="noopener">Contactar atención al cliente <b>→</b></a>
-        <p class="form-note">WhatsApp de atención al cliente: +54 9 358 513-3408.</p>
+    <section class="section" id="asistencia">
+      <p class="eyebrow">CONTACTO</p>
+      <h2>Solicitar asistencia</h2>
+      <div class="card">
+        <p class="muted">Atención al cliente por WhatsApp (+54 9 358 513-3408).</p>
+        <a class="button" href="https://wa.me/5493585133408?text=Hola%2C%20me%20comunico%20con%20FB%20DISTRIBUCION." target="_blank" rel="noopener">Contactar atención al cliente <b>→</b></a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="brand footer-brand"><span class="brand-mark">FB</span><span>FB <b>DISTRIBUCION</b></span></div>
-    <p>© <span id="year"></span> FB DISTRIBUCION. Todos los derechos reservados.</p>
-    <small>Sitio independiente; no está afiliado a OpenAI ni a los servicios mencionados.</small>
+    <p>© <span id="year"></span> FB DISTRIBUCION. Sitio independiente; no afiliado a las marcas mencionadas.</p>
   </footer>
 
-  <a id="cart" target="_blank" rel="noopener" hidden></a>
-  <script src="script.js"></script>
+  <!-- Botón flotante carrito -->
+  <button id="cart-float" type="button">🛒 Carrito (<span id="cart-count-float">0</span>)</button>
+
+  <!-- Drawer Carrito -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Carrito de compras">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;">Tu carrito</h3>
+      <button class="chip" type="button" id="close-drawer">Cerrar ✕</button>
+    </div>
+
+    <div class="alias-box">
+      <div>
+        <small class="muted">Alias de pago Mercado Pago</small><br>
+        <code id="alias-code">fb.digital.mp</code>
+      </div>
+      <button class="copy-btn" type="button" id="copy-alias">Copiar alias</button>
+    </div>
+
+    <div id="cart-items" style="display:flex;flex-direction:column;gap:10px;flex:1;"></div>
+
+    <div style="border-top:1px solid var(--line);padding-top:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:1.15rem;font-weight:800;margin-bottom:10px;">
+        <span>Total</span>
+        <span id="cart-total">$0</span>
+      </div>
+      <a class="button" id="whatsapp-checkout" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
+        Enviar pedido por WhatsApp →
+      </a>
+    </div>
+  </aside>
+
+  <!-- Modal Detalle -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
+        <div>
+          <p class="eyebrow" id="m-service">SERVICIO</p>
+          <h3 id="m-title" style="margin:0;"></h3>
+        </div>
+        <button class="chip" type="button" id="close-modal">✕</button>
+      </div>
+      <p class="muted" id="m-desc"></p>
+      <div class="alias-box">
+        <div>
+          <small class="muted">Pagá con alias</small><br>
+          <code>fb.digital.mp</code>
+        </div>
+        <span class="stock" id="m-price"></span>
+      </div>
+      <button class="btn-add" type="button" id="m-add">Agregar al carrito</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
-(()=>{
-const $=id=>document.getElementById(id);
-const end=new Date('2027-01-25T23:59:59-03:00');
-function tick(){
-  const t=Math.max(0,end-Date.now()), v={d:t/864e5,h:t/36e5%24,m:t/6e4%60,sec:t/1e3%60};
-  for(const k in v) $(k).textContent=Math.floor(v[k]);
-  if(!t){$('count').textContent='La oferta finalizó';$('promo').hidden=true;clearInterval(timer)}
-}
-const timer=setInterval(tick,1000);tick();
+    const ALIAS = 'fb.digital.mp';
+    const WA_NUMBER = '5491178250353';
 
-let f='todos';
-const items=[...document.querySelectorAll('.item')];
-function filter(){
-  const q=$('search').value.toLowerCase();
-  items.forEach(i=>i.hidden=!((f==='todos'||i.dataset.cat===f)&&i.dataset.name.toLowerCase().includes(q)));
-}
-$('search').oninput=filter;
-document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{
-  f=b.dataset.f;
-  document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));
-  filter();
-});
+    const MODALITY_INFO = {
+      'Compartida': 'Ingreso a una cuenta compartida con demás usuarios.',
+      'Privada': 'Cuenta exclusivamente para vos, sin acceso al correo.',
+      'Recargable': 'Se recarga el servicio en tu correo y hacés lo que quieras.',
+      'Acceso Completo': 'Acceso completo con nuestro correo.'
+    };
 
-const cart=new Set();
-document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{
-  const n=b.closest('.item').dataset.name;
-  cart.has(n)?cart.delete(n):cart.add(n);
-  b.classList.toggle('on',cart.has(n));
-  b.setAttribute('aria-pressed',cart.has(n));
-  b.textContent=cart.has(n)?'Quitar del pedido':'Agregar al pedido';
-  $('cart').hidden=!cart.size;
-  $('cart').textContent='🛒 Enviar pedido ('+cart.size+')';
-  $('cart').href='https://wa.me/5491178250353?text='+encodeURIComponent('Hola Facundo, quiero consultar por: '+[...cart].join(', '));
-});
+    const SERVICES = {
+      'ChatGPT': {
+        cat: 'ia',
+        desc: 'Razonamiento avanzado, análisis de archivos, código y generación de ideas.',
+        achievements: ['🏆 #1 en asistencia general', '⚡ Respuestas ultrarrápidas', '💻 Código y análisis PRO'],
+        base: 10000
+      },
+      'Claude': {
+        cat: 'ia',
+        desc: 'Redacción natural, contextos largos y programación de alta precisión.',
+        achievements: ['✍️ Redacción de nivel humano', '📚 Contexto extenso', '🛠️ Ideal para devs'],
+        base: 11000
+      },
+      'Gemini': {
+        cat: 'ia',
+        desc: 'Integración multimodal, investigación rápida y productividad.',
+        achievements: ['🌐 Multimodal nativo', '🔎 Investigación veloz', '☁️ Ecosistema conectado'],
+        base: 9500
+      },
+      'CapCut': {
+        cat: 'apps',
+        desc: 'Edición de video, plantillas virales, subtítulos automáticos y efectos PRO.',
+        achievements: ['🎬 Edición viral en minutos', '✨ Efectos y transiciones PRO', '📱 Exportación HD'],
+        base: 7500
+      },
+      'Canva': {
+        cat: 'apps',
+        desc: 'Diseño gráfico, kit de marca, removedor de fondo y plantillas ilimitadas.',
+        achievements: ['🎨 Diseño sin fricción', '🪄 Herramientas mágicas PRO', '📦 Kit de marca'],
+        base: 6000
+      },
+      'Microsoft Office': {
+        cat: 'apps',
+        desc: 'Word, Excel, PowerPoint y herramientas de oficina para estudio y trabajo.',
+        achievements: ['📊 Planillas y macros', '📄 Documentos profesionales', '💼 Uso laboral y académico'],
+        base: 8000
+      }
+    };
 
-const flakes=[...Array(25)].map(()=>{
-  const e=document.createElement('span');
-  e.className='flake';e.textContent='❄';e.setAttribute('aria-hidden','true');
-  e.style.left=Math.random()*98+'vw';
-  e.style.animationDuration=7+Math.random()*8+'s';
-  e.style.animationDelay=-Math.random()*10+'s';
-  return document.body.appendChild(e);
-});
-let on=true;
-$('snow').onclick=()=>{on=!on;flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos'};
-})();
+    const DURATIONS = [
+      { label: '1 mes', mult: 1, days: '30 días' },
+      { label: '3 meses', mult: 2.7, days: '90 días' },
+      { label: '6 meses', mult: 5, days: '180 días' },
+      { label: '1 año', mult: 9, days: '365 días' }
+    ];
+
+    const MOD_MULT = {
+      'Compartida': 1,
+      'Privada': 1.65,
+      'Recargable': 2.1,
+      'Acceso Completo': 2.5
+    };
+
+    let currentService = 'ChatGPT';
+    let currentMod = 'Todas';
+    let cart = [];
+
+    const $ = id => document.getElementById(id);
+    const fmt = n => '$' + Math.round(n).toLocaleString('es-AR');
+
+    function toast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function buildPlans(serviceName) {
+      const base = SERVICES[serviceName].base;
+      const plans = [];
+      Object.keys(MODALITY_INFO).forEach(mod => {
+        DURATIONS.forEach(d => {
+          const price = Math.round((base * d.mult * MOD_MULT[mod]) / 500) * 500;
+          plans.push({
+            id: `${serviceName}|${d.label}|${mod}`,
+            service: serviceName,
+            duration: d.label,
+            days: d.days,
+            modality: mod,
+            price,
+            desc: MODALITY_INFO[mod]
+          });
+        });
+      });
+      return plans;
+    }
+
+    function renderCatalog() {
+      const q = $('search').value.trim().toLowerCase();
+      const activeCat = document.querySelector('.chip.cat.on')?.dataset.f || 'todos';
+      const wrap = $('catalog-cards');
+      wrap.innerHTML = '';
+
+      Object.entries(SERVICES).forEach(([name, info]) => {
+        const matchCat = activeCat === 'todos' || info.cat === activeCat;
+        const matchQ = !q || name.toLowerCase().includes(q) || info.desc.toLowerCase().includes(q);
+        if (!matchCat || !matchQ) return;
+
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <p class="eyebrow">${info.cat === 'ia' ? 'INTELIGENCIA ARTIFICIAL' : 'APPS PREMIUM'}</p>
+          <h3 style="margin:0 0 8px;">${name}</h3>
+          <p class="muted" style="margin:0 0 12px;">${info.desc}</p>
+          <div class="achievements" style="margin:0 0 14px;">
+            ${info.achievements.slice(0,2).map(a => `<span class="ach-badge">${a}</span>`).join('')}
+          </div>
+          <button class="btn-add" type="button">Ver planes (1m, 3m, 6m, 1 año) →</button>
+        `;
+        card.querySelector('button').onclick = () => openServiceView(name);
+        wrap.appendChild(card);
+      });
+    }
+
+    function openServiceView(serviceName) {
+      currentService = serviceName;
+      currentMod = 'Todas';
+      const info = SERVICES[serviceName];
+
+      $('service-view').hidden = false;
+      $('sv-title').textContent = serviceName;
+      $('sv-desc').textContent = info.desc;
+      $('sv-achievements').innerHTML = info.achievements.map(a => `<span class="ach-badge">${a}</span>`).join('');
+
+      document.querySelectorAll('.chip.mod').forEach(b => b.classList.toggle('on', b.dataset.mod === 'Todas'));
+      renderPlans();
+      $('service-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderPlans() {
+      const grid = $('plan-grid');
+      const plans = buildPlans(currentService).filter(p => currentMod === 'Todas' || p.modality === currentMod);
+      grid.innerHTML = '';
+
+      plans.forEach(plan => {
+        const el = document.createElement('article');
+        el.className = 'plan-card';
+        el.innerHTML = `
+          <div>
+            <div class="plan-banner">${plan.service} · ${plan.duration}<br><small style="font-weight:600;opacity:.9;">${plan.modality}</small></div>
+            <div class="stock" style="margin-top:10px;">● Disponible · ${plan.days}</div>
+            <p class="muted" style="font-size:.86rem;margin:6px 0 0;">${plan.desc}</p>
+          </div>
+          <div>
+            <div class="price">${fmt(plan.price)}</div>
+            <div class="plan-actions" style="margin-top:10px;">
+              <button class="btn-detail" type="button">Ver detalle &gt;</button>
+              <button class="btn-add" type="button">Agregar al carrito</button>
+            </div>
+          </div>
+        `;
+        el.querySelector('.btn-detail').onclick = () => openModal(plan);
+        el.querySelector('.btn-add').onclick = () => addToCart(plan);
+        grid.appendChild(el);
+      });
+    }
+
+    function openModal(plan) {
+      $('m-service').textContent = `${plan.service} · ${plan.modality}`;
+      $('m-title').textContent = `${plan.service} ${plan.duration} (${plan.modality})`;
+      $('m-desc').textContent = `${plan.desc} Duración: ${plan.days}.`;
+      $('m-price').textContent = fmt(plan.price);
+      $('m-add').onclick = () => { addToCart(plan); closeModal(); };
+      $('modal-backdrop').classList.add('open');
+    }
+    function closeModal() { $('modal-backdrop').classList.remove('open'); }
+
+    function addToCart(plan) {
+      const found = cart.find(i => i.id === plan.id);
+      if (found) found.qty += 1;
+      else cart.push({ ...plan, qty: 1 });
+      renderCart();
+      toast(`Agregado: ${plan.service} ${plan.duration} (${plan.modality})`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      $('cart-count-top').textContent = totalQty;
+      $('cart-count-float').textContent = totalQty;
+      $('cart-total').textContent = fmt(totalPrice);
+
+      const box = $('cart-items');
+      if (!cart.length) {
+        box.innerHTML = `<p class="muted">Tu carrito está vacío. Elegí un servicio para agregar planes.</p>`;
+      } else {
+        box.innerHTML = '';
+        cart.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'cart-item';
+          row.innerHTML = `
+            <div>
+              <b>${item.service} · ${item.duration}</b><br>
+              <small class="muted">${item.modality} · ${fmt(item.price)} c/u</small>
+            </div>
+            <div class="qty-controls">
+              <button type="button">-</button>
+              <span>${item.qty}</span>
+              <button type="button">+</button>
+            </div>
+          `;
+          const [minus, plus] = row.querySelectorAll('button');
+          minus.onclick = () => changeQty(item.id, -1);
+          plus.onclick = () => changeQty(item.id, 1);
+          box.appendChild(row);
+        });
+      }
+
+      const lines = cart.map(i => `• ${i.qty}x ${i.service} ${i.duration} (${i.modality}) - ${fmt(i.price * i.qty)}`);
+      const msg = `Hola Facundo, quiero hacer este pedido en FB DISTRIBUCION:\n${lines.join('\n')}\nTotal: ${fmt(totalPrice)}\nAlias de pago: ${ALIAS}`;
+      $('whatsapp-checkout').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function openDrawer() { $('drawer').classList.add('open'); $('drawer-backdrop').classList.add('open'); }
+    function closeDrawer() { $('drawer').classList.remove('open'); $('drawer-backdrop').classList.remove('open'); }
+
+    // Dropdown Servicios
+    const dd = $('service-dropdown');
+    $('service-toggle').onclick = e => {
+      e.stopPropagation();
+      const open = dd.classList.toggle('open');
+      $('service-toggle').setAttribute('aria-expanded', open);
+    };
+    document.addEventListener('click', () => dd.classList.remove('open'));
+    document.querySelectorAll('#service-menu button').forEach(btn => {
+      btn.onclick = () => { openServiceView(btn.dataset.service); dd.classList.remove('open'); };
+    });
+
+    // Filtros
+    $('search').oninput = renderCatalog;
+    document.querySelectorAll('.chip.cat').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('.chip.cat').forEach(x => x.classList.toggle('on', x === b));
+        renderCatalog();
+      };
+    });
+    document.querySelectorAll('.chip.mod').forEach(b => {
+      b.onclick = () => {
+        currentMod = b.dataset.mod;
+        document.querySelectorAll('.chip.mod').forEach(x => x.classList.toggle('on', x === b));
+        renderPlans();
+      };
+    });
+
+    $('close-service-view').onclick = () => { $('service-view').hidden = true; };
+    $('open-cart-top').onclick = openDrawer;
+    $('cart-float').onclick = openDrawer;
+    $('close-drawer').onclick = closeDrawer;
+    $('drawer-backdrop').onclick = closeDrawer;
+    $('close-modal').onclick = closeModal;
+    $('modal-backdrop').onclick = e => { if (e.target === $('modal-backdrop')) closeModal(); };
+
+    $('copy-alias').onclick = () => {
+      navigator.clipboard?.writeText(ALIAS);
+      toast(`Alias copiado: ${ALIAS}`);
+    };
+
+    $('show-guidance').onclick = () => { $('guidance').hidden = !$('guidance').hidden; };
+
+    // Countdown
+    const end = new Date('2027-01-25T23:59:59-03:00');
+    function tick() {
+      const t = Math.max(0, end - Date.now());
+      $('d').textContent = Math.floor(t / 864e5);
+      $('h').textContent = Math.floor(t / 36e5 % 24);
+      $('m').textContent = Math.floor(t / 6e4 % 60);
+      $('sec').textContent = Math.floor(t / 1e3 % 60);
+    }
+    setInterval(tick, 1000); tick();
+
+    // Nieve
+    const flakes = [...Array(22)].map(() => {
+      const e = document.createElement('span');
+      e.className = 'flake'; e.textContent = '❄'; e.setAttribute('aria-hidden', 'true');
+      e.style.left = Math.random() * 98 + 'vw';
+      e.style.animationDuration = 7 + Math.random() * 8 + 's';
+      e.style.animationDelay = -Math.random() * 10 + 's';
+      return document.body.appendChild(e);
+    });
+    let snowOn = true;
+    $('snow').onclick = () => {
+      snowOn = !snowOn;
+      flakes.forEach(e => e.hidden = !snowOn);
+      $('snow').textContent = snowOn ? 'Pausar efectos' : 'Activar efectos';
+    };
+
+    $('year').textContent = new Date().getFullYear();
+    renderCatalog();
+    renderCart();
   </script>
 </body>
 </html>
