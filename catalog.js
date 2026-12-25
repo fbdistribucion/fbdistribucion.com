@@ -10,15 +10,13 @@ const DURACIONES=[
   {nombre:'1 año',dias:'365 días',factor:9}
 ];
 const MODOS={
-  'Compartida':{factor:1,desc:'Cuenta compartida con otros usuarios. Los límites de uso se comparten y los beneficios personales (créditos de API, almacenamiento o regalos) no están incluidos.'},
-  'Privada':{factor:1.65,desc:'Cuenta exclusiva para vos, sin acceso al correo vinculado.'},
+  'Compartido':{factor:1,desc:'Cuenta compartida con otros usuarios. Los límites de uso se comparten y los beneficios personales (créditos de API, almacenamiento o regalos) no están incluidos.'},
+  'Privado':{factor:1.65,desc:'Cuenta exclusiva para vos, sin acceso al correo vinculado.'},
   'Recargable':{factor:2.1,recarga:true,desc:'Activamos el plan en tu propia cuenta. Puede demorar hasta 24 horas.'},
-  'Acceso Completo':{factor:2.5,desc:'Cuenta con nuestro correo y acceso completo.'},
-  'Desde nuestro correo':{factor:1,desc:'Te entregamos el plan con una cuenta de nuestro correo.'},
-  'Recarga en tu correo':{factor:1.3,recarga:true,desc:'Activamos el plan en tu propia cuenta. Puede demorar hasta 24 horas.'}
+  'Acceso Completo':{factor:2.5,desc:'Cuenta con nuestro correo y acceso completo.'}
 };
-const IA=['Compartida','Privada','Recargable','Acceso Completo'];
-const FAM=['Desde nuestro correo','Recarga en tu correo'];
+const IA=['Compartido','Privado','Recargable','Acceso Completo'];
+const FAM=['Recargable','Acceso Completo'];
 const P=(nombre,texto,precio=1000)=>({nombre,precio,incluye:texto.split('|')});
 const COLORES={ia:['#1e1b4b','#6366f1'],'diseno apps':['#831843','#ec4899'],apps:['#7f1d1d','#dc2626'],streaming:['#064e3b','#10b981'],juegos:['#27272a','#71717a']};
 const S=(cat,nombre,desc,planes,extra={})=>({cat,nombre,desc,planes,modos:IA,color:COLORES[cat],icono:nombre.slice(0,2).toUpperCase(),...extra});
@@ -36,7 +34,8 @@ function fam(beneficios,{duo=true,cupos=6}={}){
   l.push(P('Familiar',`Plan exclusivo para el cliente|Hasta ${cupos} cuentas|`+beneficios,1800));
   return l;
 }
-const F={modos:FAM};
+// Factores de precio propios de los servicios de música
+const F={modos:FAM,factores:{'Recargable':1.3,'Acceso Completo':1}};
 
 const CATALOGO=[
 /* ===== INTELIGENCIA ARTIFICIAL ===== */
