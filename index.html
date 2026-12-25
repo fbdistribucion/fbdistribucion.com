@@ -72,7 +72,7 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 
 footer{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:12px!important;width:100%;position:relative;z-index:2}
 
-/* Oferta de Navidad compacta y centrada (sobreescribe main > section) */
+/* Oferta de Navidad compacta y centrada */
 #home-main > section.xmas{
   width:min(720px,calc(100% - 8px))!important;
   max-width:720px!important;
@@ -122,19 +122,20 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center;m
 .star-pick button{background:none;border:0;padding:4px;font-size:2rem;color:#4b5563;cursor:pointer}
 .star-pick button.on{color:#f3d27a}
 
-/* Tarjetas de servicios compactas y parejas SIN espacios gigantes */
+/* Tarjetas de servicios 100% parejas en filas y columnas */
 .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;align-items:stretch}
-.svc-card{position:relative;overflow:hidden;border-radius:16px;border:1px solid #2b323f;background:linear-gradient(155deg,#171b24,#0f1116);padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;height:100%}
+.svc-card{position:relative;overflow:hidden;border-radius:16px;border:1px solid #2b323f;background:linear-gradient(155deg,#171b24,#0f1116);padding:14px 10px 12px;display:grid;grid-template-rows:40px auto minmax(2.7em,auto) 1fr auto;justify-items:center;gap:6px;text-align:center;height:100%}
 .svc-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent)}
 .svc-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--accent);flex-shrink:0}
-.svc-card h3{margin:2px 0 0;color:#fff;font-size:1rem;line-height:1.2;display:flex;align-items:center;justify-content:center}
-.svc-card p{margin:0;font-size:.8rem;line-height:1.35;color:#a3adbd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
-.svc-from{margin-top:auto;padding-top:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:.78rem;line-height:1.15;color:#a3adbd}
-.svc-from b{display:block;font-size:1.12rem;color:#fff;margin-top:1px}
-.svc-btn{width:100%;white-space:nowrap;border:1px solid rgba(224,182,76,.55);background:rgba(224,182,76,.1);color:#f3d27a;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;margin-top:2px}
+.svc-card h3{margin:0;color:#fff;font-size:1rem;line-height:1.2;display:flex;align-items:center;justify-content:center;min-height:2.4em}
+.svc-card p{margin:0;font-size:.8rem;line-height:1.35;color:#a3adbd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;align-self:start}
+.svc-from{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.78rem;line-height:1.15;color:#a3adbd;width:100%}
+.svc-from b{display:block;font-size:1.12rem;color:#fff;margin-top:2px}
+.svc-btn{width:100%;white-space:nowrap;border:1px solid rgba(224,182,76,.55);background:rgba(224,182,76,.1);color:#f3d27a;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:520px){
   .svc-grid{gap:8px}
-  .svc-card{padding:12px 8px 10px;gap:5px}
+  .svc-card{padding:12px 8px 10px;gap:5px;grid-template-rows:38px auto minmax(2.6em,auto) 1fr auto}
+  .svc-icon{width:38px;height:38px}
   .svc-card h3{font-size:.94rem}
   .svc-card p{font-size:.75rem}
   .svc-from b{font-size:1.05rem}
@@ -214,59 +215,57 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center;m
 
     <div class="terms-box">
       <h3>Garantía</h3>
-      <p>En <b>FB Distribuciones</b> nos comprometemos a brindar una garantía integral y efectiva sobre cada suscripción, cuenta, recarga, paquete o tarjeta digital adquirida a través de nuestra tienda, vigente durante todo el período expresamente contratado y sujeta al estricto cumplimiento de las presentes condiciones.</p>
-      <p>Esta garantía cubre fallas técnicas atribuibles al suministro o a la provisión original del servicio, tales como caídas prematuras del plan, pérdida involuntaria de beneficios, revocaciones ajenas a la conducta del comprador o credenciales inválidas al momento de la entrega.</p>
-      <p>Para activar la garantía, el cliente deberá conservar y presentar el comprobante de pago junto con el detalle del pedido por nuestros canales oficiales de WhatsApp. No quedan cubiertos los inconvenientes ocasionados por negligencia, manipulación no autorizada, uso fraudulento, disputas o contracargos indebidos, cambios de región posteriores a la entrega ni incumplimientos de las políticas de la plataforma original.</p>
+      <p>Brindamos una garantía integral y efectiva sobre cada suscripción, cuenta, recarga, paquete o tarjeta digital adquirida en la tienda, vigente durante todo el período contratado y condicionada al cumplimiento de estas reglas.</p>
+      <p>Cubre fallas técnicas del suministro o de la provisión original, como caídas prematuras del plan, pérdida involuntaria de beneficios, revocaciones ajenas al comprador o credenciales inválidas al momento de la entrega.</p>
+      <p>Para activar la garantía es obligatorio presentar el comprobante de pago junto con el detalle del pedido por WhatsApp. No cubre negligencia, manipulación no autorizada, uso fraudulento, disputas o contracargos indebidos, cambios de región posteriores a la entrega ni incumplimientos de la plataforma original.</p>
     </div>
 
     <div class="terms-box">
       <h3>Longevidad</h3>
-      <p>En <b>FB Distribuciones</b> nos comprometemos a otorgar, respaldar y procurar la máxima longevidad posible del servicio contratado por cada cliente, trabajando para asegurar la continuidad, estabilidad y vida útil del acceso durante toda la vigencia acordada.</p>
-      <p>Reconocemos que las plataformas digitales pueden implementar actualizaciones de seguridad, verificaciones adicionales o modificaciones en sus políticas regionales. Frente a esos escenarios, aplicamos criterios operativos orientados a preservar la permanencia del servicio y minimizar cualquier interrupción.</p>
-      <p>La longevidad efectiva depende tanto de nuestra gestión técnica como del uso responsable del cliente: respetar las restricciones de cada modalidad, no alterar configuraciones críticas y seguir las indicaciones de acceso resultan fundamentales para sostener la estabilidad a largo plazo.</p>
+      <p>Nos comprometemos a otorgar, respaldar y procurar la máxima longevidad del servicio contratado, trabajando para mantener la continuidad, estabilidad y vida útil del acceso durante toda la vigencia acordada.</p>
+      <p>Las plataformas digitales pueden aplicar actualizaciones de seguridad, verificaciones extra o cambios regionales. Frente a esos escenarios, aplicamos criterios operativos para sostener la permanencia del servicio y reducir cortes al mínimo.</p>
+      <p>La longevidad real depende tanto de nuestra gestión como del uso responsable del cliente: respetar las restricciones de cada modalidad, no alterar configuraciones críticas y seguir las indicaciones de acceso es clave para conservar la estabilidad.</p>
     </div>
 
     <div class="terms-box">
       <h3>Reposición</h3>
-      <p>En caso de que alguno de los servicios contratados deje de funcionar, pierda su suscripción o presente una interrupción válida dentro del período de cobertura, <b>FB Distribuciones</b> garantiza la reposición correspondiente o la provisión de un acceso alternativo de características equivalentes.</p>
-      <p>Para iniciar el proceso de reposición, el cliente deberá comunicarse por los canales oficiales informando el correo o identificador asociado, el comprobante de compra y, cuando resulte necesario, capturas o evidencia clara del inconveniente reportado.</p>
-      <p>Los plazos de resolución varían según la naturaleza del producto: las entregas digitales estándar suelen reponerse con celeridad, mientras que las modalidades manuales o <b>Recargables</b> pueden demandar hasta <b>24 horas</b> o el tiempo de verificación requerido por el proveedor.</p>
+      <p>Si un servicio deja de funcionar, pierde su suscripción o sufre una interrupción válida dentro del período cubierto, garantizamos la reposición correspondiente o un acceso alternativo de características equivalentes.</p>
+      <p>Para gestionar la reposición hay que escribir por los canales oficiales informando el correo o identificador asociado, el comprobante de compra y la evidencia del problema, necesaria en todo momento.</p>
+      <p>Los plazos varían según el producto: las entregas digitales estándar suelen reponerse rápido, mientras que las modalidades manuales o <b>Recargables</b> pueden demorar hasta <b>24 horas</b> o el tiempo de verificación del proveedor.</p>
     </div>
 
     <div class="terms-box">
       <h3>Reembolsos y soluciones</h3>
-      <p>Ante cualquier inconveniente válido que no pueda ser subsanado mediante soporte técnico o reposición en un plazo razonable, <b>FB Distribuciones</b> otorgará una solución inmediata. Según la evaluación del caso, dicha solución podrá consistir en una reposición definitiva, un cambio de modalidad, crédito interno en tienda o un reembolso proporcional al tiempo efectivo no utilizado.</p>
-      <p>Una vez entregado y activado correctamente el servicio, no procederán reembolsos por desistimiento voluntario, error en la elección del plan, falta de consulta previa sobre compatibilidad de dispositivos o regiones, ni por situaciones ajenas a nuestra responsabilidad operativa.</p>
-      <p>El incumplimiento comprobado de cualquiera de las condiciones de uso faculta la revocación o suspensión inmediata del acceso sin derecho a reembolso ni compensación.</p>
+      <p>Ante cualquier inconveniente válido que no pueda resolverse mediante soporte o reposición en un plazo razonable, otorgamos una solución inmediata: reposición definitiva, cambio de modalidad, crédito interno o reembolso proporcional al tiempo no utilizado.</p>
+      <p>Si el cliente utilizó el servicio durante algunos días y solicita un reembolso después, se descontarán esos días usados del monto a devolver o de los créditos correspondientes, ya que el producto fue consumido.</p>
+      <p>Una vez entregado y activado correctamente el servicio, no corresponden reembolsos por desistimiento voluntario, error en la elección del plan, falta de consulta previa sobre compatibilidad o región ni causas ajenas a nuestra operación. El incumplimiento de las condiciones de uso habilita la revocación inmediata sin reembolso ni compensación.</p>
     </div>
 
     <div class="terms-box">
       <h3>Privacidad de sus datos</h3>
-      <p>La información que el cliente proporcione para gestionar compras, activaciones o recargas —incluyendo dirección de correo electrónico, contraseña cuando la modalidad <b>Recargable</b> lo requiera, identificador de jugador o comprobantes de pago— será utilizada exclusivamente para ejecutar y verificar la operación solicitada.</p>
-      <p>Una vez finalizado el procedimiento de recarga o activación, las credenciales temporales o sensibles son eliminadas de nuestros registros operativos. Recomendamos encarecidamente al cliente cambiar su contraseña inmediatamente después de completada una recarga y activar la autenticación en dos pasos siempre que la plataforma lo permita.</p>
-      <p><b>FB Distribuciones</b> no comercializa, alquila, cede ni divulga datos personales a terceros ajenos a la prestación del servicio, salvo requerimiento legal válido de autoridad competente.</p>
+      <p>Los datos enviados para compras, activaciones o recargas (correo electrónico, contraseña cuando la modalidad <b>Recargable</b> lo requiera, ID de jugador o comprobantes) se usan exclusivamente para completar la operación.</p>
+      <p>Una vez terminada la recarga o activación, las credenciales temporales o sensibles se eliminan de nuestros registros. Recomendamos cambiar la contraseña tras la recarga y activar la verificación en dos pasos cuando el servicio lo permita.</p>
+      <p>No comercializamos, ni alquilamos, ni divulgamos, ni redistribuimos, ni cedemos datos personales a terceros bajo ninguna circunstancia.</p>
     </div>
 
     <div class="terms-box">
       <h3>Condiciones de uso</h3>
-      <p>Para resguardar la seguridad, integridad y correcto funcionamiento de las cuentas proporcionadas, queda estrictamente prohibido modificar los datos de acceso o cualquier información vinculada a ellas, incluyendo correo electrónico, contraseña, número de teléfono, método de pago, perfiles ajenos o PIN de seguridad. Esta restricción aplica a todos los usuarios, incluidos los revendedores, <b>con excepción de la modalidad Recargable</b>.</p>
-      <p>Los clientes finales no están autorizados a compartir, revender, ceder ni subarrendar con terceros los servicios o accesos asignados. Esta limitación no alcanza a revendedores previamente autorizados bajo acuerdos específicos.</p>
-      <p>El descuento del <b>15% OFF</b> aplica únicamente a pagos confirmados mediante transferencia al alias oficial informado (<b>fb.digital.mp</b>) y no es acumulable con otras promociones salvo indicación expresa. Asimismo, todo uso automatizado, abusivo o contrario a los términos de la plataforma original anulará cualquier cobertura o garantía vigente.</p>
+      <p>Para cuidar la seguridad y el funcionamiento de las cuentas, está prohibido modificar los datos de acceso o la información vinculada (correo, contraseña, teléfono, método de pago, perfiles ajenos o PIN). Esta regla aplica a todos los usuarios, incluidos revendedores, <b>con excepción de la modalidad Recargable</b>.</p>
+      <p>Los clientes finales no pueden compartir, revender, ceder ni subarrendar con terceros los accesos asignados, salvo acuerdo expreso de reventa.</p>
+      <p>El <b>15% OFF</b> aplica únicamente a pagos confirmados por transferencia al alias oficial (<b>fb.digital.mp</b>) y no se acumula con otras promociones salvo aviso expreso. El uso automatizado, abusivo o contrario a la plataforma original anula la cobertura.</p>
     </div>
   </section>
 
   <section class="detail-page" id="faq-page" hidden>
     <div class="sp-topbar"><button class="chip on" type="button" id="faq-back">← Volver al inicio</button></div>
     <h2>Preguntas frecuentes</h2>
-    <details><summary>¿Cómo comprar?</summary><ol><li><b>Elegí tu plan</b> y agregalo al carrito.</li><li><b>Pagá:</b> con transferencia al alias <b>fb.digital.mp</b> tenés 15% OFF.</li><li><b>Enviá tu comprobante</b> por WhatsApp junto con el detalle del pedido.</li></ol></details>
-    <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> ingreso compartido con demás usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
-    <details><summary>¿Cuánto tarda la entrega?</summary><p>Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p></details>
-    <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>Todos los servicios son de <b>entrega inmediata</b>, con excepción de la modalidad <b>Recargable</b>, en la cual te pedimos un poco de paciencia ya que se realiza mediante un método manual (hasta <b>24 horas</b>).</p><p>Al comprar a través de la página, recibís el servicio automáticamente (salvo la modalidad <b>Recargable</b>). Si abonás por <b>transferencia</b>, recibís el servicio a través de <b>WhatsApp</b> una vez confirmado el pago.</p></details>
-    <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>Para poder brindarle el servicio en modalidad <b>Recargable</b>, es necesario que nos proporcione tanto el correo electrónico como la contraseña asociados a su cuenta. Estos datos son indispensables para llevar a cabo el proceso de recarga y garantizar la correcta activación del servicio.</p><p>Una vez finalizado el procedimiento, podrá modificar libremente sus credenciales de acceso, tanto el correo electrónico como la contraseña, si así lo desea.</p></details>
+    <details><summary>¿Cómo comprar?</summary><ol><li><b>Elegí tu plan</b> y agregalo al carrito para revisar modalidad, duración y precio final.</li><li><b>Pagá:</b> con transferencia al alias <b>fb.digital.mp</b> tenés 15% OFF; también podés coordinar otro medio desde el carrito.</li><li><b>Enviá tu comprobante</b> por WhatsApp junto con el detalle del pedido para activar o coordinar la entrega.</li></ol></details>
+    <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> acceso compartido con otros usuarios bajo reglas de perfil y PIN. <b>Privada:</b> uso exclusivo para vos, sin acceso al correo principal. <b>Recargable:</b> recarga o activación aplicada sobre tu cuenta. <b>Acceso Completo:</b> cuenta entregada con acceso completo desde nuestro correo.</p></details>
+    <details><summary>¿Cuánto tarda la entrega?</summary><p>La mayoría de los servicios tienen <b>entrega inmediata</b> tras confirmar el pago. La modalidad <b>Recargable</b> o las gestiones manuales pueden demorar hasta <b>24 horas</b> según la verificación del proveedor.</p></details>
+    <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>Al comprar por la web recibís los accesos automáticamente, salvo en <b>Recargable</b>, que se gestiona de forma manual. Si pagás por <b>transferencia</b>, te enviamos todo por <b>WhatsApp</b> una vez acreditado el comprobante.</p></details>
+    <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>Solo en la modalidad <b>Recargable</b> te pediremos correo y contraseña (o el dato que exija el juego/plataforma) para completar el proceso. Al terminar, podés cambiar la contraseña y activar la seguridad en dos pasos.</p></details>
     <div class="faq-ps">
-      <p><b>P.D.:</b> Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de la modalidad <b>Recargable</b>.</p>
-      <p>Por otra parte, los clientes finales no están autorizados a compartir con terceros los servicios proporcionados. Esta condición no se aplica a los revendedores.</p>
-      <p>El incumplimiento de cualquiera de estas condiciones podrá dar lugar a la revocación inmediata del servicio, sin derecho a reembolso.</p>
+      <p><b>P.D.:</b> No modifiques datos de acceso, perfiles ajenos ni medios de pago en cuentas entregadas (salvo en <b>Recargable</b>), y no compartas accesos de cliente final con terceros. Incumplir estas reglas anula la garantía y puede revocar el servicio sin reembolso.</p>
     </div>
   </section>
 
@@ -467,7 +466,7 @@ CATALOGO.forEach(s=>{
   if(!juego&&!s.planes?.length)return;
   if(!s.tarjetas?.length){s.tarjetas=giftCards();s.infoTarjeta=[`Saldo para ${s.nombre}`,'La región y la plataforma deben coincidir'];}
   if(juego){
-    s.desc='Juego: cuentas, recargas, tarjetas.';
+    s.desc='Cuentas, recargas y tarjetas de regalo.';
     if(!s.cuentas?.length)s.cuentas=[{nombre:'Cuenta',precio:1000,incluye:[`Cuenta de ${s.nombre}`,'Nivel y contenido a confirmar por WhatsApp']}];
     if(!s.recargas?.length)s.recargas=['chico','mediano','grande'].map((t,i)=>({nombre:`Recarga: paquete ${t}`,precio:(i+1)*1000,incluye:[`Recarga para ${s.nombre}`,'Cantidad exacta a confirmar por WhatsApp','Necesitamos tu ID o datos de la cuenta']}));
   }else if(!MUSICA.includes(s.nombre))s.modos=[...ORDEN_MODOS];
@@ -482,7 +481,7 @@ function desde(s){
   return v.length?Math.min(...v):0;
 }
 
-$('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p>${desde(s)?`<div class="svc-from">Desde<b>${fmt(desde(s))}</b></div>`:'<div></div>'}<button class="svc-btn" type="button">Ver opciones</button></article>`).join('');
+$('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p><div class="svc-from">${desde(s)?`Desde<b>${fmt(desde(s))}</b>`:''}</div><button class="svc-btn" type="button">Ver opciones</button></article>`).join('');
 const GRUPOS=[['ia','Inteligencia Artificial'],['streaming','Streaming'],['musica','Música'],['diseno','Diseño'],['juegos','Juegos'],['tarjetas','Tarjetas de regalo']];
 const SOLO_TARJETAS=['Cinemark','Ticketmaster'];
 const ORDEN=['ChatGPT','Gemini','Claude','Grok','Perplexity','DeepSeek','Midjourney','Suno','Google Veo','Runway','Kling AI','HeyGen','Adobe Firefly','Stable Diffusion','Flux AI','Ideogram','Rita AI',
