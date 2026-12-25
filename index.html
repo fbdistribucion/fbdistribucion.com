@@ -111,26 +111,42 @@ box-sizing:border-box;
 #home-main > section.xmas.hero .intro{max-width:560px;margin:0 auto 16px;color:#e5e7eb}
 #home-main > section.xmas.hero .felices{margin:0;font-weight:700;color:#f8dd8f}
 .xmas-line{width:min(260px,70%);height:1px;margin:20px auto 12px;background:linear-gradient(90deg,transparent,#e0b64c,transparent)}
-#home-main > section.xmas.hero>.nieve,#home-main > section.xmas.hero>.luces{position:absolute;left:0;right:0;top:0;pointer-events:none}
-#home-main > section.xmas.hero>.nieve{bottom:0;z-index:1;overflow:hidden}
+#home-main > section.xmas.hero>.nieve{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
 .nieve i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:nevar linear infinite}
 @keyframes nevar{to{transform:translate(26px,var(--alto,1000px))}}
-.luces{display:flex;justify-content:space-around;height:16px;border-top:2px solid #0b2a19}
-.luces i{width:7px;height:11px;border-radius:50% 50% 55% 55%;background:var(--c);box-shadow:0 0 9px var(--c);animation:brillar 1.6s ease-in-out infinite alternate}
-.luces i:nth-child(2n){animation-delay:.8s}
-@keyframes brillar{from{opacity:.35}to{opacity:1}}
-.cielo{width:100%;height:104px;margin-top:14px;pointer-events:none}
-.cielo svg{position:absolute;left:0;top:14px;width:216px;height:auto;overflow:visible;animation:volar 13s linear infinite}
-@keyframes volar{0%{transform:translate(-230px,22px) rotate(-5deg)}30%{transform:translate(calc(var(--ancho,360px)*.18),2px) rotate(-2deg)}55%{transform:translate(calc(var(--ancho,360px)*.55),8px) rotate(3deg)}80%,100%{transform:translate(calc(var(--ancho,360px) + 40px),-14px) rotate(-6deg)}}
-.trote{animation:trotar .5s ease-in-out infinite alternate}
-.trote.b{animation-delay:.25s}
-@keyframes trotar{to{transform:translateY(-3px)}}
-.paisaje{display:block;width:calc(100% + 28px);margin:14px -14px 0;height:auto;pointer-events:none}
-.paisaje .foco{animation:brillar 1.1s ease-in-out infinite alternate}
-.paisaje .foco:nth-of-type(2n){animation-delay:.55s}
-.quieto .nieve,.quieto .cielo svg{visibility:hidden}
+#escena-navidad,#pie-navidad{align-self:stretch;margin:0 -14px;pointer-events:none}
+#escena-navidad svg,#pie-navidad svg{display:block;width:100%;height:auto}
+#escena-navidad{border-bottom:1px solid #e0b64c;margin-bottom:18px}
+#escena-navidad:empty{border:0}
+#pie-navidad{margin-top:18px}
+.quieto .nieve{visibility:hidden}
 .quieto *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.nieve{display:none}.cielo svg{animation:none;transform:translate(calc(var(--ancho,360px)/2 - 108px),6px)}.luces i,.trote,.paisaje .foco{animation:none}}
+@media(prefers-reduced-motion:reduce){.nieve{display:none}}
+
+/* Cuernos de reno en el logo */
+.brand{padding-top:16px}
+.brand-mark{position:relative}
+.brand-mark::before{content:"";position:absolute;left:50%;bottom:calc(100% - 5px);width:50px;height:29px;transform:translateX(-50%);pointer-events:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 56'%3E%3Cdefs%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%23f3d9a8'/%3E%3Cstop offset='.5' stop-color='%23b98146'/%3E%3Cstop offset='1' stop-color='%237a4a22'/%3E%3C/linearGradient%3E%3Cg id='h' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%233f2410' stroke-width='7.5' d='M41 53C38 44 27 42 21 32 16 23 19 12 14 5M22 33C14 32 8 27 5 18M18 20C24 17 27 11 27 5M31 43C35 37 33 29 37 22'/%3E%3Cpath stroke='url(%23c)' stroke-width='5' d='M41 53C38 44 27 42 21 32 16 23 19 12 14 5M22 33C14 32 8 27 5 18M18 20C24 17 27 11 27 5M31 43C35 37 33 29 37 22'/%3E%3Cpath stroke='%23fff0cf' stroke-width='1.2' d='M36 46C30 42 24 38 20 31M17 21C17 15 16 10 14 6M12 28C9 26 7 23 6 20M24 14C26 11 27 9 27 6M34 34C34 30 35 26 37 23'/%3E%3Cpath stroke='%236b3f1c' stroke-width='.9' d='M39 52C36 46 31 43 27 40M20 27C19 23 20 19 19 15'/%3E%3Cpath fill='%239a5f30' stroke='%233f2410' stroke-width='1.3' d='M35 53C26 55 17 52 13 45 22 42 32 45 37 50Z'/%3E%3Cpath fill='%23f0b9a0' stroke='none' d='M32 51C26 52 21 50 17 46 24 45 30 47 33 50Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23h'/%3E%3Cuse href='%23h' transform='matrix(-1 0 0 1 96 0)'/%3E%3Cpath fill='%231f8a4f' stroke='%230c4427' stroke-width='.8' d='M47 50c-3-6-9-7-13-5 1 5 7 8 13 5zM49 50c3-6 9-7 13-5-1 5-7 8-13 5z'/%3E%3Cg fill='%23e02434' stroke='%237a0a16' stroke-width='.7'%3E%3Ccircle cx='45' cy='51' r='3'/%3E%3Ccircle cx='51' cy='51' r='3'/%3E%3Ccircle cx='48' cy='47' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* Pie siempre abajo y preguntas frecuentes repartidas, sin espacio vacío */
+body{min-height:100vh!important;min-height:100dvh!important;display:flex!important;flex-direction:column}
+body>header.topbar,body>footer{flex:none}
+body>header.topbar{margin:0 auto}
+body>footer{margin-top:auto!important}
+#faq-page{flex:1 0 auto!important;box-sizing:border-box}
+#faq-page:not([hidden]){display:flex;flex-direction:column}
+.faq-list{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-evenly}
+#faq-page .faq-list details{width:100%;box-sizing:border-box}
+@media(min-width:761px) and (orientation:portrait){
+#faq-page{max-width:920px}
+#faq-page h2{font-size:3rem}
+#faq-page details,.faq-ps{font-size:1.5rem;padding:26px 28px}
+#faq-page .chip{font-size:1.3rem}
+}
+
+/* Comentario centrado mientras está vacío */
+#review-text{height:132px;resize:none;line-height:1.5}
+#review-text:placeholder-shown{padding-top:52px}
 
 .chip{border:1px solid #888;background:transparent;color:inherit;border-radius:99px;padding:8px 14px;cursor:pointer;font:inherit}
 .chip.on{background:#e0b64c;border-color:#e0b64c;color:#111}
@@ -293,6 +309,7 @@ box-sizing:border-box;
   <section class="detail-page" id="faq-page" hidden>
     <div class="sp-topbar"><button class="chip on" type="button" id="faq-back">← Volver al inicio</button></div>
     <h2>Preguntas frecuentes</h2>
+    <div class="faq-list">
     <details><summary>¿Cómo comprar?</summary><ol><li>Seleccione su plan y agréguelo al carrito. Allí podrá revisar en detalle la modalidad elegida, la duración del servicio y el importe final antes de avanzar.</li><li>Elija el medio de pago desde el carrito según su preferencia. Dispone de distintas opciones para abonar y, en caso de optar por transferencia al alias <b>fb.digital.mp</b>, se aplica un 15% OFF sobre el total.</li><li>Envíe la confirmación del pago junto con el detalle del pedido a través de nuestro WhatsApp para que nuestro equipo valide la operación y proceda con la activación o coordinación de la entrega.</li></ol></details>
     <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartido:</b> acceso compartido con otros usuarios bajo reglas de perfil y PIN. <b>Privado:</b> uso exclusivo para el cliente, sin acceso al correo principal. <b>Recargable:</b> recarga o activación aplicada sobre la cuenta del cliente. <b>Acceso Completo:</b> cuenta entregada con acceso completo desde nuestro correo.</p></details>
     <details><summary>¿Cuánto tarda la entrega?</summary><p>La mayoría de los servicios tienen <b>entrega inmediata</b> tras confirmar el pago. La modalidad <b>Recargable</b> o las gestiones manuales pueden demorar hasta <b>24 horas</b> según la verificación del proveedor.</p></details>
@@ -300,6 +317,7 @@ box-sizing:border-box;
     <details><summary>¿Cuándo es necesario brindar los datos de mi cuenta?</summary><p>La solicitud de credenciales (correo electrónico y contraseña, o el identificador correspondiente) aplica exclusivamente a la modalidad <b>Recargable</b>, ya que resulta indispensable para llevar a cabo la gestión en su cuenta. Al finalizar el servicio, se aconseja actualizar la clave y activar la autenticación en dos pasos como medida de seguridad. Para el resto de las modalidades, no deberá facilitar contraseñas ni códigos de verificación.</p></details>
     <div class="faq-ps">
       <p><b>P.D.:</b> No modifique los datos de acceso, los perfiles ajenos ni los medios de pago en las cuentas entregadas (con excepción de la modalidad <b>Recargable</b>), y no comparta los accesos de cliente final con terceros. El incumplimiento de estas normas anula la garantía y puede derivar en la revocación del servicio sin derecho a reembolso.</p>
+    </div>
     </div>
   </section>
   <section class="service-page" id="service-page" hidden>
@@ -335,16 +353,8 @@ box-sizing:border-box;
   </section>
   <main id="home-main">
     <section class="hero xmas" id="oferta">
-      <div class="luces" aria-hidden="true"><i style="--c:#ff4d5a"></i><i style="--c:#f8d568"></i><i style="--c:#4ade80"></i><i style="--c:#6ec6ff"></i><i style="--c:#ff4d5a"></i><i style="--c:#f8d568"></i><i style="--c:#4ade80"></i><i style="--c:#6ec6ff"></i><i style="--c:#ff4d5a"></i><i style="--c:#f8d568"></i><i style="--c:#4ade80"></i><i style="--c:#6ec6ff"></i><i style="--c:#ff4d5a"></i><i style="--c:#f8d568"></i></div>
       <div class="nieve" id="nieve" aria-hidden="true"></div>
-      <div class="cielo"><svg viewBox="0 0 260 84" aria-hidden="true"><defs><symbol id="reno" viewBox="0 0 60 56" overflow="visible"><g fill="none" stroke="#8a5a33" stroke-width="3" stroke-linecap="round"><path d="m16 32-9 7-5 7M20 33l-4 9 3 8M37 32l6 7 8 1M34 33l3 9 8 5"/><path stroke="#d9b26a" stroke-width="2" d="M45 13c-4-3-5-7-4-11m1 7-5-2M48 12c0-4 2-7 5-9m-4 6 6-1"/></g><path fill="#a06a3c" d="M10 27c0-6 6-8 13-8 6 0 10 1 13-1l7-8c4-1 8 1 11 4 2 2 1 5-2 5l-6 1-5 9c-2 5-7 6-13 6-10 0-18-1-18-8z"/><path fill="#fff3dd" d="m10 24-5-3 1 6z"/><circle cx="48" cy="13.5" r="1.2" fill="#1b1207"/><path stroke="#d92332" stroke-width="3" d="m38 18 4 6"/></symbol></defs>
-<g fill="#ffe7a0"><circle cx="-8" cy="60" r="1.8"/><circle cx="-22" cy="52" r="1.3"/><circle cx="-34" cy="64" r="1.6"/><circle cx="-50" cy="57" r="1"/></g>
-<path fill="none" stroke="#e0b64c" stroke-width="1.5" d="M82 44c30-10 60-4 90-12s46-4 66-8"/>
-<g class="trote"><use href="#reno" x="98" y="22" width="52" height="48"/></g><g class="trote b"><use href="#reno" x="148" y="16" width="52" height="48"/></g><g class="trote"><use href="#reno" x="200" y="8" width="52" height="48"/><circle cx="247" cy="23" r="3" fill="#ff3347"/></g>
-<path fill="#7a4a22" d="M12 42c-6-16 2-28 14-28s18 10 14 28z"/><path fill="#a8713a" d="M18 16c5 4 11 4 16 0l-2-5H20z"/>
-<path fill="#d92332" d="M42 46c-2-14 3-22 12-22s15 8 14 22z"/><path stroke="#d92332" stroke-width="7" stroke-linecap="round" d="m60 32 14 8"/><circle cx="77" cy="42" r="3.6" fill="#fff"/><path fill="#fff" d="M43 42h25v4H43z"/>
-<circle cx="57" cy="18" r="7.5" fill="#f3c6a0"/><path fill="#fff" d="M49 18c1 10 5 13 9 13s8-4 8-11c-5 3-12 3-17-2z"/><path fill="#d92332" d="M49 14c0-9 7-13 12-10 4 2 5 6 5 10z"/><path fill="#d92332" d="M53 5c-5-3-11-1-13 5l7-1z"/><circle cx="39" cy="11" r="3" fill="#fff"/><rect x="47" y="12" width="21" height="4" rx="2" fill="#fff"/><circle cx="62" cy="19" r="1.1" fill="#1b1207"/>
-<path fill="#b3121f" d="M4 36c10 6 58 8 74 2 4-2 8-8 10-12 2 14-2 32-18 34H22C8 60 4 48 4 36z"/><path fill="none" stroke="#f3d27a" stroke-width="2.5" stroke-linecap="round" d="M4 36c10 6 58 8 74 2 4-2 8-8 10-12M22 60l-4 10M66 60l4 10M4 72h78c10 0 14-8 8-13"/></svg></div>
+      <div id="escena-navidad"></div>
       <div class="status"><span></span> CENTRO DE SERVICIOS Y ATENCIÓN</div>
       <h1>Bienvenido a <em>FB Distribuciones</em></h1>
       <p class="intro">Un espacio profesional para conocer nuestros servicios digitales, solicitar asistencia y recibir orientación sobre los procesos de verificación de las distintas plataformas.</p>
@@ -352,18 +362,14 @@ box-sizing:border-box;
       <div class="xmas-line"></div>
       <p class="felices">🎄 ¡Felices fiestas te desea FB Distribuciones! 🎅</p>
   <h2>Oferta de Navidad</h2>
-  <p>Consultá las promociones especiales en nuestros servicios digitales · <b>15% OFF solo por transferencia</b>.</p>
+  <p>Consultá las promociones especiales en nuestros servicios digitales.</p>
   <div class="count" id="count"><div><b id="d">0</b>días</div><div><b id="h">0</b>horas</div><div><b id="m">0</b>min</div><div><b id="sec">0</b>seg</div></div>
   <p>Válida hasta el 25 de enero de 2027.</p>
   <div class="xmas-actions">
     <a class="xmas-btn" id="promo" href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quiero%20consultar%20la%20oferta%20de%20Navidad." target="_blank" rel="noopener">Ver oferta</a>
     <button class="xmas-btn-sec" id="snow" type="button">Pausar efectos</button>
   </div>
-  <svg class="paisaje" viewBox="0 0 360 96" aria-hidden="true"><defs><g id="pino"><path fill="#5b3a1e" d="M-4 0h8v9h-8z"/><path fill="#0e5a34" d="M0-42 28 0h-56z"/><path fill="#137043" d="M0-58 22-20h-44z"/><path fill="#1a8a53" d="M0-74 15-42h-30z"/><circle class="foco" cx="-13" cy="-22" r="2.4" fill="#ff4d5a"/><circle class="foco" cx="9" cy="-26" r="2.4" fill="#f8d568"/><circle class="foco" cx="-4" cy="-38" r="2.4" fill="#6ec6ff"/><circle class="foco" cx="6" cy="-48" r="2.4" fill="#ff9f43"/><circle class="foco" cx="-19" cy="-8" r="2.4" fill="#ff4d5a"/><circle class="foco" cx="17" cy="-9" r="2.4" fill="#f8d568"/><circle class="foco" cx="1" cy="-14" r="2.4" fill="#6ec6ff"/><circle class="foco" cx="-3" cy="-58" r="2.4" fill="#ff9f43"/><path fill="#ffd95a" d="m0-86 3 7 8 .6-6 5 2 7.4-7-4-7 4 2-7.4-6-5 8-.6z"/></g></defs><path fill="#b9d3dd" opacity=".35" d="M0 70c50-24 100-14 150-2s120 6 210-18v46H0z"/><use href="#pino" transform="translate(44 76) scale(0.62)"/>
-  <use href="#pino" transform="translate(92 80) scale(0.86)"/>
-  <use href="#pino" transform="translate(318 72) scale(0.8)"/>
-  <use href="#pino" transform="translate(270 78) scale(0.56)"/>
-  <g transform="translate(118 82)"><path fill="#d92332" d="M0-15h20V0H0z"/><path fill="#f3d27a" d="M8-15h4V0H8zM-1-18h22v4H-1z"/><path fill="none" stroke="#f3d27a" stroke-width="2" d="M10-18c-8-8-9 1 0 0 9 1 8-8 0 0"/></g><g transform="translate(144 82)"><path fill="#1a73e8" d="M0-15h20V0H0z"/><path fill="#fff" d="M8-15h4V0H8zM-1-18h22v4H-1z"/><path fill="none" stroke="#fff" stroke-width="2" d="M10-18c-8-8-9 1 0 0 9 1 8-8 0 0"/></g><g transform="translate(238 82)"><path fill="#e0b64c" d="M0-15h20V0H0z"/><path fill="#b3121f" d="M8-15h4V0H8zM-1-18h22v4H-1z"/><path fill="none" stroke="#b3121f" stroke-width="2" d="M10-18c-8-8-9 1 0 0 9 1 8-8 0 0"/></g><path fill="#f4fafc" d="M0 82c60-12 120-6 180-2s120 4 180-8v24H0z"/></svg>
+  <div id="pie-navidad"></div>
 </section>
 
 <section class="section" id="catalogo">
@@ -457,6 +463,7 @@ box-sizing:border-box;
       <a class="button" id="cart-wa" target="_blank" rel="noopener" style="display:flex;justify-content:center">Pagar y enviar por WhatsApp →</a>
     </div>
   </aside>
+  <script src="navidad.js?v=1"></script>
   <script src="script.js"></script>
   <script src="catalogo.js?v=4"></script>
   <script src="descripciones.js?v=2"></script>
@@ -707,10 +714,10 @@ const end=new Date('2027-01-25T23:59:59-03:00');
 function tick(){const t=Math.max(0,end-Date.now()),v={d:t/864e5,h:t/36e5%24,m:t/6e4%60,sec:t/1e3%60};for(const k in v){if($(k))$(k).textContent=Math.floor(v[k]);}if(!t){$('count').textContent='La oferta finalizó';$('promo').hidden=true;}}
 setInterval(tick,1000);tick();
 const flakes=[...Array(7)].map(()=>{const e=document.createElement('span');e.className='flake';e.textContent='❄';e.style.left=Math.random()*98+'vw';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';return document.body.appendChild(e);});
-/* Nieve y trineo de la portada */
+/* Nieve de la portada */
 const portada=$('oferta');
 $('nieve').innerHTML=[...Array(26)].map(()=>{const t=2+Math.random()*4;return `<i style="left:${Math.random()*100}%;width:${t}px;height:${t}px;opacity:${.3+Math.random()*.6};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*16}s"></i>`;}).join('');
-const medirPortada=()=>{if(!portada.offsetWidth)return;portada.style.setProperty('--ancho',portada.offsetWidth+'px');portada.style.setProperty('--alto',portada.offsetHeight+20+'px');};
+const medirPortada=()=>{if(!portada.offsetWidth)return;portada.style.setProperty('--alto',portada.offsetHeight+20+'px');};
 medirPortada();new ResizeObserver(medirPortada).observe(portada);
 let on=true;$('snow').onclick=()=>{on=!on;portada.classList.toggle('quieto',!on);flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos';};
 $('year').textContent=new Date().getFullYear();
