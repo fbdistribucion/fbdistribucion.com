@@ -23,6 +23,7 @@
 .side-sub{display:flex;flex-direction:column;gap:4px;padding:4px 0 4px 10px}
 .side-sub[hidden]{display:none}
 .side-sub a{color:#cbd5e1;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:.94rem}
+.side-group{color:#ff6b76;font-size:.76rem;font-weight:800;text-transform:uppercase;padding:12px 12px 2px}
 
 #home-main .hero,#home-main .section{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
 #home-main .hero h1,#home-main .hero p,#home-main .hero .accent-line{margin-left:auto;margin-right:auto;text-align:center}
@@ -227,9 +228,10 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
         <button class="chip cat on" type="button" data-f="todos">Todos</button>
         <button class="chip cat" type="button" data-f="ia">Inteligencia artificial</button>
         <button class="chip cat" type="button" data-f="diseno">Diseño</button>
-        <button class="chip cat" type="button" data-f="apps">Apps premium</button>
-        <button class="chip cat" type="button" data-f="streaming">Streaming y música</button>
+        <button class="chip cat" type="button" data-f="streaming">Streaming</button>
+        <button class="chip cat" type="button" data-f="musica">Música</button>
         <button class="chip cat" type="button" data-f="juegos">Juegos</button>
+        <button class="chip cat" type="button" data-f="tarjetas">Tarjetas de regalo</button>
       </div>
       <div class="svc-grid" id="svc-grid"></div>
     </section>
@@ -325,7 +327,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
   </aside>
 
   <script src="script.js"></script>
-  <script src="catalogo.js"></script>
+  <script src="catalogo.js?v=2"></script>
   <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -345,14 +347,39 @@ function goHome(){menu(false);drawer(false);showView('home-main');top0();}
 
 /* Catálogo en inicio, barra lateral y reseñas */
 $('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${s.color[1]}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p><button class="svc-btn" type="button">Ver opciones →</button></article>`).join('');
-$('side-service-menu').innerHTML=CATALOGO.map((s,i)=>`<a href="#" data-i="${i}">${s.nombre}</a>`).join('');
+const GRUPOS=[['ia','Inteligencia Artificial'],['streaming','Streaming'],['musica','Música'],['diseno','Diseño'],['juegos','Juegos'],['tarjetas','Tarjetas de regalo']];
+const MUSICA=['Spotify','YouTube Music','Apple Music','Apple One','Deezer','Tidal','Qobuz','Anghami'];
+const SOLO_TARJETAS=['Cinemark','Ticketmaster'];
+/* De más conocido a menos conocido */
+const ORDEN=['ChatGPT','Gemini','Claude','Grok','Perplexity','DeepSeek','Midjourney','Suno','Google Veo','Runway','Kling AI','HeyGen','Adobe Firefly','Stable Diffusion','Flux AI','Ideogram','Rita AI',
+'Netflix','YouTube','Prime Video','Disney+','HBO Max','Paramount+','Crunchyroll','Apple TV','ViX','Twitch','DAZN','Rakuten TV',
+'Spotify','YouTube Music','Apple Music','Apple One','Deezer','Tidal','Anghami','Qobuz',
+'Canva','CapCut','Microsoft Office','Adobe Express','Acrobat','Figma AI','Recraft','Kittl','Looka','Uizard','Designs.ai',
+'Roblox','Fortnite','Minecraft','Free Fire','GTA 5','Call of Duty','Call of Duty: Mobile','League of Legends','Valorant','PUBG Mobile','Genshin Impact','EA SPORTS FC','Steam','Clash of Clans','Clash Royale','Brawl Stars','Pokémon GO','Apex Legends'];
+function categorias(s){
+  const c=[];
+  if(s.cat.includes('ia'))c.push('ia');
+  if(s.cat.includes('diseno')||s.cat.includes('apps'))c.push('diseno');
+  if(s.cat.includes('juegos'))c.push('juegos');
+  if(s.cat.includes('streaming')){
+    if(MUSICA.includes(s.nombre))c.push('musica');
+    if((!MUSICA.includes(s.nombre)||s.nombre==='Apple One')&&!SOLO_TARJETAS.includes(s.nombre))c.push('streaming');
+  }
+  if(s.tarjetas?.length)c.push('tarjetas');
+  return c;
+}
+const rango=s=>{const r=ORDEN.indexOf(s.nombre);return r<0?999:r;};
+$('side-service-menu').innerHTML=GRUPOS.map(([k,titulo])=>{
+  const lista=CATALOGO.map((s,i)=>[s,i]).filter(([s])=>categorias(s)[0]===k).sort((a,b)=>rango(a[0])-rango(b[0]));
+  return lista.length?`<div class="side-group">${titulo}</div>`+lista.map(([s,i])=>`<a href="#" data-i="${i}">${s.nombre}</a>`).join(''):'';
+}).join('');
 $('review-service').innerHTML+=CATALOGO.map(s=>`<option>${s.nombre}</option>`).join('');
-document.querySelectorAll('.svc-card button').forEach(b=>b.onclick=()=>openService(CATALOGO[b.closest('.item').dataset.i]));
+document.querySelectorAll('.svc-card button').forEach(b=>b.onclick=()=>openService(CATALOGO[b.closest('.item').dataset.i],f==='tarjetas'?'tarjetas':''));
 document.querySelectorAll('#side-service-menu a').forEach(a=>a.onclick=e=>{e.preventDefault();openService(CATALOGO[a.dataset.i]);});
 
 /* Servicio */
-function openService(s){
-  svc=s;sec=SECCIONES.find(([k])=>s[k]?.length)[0];plan=0;modo='Todas';
+function openService(s,inicial){
+  svc=s;sec=inicial||SECCIONES.find(([k])=>s[k]?.length)[0];plan=0;modo='Todas';
   menu(false);showView('service-page');
   $('sp-title').textContent=s.nombre;$('sp-desc').textContent=s.desc;
   renderService();top0();
@@ -480,7 +507,7 @@ $('recharge-email').oninput=()=>{saveCart();renderCart();};
 $('pay-transfer').onchange=$('pay-other').onchange=renderCart;
 
 let f='todos';
-function filtrar(){const q=$('search').value.toLowerCase();document.querySelectorAll('.item').forEach(el=>{const s=CATALOGO[el.dataset.i];el.hidden=!((f==='todos'||s.cat.includes(f))&&s.nombre.toLowerCase().includes(q));});}
+function filtrar(){const q=$('search').value.toLowerCase();document.querySelectorAll('.item').forEach(el=>{const s=CATALOGO[el.dataset.i];el.hidden=!((f==='todos'||categorias(s).includes(f))&&s.nombre.toLowerCase().includes(q));});}
 $('search').oninput=filtrar;
 document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));filtrar();});
 
