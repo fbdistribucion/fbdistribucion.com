@@ -338,7 +338,7 @@ const $=id=>document.getElementById(id);
 const ALIAS='fb.digital.mp',WA='5491178250353',STORAGE_KEY='fb_dist_cart_v3';
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SECCIONES=[['planes','Suscripciones'],['tarjetas','Tarjetas de regalo'],['recargas','Recargas'],['cuentas','Cuentas']];
+const SECCIONES=[['planes','Suscripciones'],['cuentas','Cuentas'],['recargas','Recargas'],['tarjetas','Tarjetas de regalo']];
 const bg=s=>`linear-gradient(135deg,${s.color[0]},${s.color[1]})`;
 let svc=CATALOGO[0],sec='planes',plan=0,modo='Todas',cart=[],actual=[];
 
@@ -361,6 +361,7 @@ const COLOR_MARCA={
 'GTA 5':'14532d 65a30d','League of Legends':'0a1428 c89b3c','Genshin Impact':'1e3a5f c9a35b','Free Fire':'9a3412 f59e0b','PUBG Mobile':'1f1a0d d99a00','EA SPORTS FC':'022c22 059669','Steam':'171a21 1a9fff','Apex Legends':'450a0a da292a','Forza Horizon 6':'831843 f97316'
 };
 CATALOGO.forEach(s=>{if(COLOR_MARCA[s.nombre])s.color=COLOR_MARCA[s.nombre].split(' ').map(c=>'#'+c);});
+CATALOGO.forEach(s=>{if(s.desc.startsWith('Juego: '))s.desc='Juego: '+['cuentas','recargas','tarjetas'].filter(x=>s.desc.includes(x)).join(', ')+'.';});
 
 /* Catálogo en inicio, barra lateral y reseñas */
 $('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p><button class="svc-btn" type="button">Ver opciones</button></article>`).join('');
@@ -493,7 +494,7 @@ const stars=()=>document.querySelectorAll('#star-pick button').forEach(x=>x.clas
 document.querySelectorAll('#star-pick button').forEach(b=>b.onclick=()=>{rating=Number(b.dataset.star);stars();});
 $('review-text').oninput=()=>$('review-count').textContent=`${$('review-text').value.length} / 1000`;
 /* Reseñas: plan y duración según el servicio */
-const opcionesPlan=s=>[...(s.planes||[]).map(p=>({v:p.nombre,dur:true})),...(s.tarjetas||[]).map(t=>({v:`Tarjeta ${t.monto}`})),...(s.recargas||[]).map(x=>({v:x.nombre})),...(s.cuentas||[]).map(x=>({v:x.nombre}))];
+const opcionesPlan=s=>[...(s.planes||[]).map(p=>({v:p.nombre,dur:true})),...(s.cuentas||[]).map(x=>({v:x.nombre})),...(s.recargas||[]).map(x=>({v:x.nombre})),...(s.tarjetas||[]).map(t=>({v:`Tarjeta ${t.monto}`}))];
 const reviewSvc=()=>CATALOGO.find(s=>s.nombre===$('review-service').value);
 const reviewOpt=()=>{const s=reviewSvc();return s&&opcionesPlan(s).find(o=>o.v===$('review-plan').value);};
 function cargarPlanes(){
