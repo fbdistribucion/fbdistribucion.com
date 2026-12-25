@@ -13,7 +13,7 @@
 header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a0b;box-shadow:0 0 0 100vmax #0a0a0b;clip-path:inset(0 -100vmax)}
 .head-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .menu-btn{border:0;background:transparent;box-shadow:none;color:#d92332;padding:8px;font:inherit;line-height:1;cursor:pointer}
-.menu-btn{font-size:1.75rem;width:40px;height:40px;padding:0}
+.menu-btn{font-size:1.9rem}
 .nav-backdrop{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .nav-backdrop.open{opacity:1;pointer-events:auto}
 .side-drawer{position:fixed;top:0;right:0;width:min(320px,88vw);height:100dvh;z-index:48;background:#0b0b0b;border:0;padding:18px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility .28s ease}
@@ -56,15 +56,9 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center}
 #search{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:14px;border:1px solid #2e3440;background:#12151a;color:#fff;font:inherit;text-align:center}
 .item[hidden]{display:none!important}
 details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
-.faq-ps{margin:14px 0 0;padding:8px 6px;border-top:1px solid #d92332;background:transparent;font-size:.7rem;line-height:1.45;color:#94a3b8}
-.faq-ps p{margin:6px 0}
-#cart{height:40px;min-width:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#d92332;color:#fff;padding:0 9px;border-radius:99px;font:inherit;font-size:.85rem;line-height:1.15;font-weight:800;border:0;cursor:pointer;white-space:nowrap}
-#cart small{font-size:.68rem}
-/* Logo, nombre, carrito y menú con el mismo tamaño */
-header.topbar{gap:8px}
-header.topbar .brand{font-size:clamp(1rem,4.7vw,1.3rem);gap:8px}
-header.topbar .brand-mark{width:40px;height:40px;font-size:1rem}
-.flake{position:fixed;top:-20px;z-index:15;pointer-events:none;color:#fff;animation:fall linear infinite}
+.faq-ps{margin:14px 0 0;padding:12px 14px;border-top:3px solid #d92332;background:transparent;border-radius:10px;font-size:.9rem;line-height:1.55;color:#cbd5e1}
+#cart{background:#d92332;color:#fff;padding:8px 12px;border-radius:99px;font:inherit;font-size:.85rem;font-weight:800;border:0;cursor:pointer;white-space:nowrap}
+.flake{position:fixed;top:-20px;z-index:15;pointer-events:none;color:#fff;opacity:.5;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.flake{display:none}}
 .terms-box{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6;color:#cbd5e1}
@@ -141,7 +135,7 @@ header.topbar .brand-mark{width:40px;height:40px;font-size:1rem}
   <header class="topbar">
     <a class="brand" href="#" id="brand-home"><span class="brand-mark">FB</span><span>FB <b>Distribuciones</b></span></a>
     <div class="head-actions">
-      <button id="cart" type="button" aria-label="Abrir carrito">🛒</button>
+      <button id="cart" type="button" aria-label="Abrir carrito">🛒 0</button>
       <button class="menu-btn" id="menu-open" type="button" aria-label="Abrir barra lateral">☰</button>
     </div>
   </header>
@@ -183,7 +177,6 @@ header.topbar .brand-mark{width:40px;height:40px;font-size:1rem}
     <div class="sp-topbar"><button class="chip on" type="button" id="faq-back">← Volver al inicio</button></div>
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿Cómo comprar?</summary><ol><li><b>Elegí tu plan</b> y agregalo al carrito.</li><li><b>Pagá:</b> con transferencia al alias <b>fb.digital.mp</b> tenés 15% OFF.</li><li><b>Enviá tu comprobante</b> por WhatsApp junto con el detalle del pedido.</li></ol></details>
-    <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>Al comprar a través de la página, su servicio será entregado de forma <b>inmediata</b>, según la modalidad contratada.</p><p>Si es modalidad <b>Recargable</b>, le pedimos un poco más de paciencia, ya que la activación se realiza de forma manual y puede demorar hasta <b>24 horas</b>.</p><p>Si paga por <b>transferencia</b>, recibirá su servicio por <b>WhatsApp</b>.</p></details>
     <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> ingreso compartido con demás usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
     <details><summary>¿Cuánto tarda la entrega?</summary><p>Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p></details>
     <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>Para poder brindarle el servicio en modalidad <b>Recargable</b>, es necesario que nos proporcione tanto el correo electrónico como la contraseña asociados a su cuenta. Estos datos son indispensables para llevar a cabo el proceso de recarga y garantizar la correcta activación del servicio.</p><p>Una vez finalizado el procedimiento, podrá modificar libremente sus credenciales de acceso, tanto el correo electrónico como la contraseña, si así lo desea.</p></details>
@@ -507,7 +500,7 @@ function resumen(){
 }
 function renderCart(){
   const qty=cart.reduce((s,x)=>s+x.qty,0),r=resumen();
-  $('cart').innerHTML=qty?`<span>🛒 ${qty}</span><small>${fmt(r.total)}</small>`:'🛒';
+  $('cart').textContent=qty?`🛒 ${qty} · ${fmt(r.total)}`:'🛒 0';
   $('cart-subtotal').textContent=fmt(r.subtotal);$('cart-discount').textContent=`-${fmt(r.discount)}`;$('cart-total').textContent=fmt(r.total);
   $('cart-discount-row').style.display=r.discount?'flex':'none';
   $('recharge-email-wrap').hidden=!cart.some(x=>x.recarga);
@@ -593,7 +586,7 @@ document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{f=b.dataset.f;docume
 const end=new Date('2027-01-25T23:59:59-03:00');
 function tick(){const t=Math.max(0,end-Date.now()),v={d:t/864e5,h:t/36e5%24,m:t/6e4%60,sec:t/1e3%60};for(const k in v){if($(k))$(k).textContent=Math.floor(v[k]);}if(!t){$('count').textContent='La oferta finalizó';$('promo').hidden=true;}}
 setInterval(tick,1000);tick();
-const flakes=[...Array(25)].map(()=>{const e=document.createElement('span');e.className='flake';e.textContent='❄';e.style.left=Math.random()*98+'vw';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';return document.body.appendChild(e);});
+const flakes=[...Array(7)].map(()=>{const e=document.createElement('span');e.className='flake';e.textContent='❄';e.style.left=Math.random()*98+'vw';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';return document.body.appendChild(e);});
 let on=true;$('snow').onclick=()=>{on=!on;flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos';};
 $('year').textContent=new Date().getFullYear();
 cargarResenas();renderCart();
