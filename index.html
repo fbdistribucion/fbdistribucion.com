@@ -508,13 +508,58 @@ const COLOR_MARCA={
 };
 CATALOGO.forEach(s=>{if(COLOR_MARCA[s.nombre])s.color=COLOR_MARCA[s.nombre].split(' ').map(c=>'#'+c);});
 const MUSICA=['Spotify','YouTube Music','Apple Music','Apple One','Deezer','Tidal','Qobuz','Anghami'];
-const giftCards=()=>[10,15,20,25,50,100].map(m=>({monto:'USD '+m,precio:m*100}));
+/* ===== TARJETAS DE REGALO (Estados Unidos) =====
+   DOLAR: pesos que cobra por cada dólar de la tarjeta. Cambie solo este número para actualizar todos los precios.
+   Cada servicio: valores en USD, para qué sirve, dónde se canjea y, si hace falta, marca real y aviso de región.
+   El servicio que no esté en esta lista no muestra tarjetas. */
+const DOLAR=2550;
+const EURO=DOLAR*1.2;
+const EEUU='Tarjeta de Estados Unidos: la cuenta donde se canjea debe ser de esa región.';
+const APPLE=[[15,25,50,100,200],'Saldo para pagar suscripciones y compras en Apple.','Se canjea en la App Store.','Apple'];
+const BLIZZARD=[[20,50,100],'Saldo para juegos y contenido en Battle.net (PC).','Se canjea en la cuenta de Battle.net.','Battle.net'];
+const EA=[[15,25],'Saldo para juegos y contenido de EA en PC.','Se canjea en la cuenta de EA.','EA'];
+const RIOT=[[10,25,50,100],'Saldo para comprar la moneda del juego.','Se canjea en la tienda del juego, opción de tarjetas y códigos prepagos.'];
+const YT=[[25,50,100],'Saldo para YouTube Premium, YouTube Music Premium, películas y membresías.','Se canjea en youtube.com/redeem.','YouTube'];
+const TARJETAS_USA={
+'ChatGPT':[[25,50,100,200],'Saldo para pagar suscripciones, renovaciones y créditos de ChatGPT.','Se canjea en chatgpt.com/redeem, solo desde la web.'],
+'Gemini':[[10,25,50,100],'Saldo de Google Play para pagar los planes de Google AI.','Se canjea en play.google.com/redeem.','Google Play'],
+'Netflix':[[15,25,30,50,60,100],'Saldo para cualquier plan de Netflix.','Se canjea en netflix.com/redeem.'],
+'Disney+':[[25,50,100],'Saldo para la suscripción a Disney+ facturada por Disney.','Se canjea en la web de Disney+.'],
+'Prime Video':[[25,50,100],'Saldo de Amazon para pagar Prime Video.','Se canjea en amazon.com/redeem.','Amazon'],
+'Paramount+':[[25,50,100],'Saldo para la suscripción a Paramount+.','Se canjea en la web de Paramount+.'],
+'Crunchyroll':[[[13.99,'1 mes'],[40.99,'3 meses']],'Membresía Mega Fan por el tiempo elegido.','Se canjea en crunchyroll.com/redeem.'],
+'Apple TV':APPLE,'Apple Music':APPLE,'Apple One':APPLE,
+'DAZN':[[[19.99,'1 mes'],[99.99,'12 meses']],'Suscripción a DAZN por el tiempo elegido.','Se canjea en dazn.com/redeem.'],
+'Twitch':[[15,20,25,50,100,150],'Saldo para suscripciones a canales y Bits.','Se canjea en twitch.tv/redeem.'],
+'Rakuten TV':[[10,25,50,100],'Saldo para alquilar o comprar películas y series.','Se canjea en rakuten.tv/es.',,'Tarjeta de España, en euros: solo sirve en cuentas de ese país.','EUR'],
+'Cinemark':[[10,20,25,50,100],'Saldo para entradas y confitería.','Se canjea en cinemark.com o en la boletería.',,'Válida únicamente en cines Cinemark de Estados Unidos.'],
+'Ticketmaster':[[25,50,100,200,500],'Saldo para entradas de eventos.','Se canjea en ticketmaster.com.',,'Válida para la web de Ticketmaster de Estados Unidos.'],
+'YouTube':YT,'YouTube Music':YT,
+'Spotify':[[10,30,60,[99,'12 meses']],'Saldo para Spotify Premium Individual.','Se canjea en spotify.com/redeem.'],
+'Deezer':[[[11.99,'1 mes']],'Un mes de Deezer Premium.','Se canjea en deezer.com/gift.'],
+'Tidal':[[20,60],'Saldo para la suscripción a TIDAL.','Se canjea en la web de TIDAL.'],
+'Roblox':[[10,15,20,25,30,40,50,75,100,200],'Saldo para Robux o Premium, con un artículo virtual.','Se canjea en roblox.com/redeem.'],
+'Fortnite':[[15,30,50,100],'Saldo de Epic Games para paVos, Fortnite Crew y juegos.','Se canjea en epicgames.com/redeem.'],
+'Minecraft':[[[9.99,'1.720 Minecoins'],[19.99,'3.500 Minecoins']],'Minecoins para comprar en el Marketplace de Minecraft.','Se canjea con la cuenta de Microsoft.'],
+'Call of Duty':BLIZZARD,'Diablo IV':BLIZZARD,
+'Steam':[[10,20,25,50,100],'Saldo para juegos y contenido en Steam.','Se canjea en la cuenta de Steam.',,'La moneda y la región dependen de la cuenta de Steam: consulte antes de comprar.'],
+'Valorant':RIOT,'League of Legends':RIOT,
+'PUBG Mobile':[[[.99,'60 UC'],[4.99,'325 UC'],[9.99,'660 UC'],[24.99,'1.800 UC'],[49.99,'3.850 UC'],[99.99,'8.100 UC']],'UC para PUBG Mobile.','Se canjea en Midasbuy con el ID de jugador.',,'Código global: no sirve en China, Japón, Corea, Taiwán ni Vietnam.'],
+'EA SPORTS FC':EA,'Apex Legends':EA,
+'Final Fantasy XIV':[[[29.99,'60 días']],'Sesenta días de tiempo de juego.','Se canjea en Mog Station.'],
+'Old School RuneScape':[[10,25],'Saldo para membresía y Bonds.','Se canjea en la web de RuneScape.']
+};
+const tarjetasDe=s=>{
+  const t=TARJETAS_USA[s.nombre];if(!t)return undefined;
+  const [valores,uso,canje,marca=s.nombre,region=EEUU,moneda='USD']=t;
+  return valores.map(v=>{const [usd,extra]=[].concat(v);return {monto:`${moneda} ${String(usd).replace('.',',')}`+(extra?` (${extra})`:''),precio:Math.ceil(usd*(moneda==='EUR'?EURO:DOLAR)/100)*100,marca,incluye:[uso,'Código digital para canjear.',canje,region]};});
+};
+CATALOGO.forEach(s=>{s.tarjetas=tarjetasDe(s);});
 CATALOGO.forEach(s=>{
   const juego=s.cat.includes('juegos');
   if(!juego&&!s.planes?.length)return;
-  if(!s.tarjetas?.length){s.tarjetas=giftCards();s.infoTarjeta=[`Saldo para ${s.nombre}`,'La región y la plataforma deben coincidir'];}
   if(juego){
-    s.desc='Cuentas, recargas y tarjetas de regalo.';
+    s.desc=s.tarjetas?'Cuentas, recargas y tarjetas de regalo.':'Cuentas y recargas para el juego.';
     if(!s.cuentas?.length)s.cuentas=[{nombre:'Cuenta',precio:1000,incluye:[`Cuenta de ${s.nombre}`,'Nivel y contenido a confirmar por WhatsApp']}];
     if(!s.recargas?.length)s.recargas=['chico','mediano','grande'].map((t,i)=>({nombre:`Recarga: paquete ${t}`,precio:(i+1)*1000,incluye:[`Recarga para ${s.nombre}`,'Cantidad exacta a confirmar por WhatsApp','Necesitamos tu ID o datos de la cuenta']}));
   }else if(!MUSICA.includes(s.nombre)){s.modos=[...ORDEN_MODOS];s.factores=null;}
@@ -562,7 +607,7 @@ document.querySelectorAll('.svc-card button').forEach(b=>b.onclick=()=>openServi
 document.querySelectorAll('#side-service-menu a').forEach(a=>a.onclick=e=>{e.preventDefault();openService(CATALOGO[a.dataset.i]);});
 
 function openService(s,inicial){
-  svc=s;sec=inicial||SECCIONES.find(([k])=>s[k]?.length)[0];plan=0;modo=MUSICA.includes(s.nombre)?ordenarModos(s)[0]:'Todas';
+  svc=s;sec=(s[inicial]?.length&&inicial)||SECCIONES.find(([k])=>s[k]?.length)[0];plan=0;modo=MUSICA.includes(s.nombre)?ordenarModos(s)[0]:'Todas';
   menu(false);showView('service-page');
   $('sp-title').textContent=s.nombre;$('sp-desc').textContent=s.desc;
   renderService();top0();
@@ -583,8 +628,8 @@ function productos(){
   }
   const tipo={tarjetas:'Tarjeta de regalo',recargas:'Recarga',cuentas:'Cuenta'}[sec];
   return s[sec].map(x=>({
-    id:`${s.nombre}|${sec}|${x.nombre||x.monto}`,name:sec==='tarjetas'?`Tarjeta ${s.nombre} ${x.monto}`:`${s.nombre} · ${x.nombre}`,
-    tipo,medida:x.monto||x.nombre,price:x.precio,incluye:x.incluye||s.infoTarjeta||[],entrega:'',recarga:sec==='recargas'}));
+    id:`${s.nombre}|${sec}|${x.nombre||x.monto}`,name:sec==='tarjetas'?`Tarjeta ${x.marca} ${x.monto}`:`${s.nombre} · ${x.nombre}`,
+    tipo,medida:x.monto||x.nombre,price:x.precio,incluye:x.incluye||[],entrega:'',recarga:sec==='recargas'}));
 }
 function renderService(){
   const secs=SECCIONES.filter(([k])=>svc[k]?.length),conPlanes=!!svc.planes?.length;
@@ -605,7 +650,7 @@ function openDetail(p){
   $('dp-title').textContent=p.name;$('dp-sub').textContent=`${p.tipo} · ${p.medida}`;
   $('dp-mod').textContent=p.tipo;$('dp-days').textContent=p.medida;
   $('dp-price').textContent=fmt(p.price);$('dp-transfer').textContent=fmt(p.price*0.85);
-  const info=typeof describir==='function'?describir(p,svc,sec):null;
+  const info=sec==='tarjetas'?{intro:`${p.name}, para uso propio o para regalar. Incluye:`,incluye:p.incluye}:typeof describir==='function'?describir(p,svc,sec):null;
   $('dp-intro').hidden=!info;$('dp-intro').textContent=info?info.intro:'';
   $('dp-includes').innerHTML=(info?info.incluye:p.incluye).map(x=>`<li>${x}</li>`).join('');
   $('dp-add').onclick=()=>{addCart(p,$('dp-add'));drawer(true);};
@@ -613,7 +658,7 @@ function openDetail(p){
   top0();
 }
 
-try{const g=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(g?.items)cart=g.items;if(g?.email)$('recharge-email').value=g.email;}catch(_){}
+try{const g=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(g?.items)cart=g.items.filter(x=>{const [n,k,m]=x.id.split('|');if(k!=='tarjetas')return true;const t=CATALOGO.find(s=>s.nombre===n)?.tarjetas?.find(t=>t.monto===m);if(t){x.price=t.precio;x.name=`Tarjeta ${t.marca} ${m}`;}return !!t;});if(g?.email)$('recharge-email').value=g.email;}catch(_){}
 function saveCart(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({items:cart,email:$('recharge-email').value.trim()}));}catch(_){}}
 function addCart(p,btn){
   const f=cart.find(x=>x.id===p.id);
