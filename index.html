@@ -32,22 +32,39 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .card:hover{box-shadow:0 0 18px rgba(224,182,76,.28)}
 .button{box-shadow:0 0 16px rgba(224,182,76,.25)}
 
-/* Apartado del servicio elegido */
-.service-panel{margin:20px 16px;padding:22px;border-radius:18px;border:1px solid #e0b64c;background:rgba(15,15,18,.94);box-shadow:0 0 26px rgba(224,182,76,.22)}
-.service-panel[hidden]{display:none}
-.service-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+/* Vista separada del servicio (no se mezcla con el resto de la página) */
+.service-page{max-width:1040px;margin:18px auto;padding:0 14px 40px}
+.service-page[hidden]{display:none}
+.sp-topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .badge{font-size:.82rem;padding:5px 11px;border-radius:999px;border:1px solid #e0b64c88;color:#f3d27a;background:#e0b64c18}
-.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.plan-box{border:1px solid #8886;border-radius:14px;padding:14px;background:#121216;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.plan-box:hover{border-color:#e0b64c;box-shadow:0 0 14px rgba(224,182,76,.22)}
-.plan-price{font-size:1.3rem;font-weight:800;color:#f3d27a}
-.plan-note{font-size:.84rem;opacity:.85;margin:4px 0 0}
 
-/* Drawer del carrito */
-.cart-backdrop{position:fixed;inset:0;background:#0009;z-index:35}
+/* Grilla tipo tienda (como la captura de referencia) */
+.store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.store-grid{gap:10px}}
+.store-card{background:#15181c;border:1px solid #2b3038;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.store-img{position:relative;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px;text-align:center;color:#fff;font-weight:800;overflow:hidden}
+.store-img svg{width:46px;height:46px;margin-bottom:6px;filter:drop-shadow(0 0 10px rgba(0,0,0,.45))}
+.store-img .tag{position:absolute;top:8px;left:8px;background:#000a;border:1px solid #fff3;padding:3px 8px;border-radius:999px;font-size:.72rem}
+.store-body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.store-cat{font-size:.72rem;letter-spacing:.8px;color:#9aa3b2;font-weight:700;text-transform:uppercase}
+.store-title{margin:0;font-size:1rem;line-height:1.2}
+.store-avail{font-size:.78rem;color:#39d98a;font-weight:600}
+.store-desc{font-size:.8rem;color:#b8c0cc;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.store-price-lbl{font-size:.75rem;color:#9aa3b2;margin-top:4px}
+.store-price{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px}
+.btn-detail{width:100%;padding:10px;border-radius:10px;border:1px solid #4a3548;background:#2a1d2b;color:#fff;font-weight:700;cursor:pointer}
+.btn-cart{width:100%;padding:10px;border-radius:10px;border:0;background:#ff4d6d;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(255,77,109,.35)}
+
+/* Modal detalle */
+.modal-bg{position:fixed;inset:0;background:#000b;z-index:60;display:grid;place-items:center;padding:16px}
+.modal-bg[hidden]{display:none}
+.modal-box{width:min(460px,100%);background:#15181c;border:1px solid #e0b64c;border-radius:18px;padding:20px}
+
+/* Drawer carrito */
+.cart-backdrop{position:fixed;inset:0;background:#0009;z-index:45}
 .cart-backdrop[hidden]{display:none}
-.cart-drawer{position:fixed;top:0;right:0;width:min(390px,100vw);height:100vh;z-index:40;background:#111115;border-left:1px solid #e0b64c;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.cart-drawer{position:fixed;top:0;right:0;width:min(390px,100vw);height:100vh;z-index:50;background:#111115;border-left:1px solid #e0b64c;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto}
 .cart-drawer[hidden]{display:none}
 .alias-box{border:1px dashed #e0b64c;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#e0b64c14}
 .cart-row{border:1px solid #8885;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -57,47 +74,57 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">FB</span><span>FB <b>DISTRIBUCION</b></span></a>
+    <a class="brand" href="#" id="brand-home"><span class="brand-mark">FB</span><span>FB <b>DISTRIBUCION</b></span></a>
     <nav>
       <div class="dropdown">
         <button class="nav-button" type="button" aria-expanded="false" aria-controls="service-menu">Servicios <span aria-hidden="true">▾</span></button>
         <div class="dropdown-menu" id="service-menu">
-          <a href="#servicio-panel" data-service="ChatGPT">ChatGPT</a>
-          <a href="#servicio-panel" data-service="Claude">Claude</a>
-          <a href="#servicio-panel" data-service="Gemini">Gemini</a>
-          <a href="#servicio-panel" data-service="CapCut">CapCut</a>
-          <a href="#servicio-panel" data-service="Canva">Canva</a>
-          <a href="#servicio-panel" data-service="Microsoft Office">Microsoft Office</a>
+          <a href="#servicio" data-service="ChatGPT">ChatGPT</a>
+          <a href="#servicio" data-service="Claude">Claude</a>
+          <a href="#servicio" data-service="Gemini">Gemini</a>
+          <a href="#servicio" data-service="CapCut">CapCut</a>
+          <a href="#servicio" data-service="Canva">Canva</a>
+          <a href="#servicio" data-service="Microsoft Office">Microsoft Office</a>
         </div>
       </div>
-      <a href="#oferta">Ofertas</a>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#codigos">Códigos</a>
-      <a href="#asistencia">Asistencia</a>
+      <a href="#oferta" class="home-nav">Ofertas</a>
+      <a href="#catalogo" class="home-nav">Catálogo</a>
+      <a href="#codigos" class="home-nav">Códigos</a>
+      <a href="#asistencia" class="home-nav">Asistencia</a>
     </nav>
   </header>
 
-  <main>
-    <section class="service-panel" id="servicio-panel" hidden>
-      <div class="service-head">
-        <div>
-          <p class="eyebrow" id="sp-cat">SERVICIO</p>
-          <h2 id="sp-title" style="margin:0;">ChatGPT</h2>
-          <p class="muted" id="sp-desc" style="margin:4px 0 0;"></p>
-        </div>
-        <button class="chip" type="button" id="sp-close">Cerrar ✕</button>
+  <!-- APARTADO SEPARADO DEL SERVICIO (oculta el resto de la página al abrirse) -->
+  <section class="service-page" id="service-page" hidden>
+    <div class="sp-topbar">
+      <button class="chip on" type="button" id="back-home">← Volver al inicio</button>
+      <div class="row" style="margin:0;">
+        <button class="chip svc-tab" type="button" data-s="ChatGPT">ChatGPT</button>
+        <button class="chip svc-tab" type="button" data-s="Claude">Claude</button>
+        <button class="chip svc-tab" type="button" data-s="Gemini">Gemini</button>
+        <button class="chip svc-tab" type="button" data-s="CapCut">CapCut</button>
+        <button class="chip svc-tab" type="button" data-s="Canva">Canva</button>
+        <button class="chip svc-tab" type="button" data-s="Microsoft Office">Office</button>
       </div>
-      <div class="badges" id="sp-badges"></div>
-      <div class="row" id="sp-mods" style="justify-content:flex-start;">
-        <button class="chip mod on" type="button" data-mod="Todas">Todas</button>
-        <button class="chip mod" type="button" data-mod="Compartida">Compartida</button>
-        <button class="chip mod" type="button" data-mod="Privada">Privada</button>
-        <button class="chip mod" type="button" data-mod="Recargable">Recargable</button>
-        <button class="chip mod" type="button" data-mod="Acceso Completo">Acceso Completo</button>
-      </div>
-      <div class="plan-grid" id="sp-plans"></div>
-    </section>
+    </div>
 
+    <p class="eyebrow" id="sp-cat">SERVICIO</p>
+    <h2 id="sp-title" style="margin:0;">ChatGPT</h2>
+    <p class="muted" id="sp-desc" style="margin:6px 0 0;"></p>
+    <div class="badges" id="sp-badges"></div>
+
+    <div class="row" id="sp-mods" style="justify-content:flex-start;">
+      <button class="chip mod on" type="button" data-mod="Todas">Todas</button>
+      <button class="chip mod" type="button" data-mod="Compartida">Compartida</button>
+      <button class="chip mod" type="button" data-mod="Privada">Privada</button>
+      <button class="chip mod" type="button" data-mod="Recargable">Recargable</button>
+      <button class="chip mod" type="button" data-mod="Acceso Completo">Acceso Completo</button>
+    </div>
+
+    <div class="store-grid" id="store-grid"></div>
+  </section>
+
+  <main id="home-main">
     <section class="xmas" id="oferta">
       <p>🎄 ¡Felices fiestas te desea FB DISTRIBUCION! 🎅</p>
       <h2>Oferta de Navidad</h2>
@@ -170,12 +197,12 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
         <button class="chip cat" type="button" data-f="apps">Apps premium</button>
       </div>
       <div class="cards">
-        <article class="card item" data-cat="ia" data-name="ChatGPT"><h3>ChatGPT</h3><p>1 mes, 3 meses, 6 meses y 1 año en todas las modalidades.</p><button class="chip open-svc" type="button">Ver planes y precios</button></article>
-        <article class="card item" data-cat="ia" data-name="Claude"><h3>Claude</h3><p>1 mes, 3 meses, 6 meses y 1 año en todas las modalidades.</p><button class="chip open-svc" type="button">Ver planes y precios</button></article>
-        <article class="card item" data-cat="ia" data-name="Gemini"><h3>Gemini</h3><p>1 mes, 3 meses, 6 meses y 1 año en todas las modalidades.</p><button class="chip open-svc" type="button">Ver planes y precios</button></article>
-        <article class="card item" data-cat="apps" data-name="CapCut"><h3>CapCut</h3><p>1 mes, 3 meses, 6 meses y 1 año en todas las modalidades.</p><button class="chip open-svc" type="button">Ver planes y precios</button></article>
-        <article class="card item" data-cat="apps" data-name="Canva"><h3>Canva</h3><p>1 mes, 3 meses, 6 meses y 1 año en todas las modalidades.</p><button class="chip open-svc" type="button">Ver planes y precios</button></article>
-        <article class="card item" data-cat="apps" data-name="Microsoft Office"><h3>Microsoft Office</h3><p>1 mes, 3 meses, 6 meses y 1 año en todas las modalidades.</p><button class="chip open-svc" type="button">Ver planes y precios</button></article>
+        <article class="card item" data-cat="ia" data-name="ChatGPT"><h3>ChatGPT</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="ia" data-name="Claude"><h3>Claude</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="ia" data-name="Gemini"><h3>Gemini</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="apps" data-name="CapCut"><h3>CapCut</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="apps" data-name="Canva"><h3>Canva</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="apps" data-name="Microsoft Office"><h3>Microsoft Office</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
       </div>
     </section>
 
@@ -183,9 +210,9 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <p class="eyebrow">CÓMO COMPRAR</p>
       <h2>En tres pasos</h2>
       <div class="cards">
-        <article class="card"><div class="symbol">1</div><h3>Elegí</h3><p>Agregá los servicios que te interesan a tu pedido.</p></article>
-        <article class="card"><div class="symbol">2</div><h3>Consultá</h3><p>Envianos el pedido por WhatsApp y confirmá precio y condiciones.</p></article>
-        <article class="card"><div class="symbol">3</div><h3>Pagá</h3><p>Transferí al alias <b>fb.digital.mp</b> y enviá el comprobante.</p></article>
+        <article class="card"><div class="symbol">1</div><h3>Elegí</h3><p>Entrá al servicio y agregá los planes al carrito.</p></article>
+        <article class="card"><div class="symbol">2</div><h3>Transferí</h3><p>Pagá al alias <b>fb.digital.mp</b> desde el carrito.</p></article>
+        <article class="card"><div class="symbol">3</div><h3>Confirmá</h3><p>Enviá el pedido y comprobante por WhatsApp.</p></article>
       </div>
     </section>
 
@@ -217,6 +244,23 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
     <small>Sitio independiente; no está afiliado a OpenAI ni a los servicios mencionados.</small>
   </footer>
 
+  <!-- Modal Ver detalle > -->
+  <div class="modal-bg" id="modal-bg" hidden>
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h3 id="m-title" style="margin:0;"></h3>
+        <button class="chip" type="button" id="m-close">✕</button>
+      </div>
+      <p class="muted" id="m-desc"></p>
+      <div class="alias-box">
+        <div><small>Alias Mercado Pago</small><br><b>fb.digital.mp</b></div>
+        <b id="m-price" style="color:#f3d27a;"></b>
+      </div>
+      <button class="btn-cart" type="button" id="m-add">Agregar al carrito</button>
+    </div>
+  </div>
+
+  <!-- Carrito -->
   <button id="cart" type="button" hidden></button>
   <div class="cart-backdrop" id="cart-backdrop" hidden></div>
   <aside class="cart-drawer" id="cart-drawer" hidden aria-label="Carrito">
@@ -246,12 +290,12 @@ const WA='5491178250353';
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
 
 const SVC={
-  'ChatGPT':{cat:'Inteligencia artificial',desc:'Razonamiento, archivos, código y redacción.',badges:['🏆 Líder en IA','⚡ Respuestas rápidas','💻 Código y análisis'],base:9000},
-  'Claude':{cat:'Inteligencia artificial',desc:'Textos naturales, contexto largo y programación.',badges:['✍️ Redacción fina','📚 Contexto amplio','🛠️ Dev friendly'],base:10000},
-  'Gemini':{cat:'Inteligencia artificial',desc:'Multimodalidad, búsqueda y productividad.',badges:['🌐 Multimodal','🔎 Investigación ágil','☁️ Integración'],base:8500},
-  'CapCut':{cat:'Apps premium',desc:'Edición de video, plantillas y efectos.',badges:['🎬 Reels y TikTok','✨ Efectos PRO','📱 Exportación HD'],base:7000},
-  'Canva':{cat:'Apps premium',desc:'Diseño gráfico, plantillas y kit de marca.',badges:['🎨 Diseño rápido','🪄 Herramientas PRO','📦 Kit de marca'],base:5500},
-  'Microsoft Office':{cat:'Apps premium',desc:'Word, Excel, PowerPoint y suite laboral.',badges:['📊 Excel avanzado','📄 Docs PRO','💼 Trabajo y estudio'],base:7500}
+  'ChatGPT':{cat:'IA',desc:'Razonamiento, archivos, código y redacción.',badges:['🏆 #1 IA','⚡ Rápido','💻 Código PRO'],base:9000,bg:'linear-gradient(135deg,#0f766e,#10b981)'},
+  'Claude':{cat:'IA',desc:'Redacción natural, contextos largos y programación.',badges:['✍️ Redacción','📚 Contexto','🛠️ Dev PRO'],base:10000,bg:'linear-gradient(135deg,#9a3412,#f97316)'},
+  'Gemini':{cat:'IA',desc:'Multimodalidad, búsqueda y productividad.',badges:['🌐 Multimodal','🔎 Veloz','☁️ Google'],base:8500,bg:'linear-gradient(135deg,#1d4ed8,#7c3aed)'},
+  'CapCut':{cat:'APPS',desc:'Edición de video, plantillas y efectos.',badges:['🎬 Reels','✨ Efectos','📱 HD'],base:7000,bg:'linear-gradient(135deg,#111827,#ec4899)'},
+  'Canva':{cat:'APPS',desc:'Diseño gráfico, plantillas y kit de marca.',badges:['🎨 Diseño','🪄 PRO','📦 Marca'],base:5500,bg:'linear-gradient(135deg,#06b6d4,#6366f1)'},
+  'Microsoft Office':{cat:'APPS',desc:'Word, Excel, PowerPoint y suite laboral.',badges:['📊 Excel','📄 Docs','💼 Office'],base:7500,bg:'linear-gradient(135deg,#991b1b,#dc2626)'}
 };
 const MOD_DESC={
   'Compartida':'Ingreso a una cuenta compartida con demás usuarios.',
@@ -259,57 +303,90 @@ const MOD_DESC={
   'Recargable':'Recarga del servicio en tu correo; hacés lo que quieras.',
   'Acceso Completo':'Acceso completo con nuestro correo.'
 };
-const DUR=[
-  {label:'1 mes',m:1},{label:'3 meses',m:2.7},{label:'6 meses',m:5},{label:'1 año',m:9}
-];
+const DUR=[{label:'1 mes',days:'30 días',m:1},{label:'3 meses',days:'90 días',m:2.7},{label:'6 meses',days:'180 días',m:5},{label:'1 año',days:'365 días',m:9}];
 const MOD_M={'Compartida':1,'Privada':1.65,'Recargable':2.1,'Acceso Completo':2.5};
 
 let activeSvc='ChatGPT', activeMod='Todas', cart=[];
 
-function renderService(name){
+function aiIcon(name){
+  if(name==='ChatGPT') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>';
+  if(name==='Claude') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"/></svg>';
+  if(name==='Gemini') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C12 8 16 12 22 12C16 12 12 16 12 22C12 16 8 12 2 12C8 12 12 8 12 2Z"/></svg>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6"/></svg>';
+}
+
+function openServicePage(name){
   activeSvc=name; activeMod='Todas';
   const info=SVC[name];
-  $('servicio-panel').hidden=false;
-  $('sp-cat').textContent=info.cat.toUpperCase();
+  $('home-main').hidden=true;
+  $('service-page').hidden=false;
+  $('sp-cat').textContent=info.cat;
   $('sp-title').textContent=name;
   $('sp-desc').textContent=info.desc;
   $('sp-badges').innerHTML=info.badges.map(b=>`<span class="badge">${b}</span>`).join('');
+  document.querySelectorAll('.svc-tab').forEach(t=>t.classList.toggle('on',t.dataset.s===name));
   document.querySelectorAll('.chip.mod').forEach(b=>b.classList.toggle('on',b.dataset.mod==='Todas'));
-  renderPlans();
-  $('servicio-panel').scrollIntoView({behavior:'smooth',block:'start'});
+  renderStoreGrid();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function renderPlans(){
+function closeServicePage(){
+  $('service-page').hidden=true;
+  $('home-main').hidden=false;
+}
+
+function renderStoreGrid(){
   const info=SVC[activeSvc];
   const mods=activeMod==='Todas'?Object.keys(MOD_DESC):[activeMod];
-  const list=[];
+  const plans=[];
   mods.forEach(mod=>DUR.forEach(d=>{
     const price=Math.round((info.base*d.m*MOD_M[mod])/500)*500;
-    list.push({id:`${activeSvc}|${d.label}|${mod}`,name:`${activeSvc} ${d.label}`,mod,price});
+    plans.push({id:`${activeSvc}|${d.label}|${mod}`,name:`${activeSvc} ${d.label}`,mod,days:d.days,price});
   }));
-  $('sp-plans').innerHTML=list.map(p=>`
-    <div class="plan-box">
-      <div>
-        <b>${p.name} · ${p.mod}</b>
-        <p class="plan-note">${MOD_DESC[p.mod]}</p>
+  $('store-grid').innerHTML=plans.map(p=>`
+    <article class="store-card">
+      <div class="store-img" style="background:${info.bg}">
+        <span class="tag">${p.mod}</span>
+        ${aiIcon(activeSvc)}
+        <span>${activeSvc}</span>
+        <small style="opacity:.9">${p.days}</small>
       </div>
-      <div>
-        <div class="plan-price">${fmt(p.price)}</div>
-        <button class="chip on add-plan" type="button" style="width:100%;margin-top:8px;" data-id="${p.id}">Agregar al carrito</button>
+      <div class="store-body">
+        <span class="store-cat">${info.cat} · ${p.mod}</span>
+        <h3 class="store-title">${p.name}</h3>
+        <div class="store-avail">● Disponible · ${p.days}</div>
+        <p class="store-desc">${MOD_DESC[p.mod]}</p>
+        <div class="store-price-lbl">Precio</div>
+        <div class="store-price">${fmt(p.price)}</div>
+        <button class="btn-detail" type="button" data-id="${p.id}">Ver detalle &gt;</button>
+        <button class="btn-cart" type="button" data-id="${p.id}">Agregar al carrito</button>
       </div>
-    </div>
+    </article>
   `).join('');
-  $('sp-plans').querySelectorAll('.add-plan').forEach(btn=>{
-    const p=list.find(x=>x.id===btn.dataset.id);
-    btn.onclick=()=>addCart(p);
+
+  $('store-grid').querySelectorAll('.btn-detail').forEach(b=>{
+    const p=plans.find(x=>x.id===b.dataset.id);
+    b.onclick=()=>openModal(p);
+  });
+  $('store-grid').querySelectorAll('.btn-cart').forEach(b=>{
+    const p=plans.find(x=>x.id===b.dataset.id);
+    b.onclick=()=>addCart(p);
   });
 }
+
+function openModal(p){
+  $('m-title').textContent=`${p.name} · ${p.mod}`;
+  $('m-desc').textContent=`${MOD_DESC[p.mod]} Duración: ${p.days}.`;
+  $('m-price').textContent=fmt(p.price);
+  $('m-add').onclick=()=>{addCart(p);$('modal-bg').hidden=true;};
+  $('modal-bg').hidden=false;
+}
+$('m-close').onclick=()=>$('modal-bg').hidden=true;
 
 function addCart(p){
   const f=cart.find(x=>x.id===p.id);
   if(f) f.qty++; else cart.push({...p,qty:1});
   renderCart();
-  openCart();
 }
 function renderCart(){
   const qty=cart.reduce((s,x)=>s+x.qty,0);
@@ -336,10 +413,13 @@ function renderCart(){
 function openCart(){$('cart-backdrop').hidden=false;$('cart-drawer').hidden=false;}
 function closeCart(){$('cart-backdrop').hidden=true;$('cart-drawer').hidden=true;}
 
-document.querySelectorAll('#service-menu a').forEach(a=>a.onclick=e=>{e.preventDefault();renderService(a.dataset.service);});
-document.querySelectorAll('.open-svc').forEach(b=>b.onclick=()=>renderService(b.closest('.item').dataset.name));
-document.querySelectorAll('.chip.mod').forEach(b=>b.onclick=()=>{activeMod=b.dataset.mod;document.querySelectorAll('.chip.mod').forEach(x=>x.classList.toggle('on',x===b));renderPlans();});
-$('sp-close').onclick=()=>$('servicio-panel').hidden=true;
+document.querySelectorAll('#service-menu a').forEach(a=>a.onclick=e=>{e.preventDefault();openServicePage(a.dataset.service);});
+document.querySelectorAll('.open-svc').forEach(b=>b.onclick=()=>openServicePage(b.closest('.item').dataset.name));
+document.querySelectorAll('.svc-tab').forEach(b=>b.onclick=()=>openServicePage(b.dataset.s));
+document.querySelectorAll('.chip.mod').forEach(b=>b.onclick=()=>{activeMod=b.dataset.mod;document.querySelectorAll('.chip.mod').forEach(x=>x.classList.toggle('on',x===b));renderStoreGrid();});
+$('back-home').onclick=closeServicePage;
+$('brand-home').onclick=e=>{e.preventDefault();closeServicePage();};
+document.querySelectorAll('.home-nav').forEach(a=>a.onclick=()=>closeServicePage());
 $('cart').onclick=openCart;$('cart-close').onclick=closeCart;$('cart-backdrop').onclick=closeCart;
 $('copy-alias').onclick=()=>{navigator.clipboard?.writeText(ALIAS);$('copy-alias').textContent='Copiado ✓';setTimeout(()=>$('copy-alias').textContent='Copiar alias',1600);};
 
