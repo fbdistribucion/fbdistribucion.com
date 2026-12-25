@@ -14,6 +14,9 @@
 #service-page[hidden],
 #detail-page[hidden]{display:none!important}
 
+html,body{height:100%}
+body{min-height:100dvh;display:flex;flex-direction:column}
+
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 /* Barra superior fija */
 header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a0b;box-shadow:0 0 0 100vmax #0a0a0b;clip-path:inset(0 -100vmax)}
@@ -31,10 +34,12 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 .side-sub a{color:#cbd5e1;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:.94rem}
 .side-group{color:#ff6b76;font-size:.76rem;font-weight:800;text-transform:uppercase;padding:12px 12px 2px}
 
+#home-main,#service-page,#detail-page,#terms-page,#faq-page{flex:1 0 auto;width:100%}
+
 /* Home limpio, sin franjas raras ni saltos desparejos */
 #home-main .hero,
 #home-main .section{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
-#home-main .section{padding-top:36px!important;padding-bottom:36px!important}
+#home-main .section{padding-top:28px!important;padding-bottom:28px!important}
 #home-main .section .eyebrow{margin:0 0 4px!important}
 #home-main .section h2{margin:0 0 16px!important}
 #home-main .hero h1,#home-main .hero p{margin-left:auto;margin-right:auto;text-align:center}
@@ -45,15 +50,20 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 #home-main .code-panel>*,#home-main .contact-whatsapp>*{max-width:100%;text-align:center;justify-content:center}
 #home-main .code-panel input{width:100%;box-sizing:border-box;text-align:center}
 
-#faq-page{text-align:center}
+#faq-page{text-align:center;padding-bottom:32px!important}
 #faq-page details{background:#12151a;border:1px solid #2d3542;border-radius:12px;padding:12px 14px;margin:10px auto;text-align:left}
 #faq-page summary{cursor:pointer;font-weight:700;color:#fff}
 #faq-page details p,#faq-page details ol{color:#cbd5e1;margin:10px 0 0}
+#faq-page details p+p{margin-top:8px}
 #faq-page details ol{padding-left:20px;list-style-position:outside}
 #faq-page details ol li{margin:10px 0;line-height:1.6}
-.faq-ps{margin:24px 0 0;padding:14px 16px;border-top:3px solid #d92332;background:#11141a;border-radius:10px;font-size:.9rem;line-height:1.55;color:#cbd5e1;text-align:left}
+.faq-ps{margin:20px 0 0;padding:14px 16px;border-top:3px solid #d92332;background:#11141a;border-radius:10px;font-size:.9rem;line-height:1.55;color:#cbd5e1;text-align:left}
+.faq-ps p{margin:0 0 8px}
+.faq-ps p:last-child{margin-bottom:0}
 
-footer{display:flex;flex-direction:column;align-items:center;text-align:center}
+#terms-page{padding-bottom:32px!important}
+
+footer{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:auto!important;width:100%}
 
 /* Oferta de Navidad: conservar estilo original */
 .xmas{margin:16px;padding:28px 18px;border-radius:18px;text-align:center;color:#fff;border:1px solid #e0b64c;background:linear-gradient(135deg,#7a0c14,#0d3b24)}
@@ -77,6 +87,8 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center}
 @media(prefers-reduced-motion:reduce){.flake{display:none}}
 .terms-box{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6;color:#cbd5e1}
 .terms-box h3{margin:0 0 6px;font-size:1rem;color:#fff}
+.terms-box p{margin:0 0 8px}
+.terms-box p:last-child{margin-bottom:0}
 
 .review{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:12px 14px;margin:8px 0;overflow-wrap:anywhere}
 .review p{margin:6px 0 0;color:#cbd5e1;white-space:pre-line}
@@ -182,7 +194,7 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center}
     <div class="terms-box"><h3>Reembolsos y soluciones</h3><p>Ante cualquier inconveniente válido, se le otorgará un reembolso o una solución de forma inmediata. La garantía no cubre los casos en los que se incumplan las condiciones de uso.</p></div>
     <div class="terms-box">
       <h3>Condiciones de uso</h3>
-      <p>Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de los planes en modalidad <b>Recargable</b>.</p>
+      <p>Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de la modalidad <b>Recargable</b>.</p>
       <p>Por otra parte, los clientes finales no están autorizados a compartir con terceros los servicios proporcionados. Esta condición no se aplica a los revendedores.</p>
       <p>El incumplimiento de cualquiera de estas condiciones podrá dar lugar a la revocación inmediata del servicio, sin derecho a reembolso.</p>
     </div>
@@ -196,10 +208,10 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center}
     <details><summary>¿Cómo comprar?</summary><ol><li><b>Elegí tu plan</b> y agregalo al carrito.</li><li><b>Pagá:</b> con transferencia al alias <b>fb.digital.mp</b> tenés 15% OFF.</li><li><b>Enviá tu comprobante</b> por WhatsApp junto con el detalle del pedido.</li></ol></details>
     <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> ingreso compartido con demás usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
     <details><summary>¿Cuánto tarda la entrega?</summary><p>Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p></details>
-    <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>Todos los servicios son de <b>entrega inmediata</b>, con excepción de las modalidades <b>Recargables</b>, en las cuales te pedimos un poco de paciencia ya que se realizan mediante un método manual (hasta <b>24 horas</b>).</p><p>Al comprar a través de la página, vas a recibir el servicio automáticamente (salvo la modalidad <b>Recargable</b>). Si abonás por <b>transferencia</b>, vas a recibir el servicio a través de <b>WhatsApp</b> una vez confirmado el pago.</p></details>
+    <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>Todos los servicios son de <b>entrega inmediata</b>, con excepción de la modalidad <b>Recargable</b>, en la cual te pedimos un poco de paciencia ya que se realiza mediante un método manual (hasta <b>24 horas</b>).</p><p>Al comprar a través de la página, recibís el servicio automáticamente (salvo la modalidad <b>Recargable</b>). Si abonás por <b>transferencia</b>, recibís el servicio a través de <b>WhatsApp</b> una vez confirmado el pago.</p></details>
     <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>Para poder brindarle el servicio en modalidad <b>Recargable</b>, es necesario que nos proporcione tanto el correo electrónico como la contraseña asociados a su cuenta. Estos datos son indispensables para llevar a cabo el proceso de recarga y garantizar la correcta activación del servicio.</p><p>Una vez finalizado el procedimiento, podrá modificar libremente sus credenciales de acceso, tanto el correo electrónico como la contraseña, si así lo desea.</p></details>
     <div class="faq-ps">
-      <p><b>P.D.:</b> Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de los planes en modalidad <b>Recargable</b>.</p>
+      <p><b>P.D.:</b> Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de la modalidad <b>Recargable</b>.</p>
       <p>Por otra parte, los clientes finales no están autorizados a compartir con terceros los servicios proporcionados. Esta condición no se aplica a los revendedores.</p>
       <p>El incumplimiento de cualquiera de estas condiciones podrá dar lugar a la revocación inmediata del servicio, sin derecho a reembolso.</p>
     </div>
