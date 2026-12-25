@@ -57,9 +57,25 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 #cart{position:fixed;right:16px;bottom:16px;z-index:20;background:#25d366;color:#08210f;padding:13px 18px;border-radius:99px;font-weight:700;border:0;cursor:pointer;box-shadow:0 0 20px rgba(37,211,102,.45);transition:transform .16s ease}
 #cart:active{transform:scale(.94)}
 #cart[hidden]{display:none}
+.wa-float{position:fixed;left:16px;bottom:16px;z-index:20;background:#25d366;color:#08210f;padding:13px 18px;border-radius:99px;font-weight:700;text-decoration:none;box-shadow:0 0 20px rgba(37,211,102,.45)}
 .flake{position:fixed;top:-20px;z-index:15;pointer-events:none;color:#fff;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.flake{display:none}}
+
+/* Términos */
+.terms-box{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6;color:#cbd5e1}
+.terms-box h3{margin:0 0 6px;font-size:1rem;color:#fff}
+.terms-box p{margin:0}
+
+/* Reseñas */
+.review{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:12px 14px;margin:8px 0}
+.review p{margin:6px 0 0;color:#cbd5e1}
+.stars-view{color:#f3d27a;letter-spacing:2px}
+.review-form{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.review-form input,.review-form textarea{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid #2e3440;background:#12151a;color:#fff;font:inherit}
+.star-pick{display:flex;gap:4px}
+.star-pick button{background:none;border:0;padding:4px;font-size:2rem;line-height:1;color:#4b5563;cursor:pointer}
+.star-pick button.on{color:#f3d27a}
 
 .card{box-shadow:0 0 0 1px rgba(224,182,76,.14),0 10px 26px rgba(0,0,0,.28)}
 .card:hover{box-shadow:0 0 18px rgba(224,182,76,.28)}
@@ -174,6 +190,8 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <a href="#codigos" class="side-link home-nav">Códigos</a>
       <a href="#asistencia" class="side-link home-nav">Asistencia</a>
       <a href="#ayuda" class="side-link home-nav">FAQ</a>
+      <a href="#terminos" class="side-link home-nav">Términos y reembolsos</a>
+      <a href="#resenas" class="side-link home-nav">Reseñas</a>
     </nav>
   </aside>
 
@@ -333,7 +351,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
     <section class="section" id="ayuda">
       <p class="eyebrow">CENTRO DE AYUDA</p>
       <h2>Preguntas frecuentes</h2>
-      <details><summary>¿Cómo hago un pedido?</summary><p>Agregá servicios al carrito y tocá el botón para enviarlo por WhatsApp.</p></details>
+      <details><summary>¿Cómo comprar?</summary><ol><li><b>Elegí tu plan:</b> entrá al servicio, seleccioná el plan, la modalidad y la duración, y agregalo al carrito.</li><li><b>Transferí:</b> pagá al alias <b>fb.digital.mp</b> y aprovechá el 15% OFF.</li><li><b>Enviá tu comprobante:</b> mandalo por WhatsApp junto con el detalle del pedido.</li></ol></details>
       <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> ingreso compartido con demás usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
       <details><summary>¿Cuánto tarda la entrega?</summary><p>Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p></details>
       <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>Para poder brindarle el servicio en modalidad <b>Recargable</b>, es necesario que nos proporcione tanto el correo electrónico como la contraseña asociados a su cuenta. Estos datos son indispensables para llevar a cabo el proceso de recarga y garantizar la correcta activación del servicio.</p><p>Una vez finalizado el procedimiento, podrá modificar libremente sus credenciales de acceso, tanto el correo electrónico como la contraseña, si así lo desea.</p></details>
@@ -341,6 +359,48 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
         <p><b>P.D.:</b> Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de los planes en modalidad <b>Recargable</b>.</p>
         <p>Por otra parte, los clientes finales no están autorizados a compartir con terceros los servicios proporcionados. Esta condición no se aplica a los revendedores.</p>
         <p>El incumplimiento de cualquiera de estas condiciones podrá dar lugar a la revocación inmediata del servicio, sin derecho a reembolso.</p>
+      </div>
+    </section>
+
+    <section class="section" id="terminos">
+      <p class="eyebrow">NUESTRO COMPROMISO</p>
+      <h2>Términos y reembolsos</h2>
+      <div class="terms-box">
+        <h3>Garantía completa</h3>
+        <p>En <b>FB Distribuciones</b> nos comprometemos a brindarle y asegurarle una garantía completa durante toda la vigencia del servicio contratado.</p>
+      </div>
+      <div class="terms-box">
+        <h3>Reposición</h3>
+        <p>Si alguno de sus servicios deja de funcionar durante el período contratado, le garantizamos un repuesto.</p>
+      </div>
+      <div class="terms-box">
+        <h3>Reembolsos y soluciones</h3>
+        <p>Ante cualquier inconveniente válido, se le otorgará un reembolso o una solución de forma inmediata. La garantía no cubre los casos en los que se incumplan las condiciones de uso indicadas en la posdata.</p>
+      </div>
+      <div class="terms-box">
+        <h3>Privacidad de sus datos</h3>
+        <p>El correo y la contraseña que nos proporcione para una recarga se utilizan únicamente para realizarla y se eliminan de nuestros registros una vez finalizado el procedimiento. Le recomendamos cambiar su contraseña después de la recarga.</p>
+      </div>
+    </section>
+
+    <section class="section" id="resenas">
+      <p class="eyebrow">OPINIONES</p>
+      <h2>Reseñas de clientes</h2>
+      <div id="review-list"></div>
+      <div class="review-form">
+        <b>Dejá tu reseña</b>
+        <input id="review-name" type="text" placeholder="Tu nombre" aria-label="Tu nombre">
+        <div class="star-pick" id="star-pick">
+          <button type="button" data-star="1" aria-label="1 estrella">★</button>
+          <button type="button" data-star="2" aria-label="2 estrellas">★</button>
+          <button type="button" data-star="3" aria-label="3 estrellas">★</button>
+          <button type="button" data-star="4" aria-label="4 estrellas">★</button>
+          <button type="button" data-star="5" aria-label="5 estrellas">★</button>
+        </div>
+        <small class="muted">1 es el mínimo y 5 el máximo.</small>
+        <textarea id="review-text" rows="4" placeholder="Escribí tu comentario" aria-label="Tu comentario"></textarea>
+        <button class="button" type="button" id="review-send">Enviar reseña por WhatsApp</button>
+        <small class="muted" id="review-msg" aria-live="polite">Las reseñas se publican después de ser revisadas.</small>
       </div>
     </section>
   </main>
@@ -351,6 +411,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
     <small>Sitio independiente; no está afiliado a OpenAI ni a los servicios mencionados.</small>
   </footer>
 
+  <a class="wa-float" href="https://wa.me/5491178250353?text=Hola%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">💬 WhatsApp</a>
   <button id="cart" type="button" hidden></button>
   <div class="cart-backdrop" id="cart-backdrop"></div>
   <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito">
@@ -407,6 +468,9 @@ const PLANES={
   'Canva':{'Pro':1000,'Business':1000,'Educación':1000},
   'Microsoft Office':{'365 Personal':1000,'365 Familia':1000,'365 Premium':1000}
 };
+// Reseñas reales aprobadas. Ejemplo de formato:
+// {nombre:'...',estrellas:5,comentario:'...'},
+const RESENAS=[];
 const MOD_DESC={
   'Compartida':'Ingreso a una cuenta compartida con demás usuarios.',
   'Privada':'Cuenta exclusivamente para vos, sin acceso al correo.',
@@ -500,4 +564,56 @@ function renderCart(){
   $('cart').hidden=!qty;$('cart').textContent=`🛒 Carrito (${qty})`;
   $('cart-subtotal').textContent=fmt(subtotal);$('cart-discount').textContent=`-${fmt(discount)}`;$('cart-total').textContent=fmt(total);
   $('recharge-email-wrap').hidden=!cart.some(x=>x.mod==='Recargable');
-  $('cart-list').innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${x.name}</b><br>
+  $('cart-list').innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${x.name}</b><br><small>${x.mod} · ${x.mod==='Recargable'?'Hasta 24 hs':'Inmediata'} · ${fmt(Math.round(x.price*0.85))}</small></div><div class="qty"><button type="button" data-d="-1" data-id="${x.id}">-</button><span>${x.qty}</span><button type="button" data-d="1" data-id="${x.id}">+</button></div></div>`).join(''):'<p class="muted">Todavía no agregaste planes.</p>';
+  $('cart-list').querySelectorAll('button').forEach(b=>b.onclick=()=>{const it=cart.find(x=>x.id===b.dataset.id);if(!it)return;it.qty+=Number(b.dataset.d);if(it.qty<=0)cart=cart.filter(x=>x.id!==it.id);saveCart();renderCart();});
+  $('cart-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+}
+
+function openCart(){closeSideMenu();$('cart-backdrop').classList.add('open');$('cart-drawer').classList.add('open');}
+function closeCart(){$('cart-backdrop').classList.remove('open');$('cart-drawer').classList.remove('open');}
+function copyAlias(btn){navigator.clipboard?.writeText(ALIAS);btn.textContent='Copiado ✓';setTimeout(()=>btn.textContent='Copiar alias',1600);}
+
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderReviews(){
+  $('review-list').innerHTML=RESENAS.length?RESENAS.map(r=>`<div class="review"><b>${esc(r.nombre)}</b> <span class="stars-view">${'★'.repeat(r.estrellas)}${'☆'.repeat(5-r.estrellas)}</span><p>${esc(r.comentario)}</p></div>`).join(''):'<p class="muted">Todavía no hay reseñas publicadas. ¡Sé el primero en opinar!</p>';
+}
+let rating=0;
+document.querySelectorAll('#star-pick button').forEach(b=>b.onclick=()=>{rating=Number(b.dataset.star);document.querySelectorAll('#star-pick button').forEach(x=>x.classList.toggle('on',Number(x.dataset.star)<=rating));});
+$('review-send').onclick=()=>{
+  const name=$('review-name').value.trim(),comment=$('review-text').value.trim();
+  if(!name||!rating||!comment){$('review-msg').textContent='Completá tu nombre, las estrellas y el comentario.';return;}
+  const msg=`Hola, quiero dejar una reseña de FB Distribuciones:\n\nNombre: ${name}\nCalificación: ${rating}/5\nComentario: ${comment}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+  $('review-msg').textContent='¡Gracias! Enviá el mensaje en WhatsApp para completar tu reseña.';
+};
+
+$('menu-open').onclick=openSideMenu;$('menu-close').onclick=closeSideMenu;$('nav-backdrop').onclick=closeSideMenu;
+$('side-svc-toggle').onclick=()=>{const sub=$('side-service-menu'),open=sub.hidden;sub.hidden=!open;$('side-svc-toggle').setAttribute('aria-expanded',String(open));$('side-svc-arrow').textContent=open?'▴':'▾';};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSideMenu();closeCart();}});
+$('recharge-email').oninput=()=>{saveCart();renderCart();};
+$('copy-summary').onclick=()=>{const {text}=buildSummaryText();navigator.clipboard?.writeText(text);$('copy-summary').textContent='Resumen copiado ✓';setTimeout(()=>$('copy-summary').textContent='Copiar resumen del pedido',1600);};
+document.querySelectorAll('#side-service-menu a').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();openServicePage(a.dataset.service);});
+document.querySelectorAll('.open-svc').forEach(b=>b.onclick=()=>openServicePage(b.closest('.item').dataset.name));
+document.querySelectorAll('.chip.mod').forEach(b=>b.onclick=()=>{activeMod=b.dataset.mod;document.querySelectorAll('.chip.mod').forEach(x=>x.classList.toggle('on',x===b));renderStoreGrid();});
+$('back-home').onclick=closeServicePage;$('back-to-service').onclick=()=>openServicePage(activeSvc,activePlan);
+$('brand-home').onclick=e=>{e.preventDefault();closeServicePage();};
+document.querySelectorAll('.home-nav').forEach(a=>a.onclick=()=>closeServicePage());
+$('cart').onclick=openCart;$('cart-close').onclick=closeCart;$('cart-backdrop').onclick=closeCart;
+$('copy-alias').onclick=()=>copyAlias($('copy-alias'));$('dp-copy-alias').onclick=()=>copyAlias($('dp-copy-alias'));
+
+const end=new Date('2027-01-25T23:59:59-03:00');
+function tick(){const t=Math.max(0,end-Date.now()),v={d:t/864e5,h:t/36e5%24,m:t/6e4%60,sec:t/1e3%60};for(const k in v)$(k).textContent=Math.floor(v[k]);if(!t){$('count').textContent='La oferta finalizó';$('promo').hidden=true;clearInterval(timer)}}
+const timer=setInterval(tick,1000);tick();
+
+let f='todos';const items=[...document.querySelectorAll('.item')];
+function filter(){const q=$('search').value.toLowerCase(),cats=i=>i.dataset.cat.split(' ');items.forEach(i=>i.hidden=!((f==='todos'||cats(i).includes(f))&&i.dataset.name.toLowerCase().includes(q)));}
+$('search').oninput=filter;document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));filter();});
+
+const flakes=[...Array(25)].map(()=>{const e=document.createElement('span');e.className='flake';e.textContent='❄';e.setAttribute('aria-hidden','true');e.style.left=Math.random()*98+'vw';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';return document.body.appendChild(e);});
+let on=true;$('snow').onclick=()=>{on=!on;flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos'};
+$('year').textContent=new Date().getFullYear();
+renderReviews();renderCart();
+})();
+  </script>
+</body>
+</html>
