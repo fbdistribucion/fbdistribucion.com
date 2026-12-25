@@ -8,12 +8,17 @@
   <title>FB Distribuciones</title>
   <link rel="stylesheet" href="styles.css">
 <style>
+/* Respetar siempre el atributo hidden en vistas secundarias */
+#terms-page[hidden],
+#faq-page[hidden],
+#service-page[hidden],
+#detail-page[hidden]{display:none!important}
+
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 /* Barra superior fija */
 header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a0b;box-shadow:0 0 0 100vmax #0a0a0b;clip-path:inset(0 -100vmax)}
 .head-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.menu-btn{border:0;background:transparent;box-shadow:none;color:#d92332;padding:8px;font:inherit;line-height:1;cursor:pointer}
-.menu-btn{font-size:1.9rem}
+.menu-btn{border:0;background:transparent;box-shadow:none;color:#d92332;padding:8px;font:inherit;line-height:1;cursor:pointer;font-size:1.9rem}
 .nav-backdrop{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .nav-backdrop.open{opacity:1;pointer-events:auto}
 .side-drawer{position:fixed;top:0;right:0;width:min(320px,88vw);height:100dvh;z-index:48;background:#0b0b0b;border:0;padding:18px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility .28s ease}
@@ -26,11 +31,12 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 .side-sub a{color:#cbd5e1;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:.94rem}
 .side-group{color:#ff6b76;font-size:.76rem;font-weight:800;text-transform:uppercase;padding:12px 12px 2px}
 
-/* Quitar la transición de colores rara entre secciones */
-#home-main > section,
-#home-main > section:nth-of-type(even):not(.xmas){background:transparent!important}
-
-#home-main .hero,#home-main .section{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+/* Home limpio, sin franjas raras ni saltos desparejos */
+#home-main .hero,
+#home-main .section{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+#home-main .section{padding-top:36px!important;padding-bottom:36px!important}
+#home-main .section .eyebrow{margin:0 0 4px!important}
+#home-main .section h2{margin:0 0 16px!important}
 #home-main .hero h1,#home-main .hero p{margin-left:auto;margin-right:auto;text-align:center}
 #home-main .hero .status{justify-content:center}
 #home-main .hero .button{align-self:center}
@@ -38,13 +44,19 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 #home-main .code-panel,#home-main .contact-whatsapp{display:flex;flex-direction:column;align-items:center;gap:10px}
 #home-main .code-panel>*,#home-main .contact-whatsapp>*{max-width:100%;text-align:center;justify-content:center}
 #home-main .code-panel input{width:100%;box-sizing:border-box;text-align:center}
+
 #faq-page{text-align:center}
-#faq-page summary{cursor:pointer}
-#faq-page details ol{padding-left:0;list-style-position:inside}
-#faq-page details ol li{margin:20px 0;line-height:1.6}
+#faq-page details{background:#12151a;border:1px solid #2d3542;border-radius:12px;padding:12px 14px;margin:10px auto;text-align:left}
+#faq-page summary{cursor:pointer;font-weight:700;color:#fff}
+#faq-page details p,#faq-page details ol{color:#cbd5e1;margin:10px 0 0}
+#faq-page details ol{padding-left:20px;list-style-position:outside}
+#faq-page details ol li{margin:10px 0;line-height:1.6}
+.faq-ps{margin:24px 0 0;padding:14px 16px;border-top:3px solid #d92332;background:#11141a;border-radius:10px;font-size:.9rem;line-height:1.55;color:#cbd5e1;text-align:left}
+
 footer{display:flex;flex-direction:column;align-items:center;text-align:center}
 
-.xmas{margin:16px;padding:28px 18px;border-radius:18px;text-align:center;color:#fff;border:1px solid #e0b64c;background:linear-gradient(135deg,#7a0c14,#0d3b24)!important}
+/* Oferta de Navidad: conservar estilo original */
+.xmas{margin:16px;padding:28px 18px;border-radius:18px;text-align:center;color:#fff;border:1px solid #e0b64c;background:linear-gradient(135deg,#7a0c14,#0d3b24)}
 .xmas h2{margin:6px 0}
 .count{display:flex;gap:10px;justify-content:center;margin:18px 0}
 .count div{background:#0008;border-radius:10px;padding:10px;min-width:64px}
@@ -59,10 +71,8 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center}
 .chip.on{background:#e0b64c;border-color:#e0b64c;color:#111}
 #search{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:14px;border:1px solid #2e3440;background:#12151a;color:#fff;font:inherit;text-align:center}
 .item[hidden]{display:none!important}
-details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
-.faq-ps{margin:14px 0 0;padding:12px 14px;border-top:3px solid #d92332;background:transparent;border-radius:10px;font-size:.9rem;line-height:1.55;color:#cbd5e1}
 #cart{background:#d92332;color:#fff;padding:8px 12px;border-radius:99px;font:inherit;font-size:.85rem;font-weight:800;border:0;cursor:pointer;white-space:nowrap}
-.flake{position:fixed;top:-20px;z-index:15;pointer-events:none;color:#fff;opacity:.5;animation:fall linear infinite}
+.flake{position:fixed;top:-20px;z-index:5;pointer-events:none;color:#fff;opacity:.35;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.flake{display:none}}
 .terms-box{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6;color:#cbd5e1}
@@ -79,25 +89,24 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
 .star-pick button{background:none;border:0;padding:4px;font-size:2rem;color:#4b5563;cursor:pointer}
 .star-pick button.on{color:#f3d27a}
 
-/* Tarjetas de servicios parejas */
+/* Tarjetas de servicios parejas en filas y columnas */
 .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;align-items:stretch}
-@media(max-width:520px){
-  .svc-grid{gap:9px}
-  .svc-card{padding:14px 8px 10px;gap:7px}
-  .svc-card h3{font-size:.98rem;line-height:1.25}
-  .svc-card p{font-size:.76rem;line-height:1.4}
-}
-.svc-card{position:relative;overflow:hidden;border-radius:18px;border:1px solid #2b323f;background:linear-gradient(155deg,#171b24,#0f1116);padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;height:100%}
+.svc-card{position:relative;overflow:hidden;border-radius:18px;border:1px solid #2b323f;background:linear-gradient(155deg,#171b24,#0f1116);padding:16px 12px 14px;display:grid;grid-template-rows:42px auto minmax(2.8em,auto) 1fr auto;justify-items:center;gap:8px;text-align:center;height:100%}
 .svc-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent)}
-.svc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--accent);flex-shrink:0}
-.svc-card h3{margin:0;color:#fff;display:flex;align-items:center;justify-content:center;min-height:2.5em;text-align:center}
-.svc-card p{margin:0;font-size:.84rem;color:#a3adbd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em;text-align:center;width:100%}
-.svc-from{margin-top:auto;font-size:.8rem;color:#a3adbd;padding-top:4px}
+.svc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--accent)}
+.svc-card h3{margin:0;color:#fff;font-size:1rem;line-height:1.25}
+.svc-card p{margin:0;font-size:.8rem;line-height:1.35;color:#a3adbd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
+.svc-from{align-self:end;font-size:.8rem;color:#a3adbd}
 .svc-from b{display:block;font-size:1.15rem;color:#fff}
 .svc-btn{width:100%;white-space:nowrap;border:1px solid rgba(224,182,76,.55);background:rgba(224,182,76,.1);color:#f3d27a;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:520px){
+  .svc-grid{gap:9px}
+  .svc-card{padding:14px 8px 12px;grid-template-rows:42px auto minmax(3.1em,auto) 1fr auto}
+  .svc-card h3{font-size:.96rem}
+  .svc-card p{font-size:.75rem}
+}
 
 .service-page{max-width:1040px;margin:18px auto;padding:0 14px 90px;text-align:center}
-.service-page[hidden],.detail-page[hidden]{display:none}
 .sp-topbar{display:flex;justify-content:space-between;margin-bottom:14px}
 .store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .store-card{background:#15181c;border:1px solid #2b3038;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
@@ -187,7 +196,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
     <details><summary>¿Cómo comprar?</summary><ol><li><b>Elegí tu plan</b> y agregalo al carrito.</li><li><b>Pagá:</b> con transferencia al alias <b>fb.digital.mp</b> tenés 15% OFF.</li><li><b>Enviá tu comprobante</b> por WhatsApp junto con el detalle del pedido.</li></ol></details>
     <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> ingreso compartido con demás usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
     <details><summary>¿Cuánto tarda la entrega?</summary><p>Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p></details>
-    <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>Todos los servicios cuentan con <b>entrega inmediata</b>, con excepción de las modalidades <b>Recargables</b>, en las cuales te pedimos un poco de paciencia ya que la activación se realiza de forma manual (en un plazo de hasta <b>24 horas</b>).</p><p>Al comprar a través de la página, vas a recibir el servicio de forma automática (salvo en modalidad <b>Recargable</b>). En caso de abonar por <b>transferencia</b>, una vez confirmado el pago vas a recibir los datos de tu servicio directamente a través de <b>WhatsApp</b>.</p></details>
+    <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>Todos los servicios son de <b>entrega inmediata</b>, con excepción de las modalidades <b>Recargables</b>, en las cuales te pedimos un poco de paciencia ya que se realizan mediante un método manual (hasta <b>24 horas</b>).</p><p>Al comprar a través de la página, vas a recibir el servicio automáticamente (salvo la modalidad <b>Recargable</b>). Si abonás por <b>transferencia</b>, vas a recibir el servicio a través de <b>WhatsApp</b> una vez confirmado el pago.</p></details>
     <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>Para poder brindarle el servicio en modalidad <b>Recargable</b>, es necesario que nos proporcione tanto el correo electrónico como la contraseña asociados a su cuenta. Estos datos son indispensables para llevar a cabo el proceso de recarga y garantizar la correcta activación del servicio.</p><p>Una vez finalizado el procedimiento, podrá modificar libremente sus credenciales de acceso, tanto el correo electrónico como la contraseña, si así lo desea.</p></details>
     <div class="faq-ps">
       <p><b>P.D.:</b> Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de los planes en modalidad <b>Recargable</b>.</p>
@@ -353,21 +362,28 @@ const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SECCIONES=[['planes','Suscripciones'],['cuentas','Cuentas'],['recargas','Recargas'],['tarjetas','Tarjetas de regalo']];
 const bg=s=>`linear-gradient(135deg,${s.color[0]},${s.color[1]})`;
-/* Mismos nombres de modalidad en todos los servicios */
 const NOMBRE_MODO={'Desde nuestro correo':'Acceso Completo','Recarga en tu correo':'Recargable'};
 const verModo=m=>NOMBRE_MODO[m]||m;
 const ORDEN_MODOS=['Compartida','Privada','Recargable','Acceso Completo'];
 const ordenarModos=s=>[...(s.modos||[])].sort((a,b)=>ORDEN_MODOS.indexOf(verModo(a))-ORDEN_MODOS.indexOf(verModo(b)));
 let svc=CATALOGO[0],sec='planes',plan=0,modo='Todas',cart=[],actual=[];
 
-/* Vistas */
-function showView(id){['home-main','service-page','detail-page','terms-page','faq-page'].forEach(v=>$(v).hidden=v!==id);}
+/* Vistas aisladas (solo una visible a la vez) */
+const VISTAS=['home-main','service-page','detail-page','terms-page','faq-page'];
+function showView(id){
+  VISTAS.forEach(v=>{
+    const el=$(v);
+    if(!el)return;
+    const active=v===id;
+    el.hidden=!active;
+    el.style.display=active?'':'none';
+  });
+}
 function menu(open){$('nav-backdrop').classList.toggle('open',open);$('side-drawer').classList.toggle('open',open);}
 function drawer(open){$('cart-backdrop').classList.toggle('open',open);$('cart-drawer').classList.toggle('open',open);}
 const top0=()=>window.scrollTo({top:0,behavior:'smooth'});
 function goHome(){menu(false);drawer(false);showView('home-main');top0();}
 
-/* Color de cada marca (dos tonos) */
 const COLOR_MARCA={
 'ChatGPT':'0f766e 10b981','Claude':'9a3412 f97316','Gemini':'1d4ed8 7c3aed','Google Veo':'1a73e8 34a853','HeyGen':'4c1d95 a855f7','Grok':'111111 6b7280','Perplexity':'0f5c66 20b8cd','Suno':'b4234d f59e0b',
 'DeepSeek':'1e2f97 4d6bfe','Rita AI':'7c2d92 e879f9','Midjourney':'0b1f3a 64748b','Stable Diffusion':'5b21b6 c026d3','Flux AI':'18181b a1a1aa','Runway':'052e16 22c55e','Kling AI':'064e3b 06b6d4','Adobe Firefly':'eb1000 ff7a00','Ideogram':'312e81 f43f5e',
@@ -380,7 +396,6 @@ const COLOR_MARCA={
 };
 CATALOGO.forEach(s=>{if(COLOR_MARCA[s.nombre])s.color=COLOR_MARCA[s.nombre].split(' ').map(c=>'#'+c);});
 const MUSICA=['Spotify','YouTube Music','Apple Music','Apple One','Deezer','Tidal','Qobuz','Anghami'];
-/* Todos los servicios de una categoría ofrecen las mismas opciones (precios provisorios) */
 const giftCards=()=>[10,15,20,25,50,100].map(m=>({monto:'USD '+m,precio:m*100}));
 CATALOGO.forEach(s=>{
   const juego=s.cat.includes('juegos');
@@ -393,10 +408,8 @@ CATALOGO.forEach(s=>{
   }else if(!MUSICA.includes(s.nombre))s.modos=[...ORDEN_MODOS];
 });
 
-/* Planes de Netflix: Estándar, Premium y Extra */
 CATALOGO.filter(s=>s.nombre==='Netflix').forEach(s=>{s.planes=s.planes.filter(p=>p.nombre!=='Estándar con anuncios').map(p=>p.nombre==='Miembro extra'?{...p,nombre:'Extra'}:p);});
 
-/* Precio más bajo de cada servicio, calculado desde el catálogo */
 function desde(s){
   const v=[];
   (s.planes||[]).forEach(p=>ordenarModos(s).forEach(m=>v.push(Math.round(p.precio*DURACIONES[0].factor*MODOS[m].factor/500)*500)));
@@ -404,11 +417,9 @@ function desde(s){
   return v.length?Math.min(...v):0;
 }
 
-/* Catálogo en inicio, barra lateral y reseñas */
-$('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p>${desde(s)?`<div class="svc-from">Desde<b>${fmt(desde(s))}</b></div>`:''}<button class="svc-btn" type="button">Ver opciones</button></article>`).join('');
+$('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p>${desde(s)?`<div class="svc-from">Desde<b>${fmt(desde(s))}</b></div>`:'<div></div>'}<button class="svc-btn" type="button">Ver opciones</button></article>`).join('');
 const GRUPOS=[['ia','Inteligencia Artificial'],['streaming','Streaming'],['musica','Música'],['diseno','Diseño'],['juegos','Juegos'],['tarjetas','Tarjetas de regalo']];
 const SOLO_TARJETAS=['Cinemark','Ticketmaster'];
-/* De más conocido a menos conocido */
 const ORDEN=['ChatGPT','Gemini','Claude','Grok','Perplexity','DeepSeek','Midjourney','Suno','Google Veo','Runway','Kling AI','HeyGen','Adobe Firefly','Stable Diffusion','Flux AI','Ideogram','Rita AI',
 'Netflix','YouTube','Prime Video','Disney+','HBO Max','Paramount+','Crunchyroll','Apple TV','ViX','Twitch','DAZN','Rakuten TV',
 'Spotify','YouTube Music','Apple Music','Apple One','Deezer','Tidal','Anghami','Qobuz',
@@ -432,10 +443,10 @@ $('side-service-menu').innerHTML=GRUPOS.map(([k,titulo])=>{
   return lista.length?`<div class="side-group">${titulo}</div>`+lista.map(([s,i])=>`<a href="#" data-i="${i}">${s.nombre}</a>`).join(''):'';
 }).join('');
 $('review-service').innerHTML+=CATALOGO.map(s=>`<option>${s.nombre}</option>`).join('');
+let f='todos';
 document.querySelectorAll('.svc-card button').forEach(b=>b.onclick=()=>openService(CATALOGO[b.closest('.item').dataset.i],f==='tarjetas'?'tarjetas':''));
 document.querySelectorAll('#side-service-menu a').forEach(a=>a.onclick=e=>{e.preventDefault();openService(CATALOGO[a.dataset.i]);});
 
-/* Servicio */
 function openService(s,inicial){
   svc=s;sec=inicial||SECCIONES.find(([k])=>s[k]?.length)[0];plan=0;modo=MUSICA.includes(s.nombre)?ordenarModos(s)[0]:'Todas';
   menu(false);showView('service-page');
@@ -465,7 +476,6 @@ function renderService(){
   const secs=SECCIONES.filter(([k])=>svc[k]?.length),conPlanes=!!svc.planes?.length;
   chips('sp-sections',!conPlanes&&secs.length>1?secs:[],sec,v=>sec=v);
   chips('sp-plans',conPlanes?svc.planes.map((p,i)=>[i,p.nombre]):[],sec==='planes'?plan:null,v=>{sec='planes';plan=v;});
-  /* Con planes, siempre en este orden: Todos, modalidades, Tarjetas de regalo. En música, sin "Todos" */
   const musica=MUSICA.includes(svc.nombre),mods=conPlanes?ordenarModos(svc).map(m=>[m,verModo(m)]):[];
   if(conPlanes&&!musica)mods.unshift(['Todas','Todos']);
   if(conPlanes&&svc.tarjetas?.length)mods.push(['tarjetas','Tarjetas de regalo']);
@@ -489,7 +499,6 @@ function openDetail(p){
   top0();
 }
 
-/* Carrito */
 try{const g=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(g?.items)cart=g.items;if(g?.email)$('recharge-email').value=g.email;}catch(_){}
 function saveCart(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({items:cart,email:$('recharge-email').value.trim()}));}catch(_){}}
 function addCart(p,btn){
@@ -517,7 +526,6 @@ function renderCart(){
   $('cart-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(r.text)}`;
 }
 
-/* Reseñas */
 const MALAS=['mierda','puta','puto','coño','verga','pendejo','pendeja','boludo','boluda','pelotudo','pelotuda','carajo','cabron','cabrona','marico','marica','mamaguevo','mamahuevo','guevon','huevon','hijueputa','hdp','malparido','concha','culo','culiao','forro','cagada','joder','gilipollas','idiota','imbecil','estupido','estupida','zorra','perra','gonorrea','fuck','shit','bitch'];
 const patrones=MALAS.map(w=>new RegExp('^'+w.replace(/(.)\1*/g,(m,c)=>c+'{'+m.length+',}')+'(s|es)?$'));
 function malas(t){
@@ -537,7 +545,6 @@ async function cargarResenas(){
 const stars=()=>document.querySelectorAll('#star-pick button').forEach(x=>x.classList.toggle('on',Number(x.dataset.star)<=rating));
 document.querySelectorAll('#star-pick button').forEach(b=>b.onclick=()=>{rating=Number(b.dataset.star);stars();});
 $('review-text').oninput=()=>$('review-count').textContent=`${$('review-text').value.length} / 1000`;
-/* Reseñas: plan y duración según el servicio */
 const opcionesPlan=s=>[...(s.planes||[]).map(p=>({v:p.nombre,dur:true})),...(s.cuentas||[]).map(x=>({v:x.nombre})),...(s.recargas||[]).map(x=>({v:x.nombre})),...(s.tarjetas||[]).map(t=>({v:`Tarjeta ${t.monto}`}))];
 const reviewSvc=()=>CATALOGO.find(s=>s.nombre===$('review-service').value);
 const reviewOpt=()=>{const s=reviewSvc();return s&&opcionesPlan(s).find(o=>o.v===$('review-plan').value);};
@@ -570,7 +577,6 @@ $('review-send').onclick=async()=>{
   $('review-send').disabled=false;
 };
 
-/* Eventos */
 $('menu-open').onclick=()=>menu(true);$('menu-close').onclick=$('nav-backdrop').onclick=()=>menu(false);
 $('side-home').onclick=$('back-home').onclick=$('terms-back').onclick=$('faq-back').onclick=goHome;
 $('brand-home').onclick=e=>{e.preventDefault();goHome();};
@@ -586,7 +592,6 @@ $('copy-summary').onclick=()=>copiar($('copy-summary'),resumen().text,'Copiar re
 $('recharge-email').oninput=()=>{saveCart();renderCart();};
 $('pay-transfer').onchange=$('pay-other').onchange=renderCart;
 
-let f='todos';
 function filtrar(){const q=$('search').value.toLowerCase();document.querySelectorAll('.item').forEach(el=>{const s=CATALOGO[el.dataset.i];el.hidden=!((f==='todos'||categorias(s).includes(f))&&s.nombre.toLowerCase().includes(q));});}
 $('search').oninput=filtrar;
 document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));filtrar();});
@@ -597,6 +602,7 @@ setInterval(tick,1000);tick();
 const flakes=[...Array(7)].map(()=>{const e=document.createElement('span');e.className='flake';e.textContent='❄';e.style.left=Math.random()*98+'vw';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';return document.body.appendChild(e);});
 let on=true;$('snow').onclick=()=>{on=!on;flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos';};
 $('year').textContent=new Date().getFullYear();
+showView('home-main');
 cargarResenas();renderCart();
 })();
   </script>
