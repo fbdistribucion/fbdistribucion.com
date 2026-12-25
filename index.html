@@ -74,7 +74,8 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
 
 .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 @media(max-width:520px){.svc-grid{grid-template-columns:1fr}}
-.svc-card{border-radius:18px;border:1px solid #2b323f;border-top:4px solid var(--accent);background:linear-gradient(155deg,#171b24,#0f1116);padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.svc-card{position:relative;overflow:hidden;border-radius:18px;border:1px solid #2b323f;background:linear-gradient(155deg,#171b24,#0f1116);padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.svc-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent)}
 .svc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--accent)}
 .svc-card h3{margin:0;color:#fff}
 .svc-card p{margin:0;font-size:.84rem;color:#a3adbd}
@@ -226,7 +227,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
       <input id="search" type="search" placeholder="Buscar un servicio...">
       <div class="row">
         <button class="chip cat on" type="button" data-f="todos">Todos</button>
-        <button class="chip cat" type="button" data-f="ia">Inteligencia artificial</button>
+        <button class="chip cat" type="button" data-f="ia">Inteligencia Artificial</button>
         <button class="chip cat" type="button" data-f="diseno">Diseño</button>
         <button class="chip cat" type="button" data-f="streaming">Streaming</button>
         <button class="chip cat" type="button" data-f="musica">Música</button>
@@ -345,8 +346,12 @@ function drawer(open){$('cart-backdrop').classList.toggle('open',open);$('cart-d
 const top0=()=>window.scrollTo({top:0,behavior:'smooth'});
 function goHome(){menu(false);drawer(false);showView('home-main');top0();}
 
+/* Colores originales de cada servicio */
+const COLORES_ORIGINALES={'ChatGPT':['#0f766e','#10b981'],'Claude':['#9a3412','#f97316'],'Gemini':['#1d4ed8','#7c3aed'],'HeyGen':['#4c1d95','#a855f7'],'CapCut':['#111827','#ec4899'],'Canva':['#06b6d4','#6366f1'],'Microsoft Office':['#991b1b','#dc2626'],'Spotify':['#064e3b','#1db954'],'Netflix':['#450a0a','#e50914'],'Roblox':['#27272a','#71717a']};
+CATALOGO.forEach(s=>{if(COLORES_ORIGINALES[s.nombre])s.color=COLORES_ORIGINALES[s.nombre];});
+
 /* Catálogo en inicio, barra lateral y reseñas */
-$('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${s.color[1]}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p><button class="svc-btn" type="button">Ver opciones →</button></article>`).join('');
+$('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p><button class="svc-btn" type="button">Ver opciones →</button></article>`).join('');
 const GRUPOS=[['ia','Inteligencia Artificial'],['streaming','Streaming'],['musica','Música'],['diseno','Diseño'],['juegos','Juegos'],['tarjetas','Tarjetas de regalo']];
 const MUSICA=['Spotify','YouTube Music','Apple Music','Apple One','Deezer','Tidal','Qobuz','Anghami'];
 const SOLO_TARJETAS=['Cinemark','Ticketmaster'];
