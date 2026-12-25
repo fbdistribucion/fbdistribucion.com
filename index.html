@@ -21,7 +21,8 @@
 .item[hidden]{display:none}
 .item button{margin-top:10px}
 details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
-#cart{position:fixed;right:16px;bottom:16px;z-index:20;background:#25d366;color:#08210f;padding:13px 18px;border-radius:99px;font-weight:700;border:0;cursor:pointer;box-shadow:0 0 20px rgba(37,211,102,.45)}
+#cart{position:fixed;right:16px;bottom:16px;z-index:20;background:#25d366;color:#08210f;padding:13px 18px;border-radius:99px;font-weight:700;border:0;cursor:pointer;box-shadow:0 0 20px rgba(37,211,102,.45);transition:transform .16s ease}
+#cart:active{transform:scale(.94)}
 #cart[hidden]{display:none}
 .flake{position:fixed;top:-20px;z-index:15;pointer-events:none;color:#fff;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
@@ -45,13 +46,15 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .store-card{background:#15181c;border:1px solid #2b3038;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 26px rgba(0,0,0,.35)}
 .store-img{position:relative;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 14px 14px;text-align:center;color:#fff;font-weight:800;overflow:hidden}
 .store-img .tag{position:absolute;top:8px;left:8px;background:#000a;border:1px solid #fff3;padding:3px 9px;border-radius:999px;font-size:.72rem}
+.store-img .save-tag{position:absolute;top:8px;right:8px;background:#10b981;color:#062015;padding:3px 8px;border-radius:999px;font-size:.7rem;font-weight:900}
 .store-body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .store-cat{font-size:.72rem;letter-spacing:.8px;color:#9aa3b2;font-weight:700;text-transform:uppercase}
 .store-title{margin:0;font-size:1rem;line-height:1.2}
 .store-avail{font-size:.78rem;color:#39d98a;font-weight:600}
 .store-desc{font-size:.8rem;color:#b8c0cc;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .store-price-lbl{font-size:.75rem;color:#9aa3b2;margin-top:4px}
-.store-price{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px}
+.store-price{font-size:1.35rem;font-weight:900;color:#fff}
+.store-transfer{font-size:.78rem;color:#39d98a;font-weight:700;margin-bottom:4px}
 .btn-detail{width:100%;padding:10px;border-radius:10px;border:1px solid #4a3548;background:#2a1d2b;color:#fff;font-weight:700;cursor:pointer}
 .btn-cart{width:100%;padding:10px;border-radius:10px;border:0;background:#ff4d6d;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(255,77,109,.35)}
 
@@ -60,22 +63,34 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .detail-page[hidden]{display:none}
 .detail-card{background:#15181c;border:1px solid #e0b64c;border-radius:20px;overflow:hidden;box-shadow:0 0 28px rgba(224,182,76,.18)}
 .detail-banner{padding:30px 20px;text-align:center;color:#fff}
-.detail-body{padding:22px;display:flex;flex-direction:column;gap:14px}
+.detail-body{padding:20px;display:flex;flex-direction:column;gap:14px}
 .detail-guarantee{background:#0f1419;border:1px solid #39d98a66;border-radius:14px;padding:16px;line-height:1.6;color:#dbe4ee;text-align:left}
-.detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;background:#1b2028;border:1px solid #2f3744;border-radius:12px;padding:14px 16px}
-.detail-meta>div{min-width:0}
-.detail-meta>div:nth-child(2n){text-align:right}
-.detail-meta b{display:block;margin-top:3px;overflow-wrap:anywhere}
 
-/* Drawer carrito */
-.cart-backdrop{position:fixed;inset:0;background:#0009;z-index:45}
-.cart-backdrop[hidden]{display:none}
-.cart-drawer{position:fixed;top:0;right:0;width:min(390px,100vw);height:100vh;z-index:50;background:#111115;border-left:1px solid #e0b64c;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto}
-.cart-drawer[hidden]{display:none}
-.alias-box{border:1px dashed #e0b64c;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#e0b64c14}
-.cart-row{border:1px solid #8885;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+/* Grilla 2x2 pareja y alineada */
+.detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start;background:#1b2028;border:1px solid #2f3744;border-radius:12px;padding:14px 16px}
+.detail-meta>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.detail-meta>div:nth-child(2n){text-align:right;align-items:flex-end}
+.detail-meta small{line-height:1.25}
+.detail-meta b{line-height:1.3;word-break:break-word}
+
+.inc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.inc-grid{grid-template-columns:1fr}}
+.inc-box{background:#12161c;border:1px solid #2d3542;border-radius:12px;padding:12px;font-size:.88rem;line-height:1.5}
+.inc-box ul{margin:6px 0 0;padding-left:18px;color:#cbd5e1}
+
+/* Drawer carrito con animación y ajuste móvil */
+.cart-backdrop{position:fixed;inset:0;background:#0009;z-index:45;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.cart-backdrop.open{opacity:1;pointer-events:auto}
+.cart-drawer{position:fixed;top:0;right:0;width:min(395px,100vw);height:100dvh;max-height:100dvh;z-index:50;background:#111115;border-left:1px solid #e0b64c;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s ease}
+.cart-drawer.open{transform:translateX(0);visibility:visible}
+.cart-head,.cart-footer{flex-shrink:0}
+#cart-list{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow-y:auto;padding-right:2px}
+.alias-box{border:1px dashed #e0b64c;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#e0b64c14;flex-shrink:0}
+.cart-row{border:1px solid #8885;border-radius:12px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
 .qty{display:flex;align-items:center;gap:6px}
 .qty button{width:26px;height:26px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;cursor:pointer}
+.cart-email{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid #e0b64c88;background:#181a20;color:#fff;font:inherit;margin-top:4px}
+.cart-summary-box{background:#161920;border:1px solid #2d3542;border-radius:12px;padding:10px 12px;font-size:.84rem;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -139,13 +154,27 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
           <div><small class="muted">Proveedor</small><b style="color:#f3d27a;">FB Distribuciones</b></div>
           <div><small class="muted">Modalidad</small><b id="dp-mod">Compartida</b></div>
           <div><small class="muted">Duración</small><b id="dp-days">30 días</b></div>
-          <div><small class="muted">Precio</small><b id="dp-price" style="font-size:1.25rem;color:#fff;">$9.000</b></div>
+          <div><small class="muted">Precio (-15% transf.)</small><b id="dp-price" style="font-size:1.15rem;color:#39d98a;">$7.650</b></div>
+        </div>
+
+        <div class="inc-grid">
+          <div class="inc-box">
+            <b style="color:#39d98a;">✓ Qué incluye</b>
+            <ul id="dp-includes"></ul>
+          </div>
+          <div class="inc-box">
+            <b style="color:#ff7b93;">✕ Qué NO incluye</b>
+            <ul id="dp-excludes"></ul>
+          </div>
         </div>
 
         <div class="detail-guarantee">
           <b style="color:#39d98a;">✓ Garantía de longevidad y funcionamiento</b>
           <p style="margin:8px 0 0;">
-            En <b>FB Distribuciones</b> garantizamos la longevidad, estabilidad y correcto funcionamiento de cada servicio durante todo el período contratado. Si surge algún inconveniente de acceso o validación dentro de la vigencia de tu plan, nuestro equipo te brinda soporte prioritario y reposición o asistencia para que sigas usando la plataforma sin interrupciones.
+            En <b>FB Distribuciones</b> garantizamos la longevidad, estabilidad y correcto funcionamiento de cada servicio durante todo el período contratado. Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.
+          </p>
+          <p style="margin:8px 0 0;font-size:.9rem;color:#cbd5e1;">
+            <b>Política de reposición / comprobantes:</b> para activar la garantía enviá tu comprobante de transferencia al alias <b>fb.digital.mp</b> y el detalle del pedido por WhatsApp dentro de la vigencia del plan.
           </p>
           <p style="margin:10px 0 0;font-size:.9rem;color:#9aa3b2;">
             <b>Descripción de la modalidad:</b> <span id="dp-mod-desc"></span>
@@ -156,7 +185,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
         </div>
 
         <div class="alias-box">
-          <div><small>Alias de pago Mercado Pago</small><br><b>fb.digital.mp</b></div>
+          <div><small>Alias de pago Mercado Pago (15% OFF)</small><br><b>fb.digital.mp</b></div>
           <button class="chip" type="button" id="dp-copy-alias">Copiar alias</button>
         </div>
 
@@ -169,7 +198,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
     <section class="xmas" id="oferta">
       <p>🎄 ¡Felices fiestas te desea FB DISTRIBUCION! 🎅</p>
       <h2>Oferta de Navidad</h2>
-      <p>Consultá las promociones especiales en nuestros servicios digitales.</p>
+      <p>Consultá las promociones especiales en nuestros servicios digitales · <b>15% OFF por transferencia</b>.</p>
       <div class="count" id="count" role="timer">
         <div><b id="d">0</b>días</div><div><b id="h">0</b>horas</div><div><b id="m">0</b>min</div><div><b id="sec">0</b>seg</div>
       </div>
@@ -238,12 +267,12 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
         <button class="chip cat" type="button" data-f="apps">Apps premium</button>
       </div>
       <div class="cards">
-        <article class="card item" data-cat="ia" data-name="ChatGPT"><h3>ChatGPT</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
-        <article class="card item" data-cat="ia" data-name="Claude"><h3>Claude</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
-        <article class="card item" data-cat="ia" data-name="Gemini"><h3>Gemini</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
-        <article class="card item" data-cat="apps" data-name="CapCut"><h3>CapCut</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
-        <article class="card item" data-cat="apps" data-name="Canva"><h3>Canva</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
-        <article class="card item" data-cat="apps" data-name="Microsoft Office"><h3>Microsoft Office</h3><p>1 mes, 3 meses, 6 meses y 1 año · 4 modalidades.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="ia" data-name="ChatGPT"><h3>ChatGPT</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="ia" data-name="Claude"><h3>Claude</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="ia" data-name="Gemini"><h3>Gemini</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="apps" data-name="CapCut"><h3>CapCut</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="apps" data-name="Canva"><h3>Canva</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
+        <article class="card item" data-cat="apps" data-name="Microsoft Office"><h3>Microsoft Office</h3><p>1 mes, 3 meses, 6 meses y 1 año · 15% OFF transferencia.</p><button class="chip open-svc" type="button">Abrir apartado</button></article>
       </div>
     </section>
 
@@ -252,7 +281,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <h2>En tres pasos</h2>
       <div class="cards">
         <article class="card"><div class="symbol">1</div><h3>Elegí</h3><p>Entrá al servicio y agregá los planes al carrito.</p></article>
-        <article class="card"><div class="symbol">2</div><h3>Transferí</h3><p>Pagá al alias <b>fb.digital.mp</b> desde el carrito.</p></article>
+        <article class="card"><div class="symbol">2</div><h3>Transferí</h3><p>Pagá al alias <b>fb.digital.mp</b> con <b>15% OFF</b>.</p></article>
         <article class="card"><div class="symbol">3</div><h3>Confirmá</h3><p>Enviá el pedido y comprobante por WhatsApp.</p></article>
       </div>
     </section>
@@ -263,6 +292,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <details><summary>¿Cómo hago un pedido?</summary><p>Agregá servicios al carrito y tocá el botón para enviarlo por WhatsApp.</p></details>
       <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> ingreso compartido con demás usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
       <details><summary>¿Necesitan acceso a mi correo para hacer una recarga?</summary><p>Dependiendo del servicio y la modalidad que pidas (en especial en los planes <b>Recargables</b>), necesitaremos el correo asociado a tu cuenta para cumplir con la recarga. Nunca te pediremos contraseñas ni códigos de verificación por este sitio.</p></details>
+      <details><summary>¿Cuánto tarda la entrega?</summary><p>Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p></details>
       <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>No. Nunca compartas códigos de verificación ni contraseñas.</p></details>
     </section>
 
@@ -288,22 +318,37 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 
   <!-- Carrito -->
   <button id="cart" type="button" hidden></button>
-  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
-  <aside class="cart-drawer" id="cart-drawer" hidden aria-label="Carrito">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito">
+    <div class="cart-head" style="display:flex;justify-content:space-between;align-items:center;">
       <h3 style="margin:0;">Tu carrito</h3>
       <button class="chip" type="button" id="cart-close">Cerrar ✕</button>
     </div>
     <div class="alias-box">
-      <div><small>Alias de pago</small><br><b>fb.digital.mp</b></div>
+      <div><small>Alias de pago (15% OFF)</small><br><b>fb.digital.mp</b></div>
       <button class="chip" type="button" id="copy-alias">Copiar alias</button>
     </div>
-    <div id="cart-list" style="display:flex;flex-direction:column;gap:8px;flex:1;"></div>
-    <div style="border-top:1px solid #8885;padding-top:10px;">
-      <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px;">
-        <span>Total</span><span id="cart-total">$0</span>
+    <div id="cart-list"></div>
+
+    <div class="cart-footer">
+      <div id="recharge-email-wrap" hidden style="margin-bottom:8px;">
+        <label for="recharge-email" style="font-size:.82rem;color:#f3d27a;font-weight:700;">Correo para recarga (Recargables)</label>
+        <input class="cart-email" id="recharge-email" type="email" placeholder="tu-correo@ejemplo.com">
       </div>
-      <a class="button" id="cart-wa" target="_blank" rel="noopener" style="width:100%;justify-content:center;">Pagar y enviar por WhatsApp →</a>
+
+      <div class="cart-summary-box">
+        <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
+        <div style="display:flex;justify-content:space-between;color:#39d98a;"><span>Ahorro transferencia (15%)</span><span id="cart-discount">-$0</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:1.05rem;font-weight:900;margin-top:4px;">
+          <span>Total transferencia</span><span id="cart-total">$0</span>
+        </div>
+        <small class="muted" style="display:block;margin-top:4px;">Entrega inmediata; recarga hasta 24 hs.</small>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <button class="chip" type="button" id="copy-summary">Copiar resumen del pedido</button>
+        <a class="button" id="cart-wa" target="_blank" rel="noopener" style="width:100%;justify-content:center;padding:11px 16px;">Pagar y enviar por WhatsApp →</a>
+      </div>
     </div>
   </aside>
 
@@ -313,6 +358,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 const $=id=>document.getElementById(id);
 const ALIAS='fb.digital.mp';
 const WA='5491178250353';
+const STORAGE_KEY='fb_dist_cart_v1';
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
 
 const SVC={
@@ -329,10 +375,38 @@ const MOD_DESC={
   'Recargable':'Recarga del servicio en tu correo; hacés lo que quieras.',
   'Acceso Completo':'Acceso completo con nuestro correo.'
 };
+const MOD_GUIDE={
+  'Compartida':{
+    inc:['Entrega inmediata','Garantía de reposición','Soporte por WhatsApp'],
+    exc:['Correo propio','Cambiar datos de la cuenta']
+  },
+  'Privada':{
+    inc:['Entrega inmediata','Cuenta exclusiva para vos','Garantía de vigencia'],
+    exc:['Acceso al correo vinculado','Compartir con terceros']
+  },
+  'Recargable':{
+    inc:['Recarga en tu correo','Control total de tu cuenta','Garantía de vigencia'],
+    exc:['Entrega inmediata (demora hasta 24 hs)','Compartir contraseña']
+  },
+  'Acceso Completo':{
+    inc:['Entrega inmediata','Acceso completo con nuestro correo','Garantía de vigencia'],
+    exc:['Cambiar correo base sin avisar','Uso indebido']
+  }
+};
 const DUR=[{label:'1 mes',days:'30 días',m:1},{label:'3 meses',days:'90 días',m:2.7},{label:'6 meses',days:'180 días',m:5},{label:'1 año',days:'365 días',m:9}];
 const MOD_M={'Compartida':1,'Privada':1.65,'Recargable':2.1,'Acceso Completo':2.5};
 
 let activeSvc='ChatGPT', activeMod='Todas', cart=[];
+
+try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+  if(saved?.items) cart=saved.items;
+  if(saved?.email) $('recharge-email').value=saved.email;
+}catch(_){}
+
+function saveCart(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({items:cart,email:$('recharge-email').value.trim()}));}catch(_){}
+}
 
 function closeDropdown(){
   const dd=$('svc-dropdown'), btn=$('svc-toggle');
@@ -367,6 +441,8 @@ function closeServicePage(){
 
 function openDetailPage(p){
   const info=SVC[activeSvc];
+  const transferPrice=Math.round(p.price*0.85);
+  const guide=MOD_GUIDE[p.mod];
   closeDropdown();
   $('home-main').hidden=true;
   $('service-page').hidden=true;
@@ -377,10 +453,12 @@ function openDetailPage(p){
   $('dp-sub').textContent=`${p.mod} · ${p.days}`;
   $('dp-mod').textContent=p.mod;
   $('dp-days').textContent=p.days;
-  $('dp-price').textContent=fmt(p.price);
+  $('dp-price').textContent=`${fmt(transferPrice)} (antes ${fmt(p.price)})`;
   $('dp-mod-desc').textContent=MOD_DESC[p.mod];
+  $('dp-includes').innerHTML=guide.inc.map(i=>`<li>${i}</li>`).join('');
+  $('dp-excludes').innerHTML=guide.exc.map(e=>`<li>${e}</li>`).join('');
   $('back-to-service').textContent=`← Volver a ${activeSvc}`;
-  $('dp-add').onclick=()=>{addCart(p);openCart();};
+  $('dp-add').onclick=btn=>{addCart(p,btn);openCart();};
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -390,22 +468,26 @@ function renderStoreGrid(){
   const plans=[];
   mods.forEach(mod=>DUR.forEach(d=>{
     const price=Math.round((info.base*d.m*MOD_M[mod])/500)*500;
-    plans.push({id:`${activeSvc}|${d.label}|${mod}`,name:`${activeSvc} ${d.label}`,mod,days:d.days,price});
+    const transferPrice=Math.round(price*0.85);
+    const delivery=mod==='Recargable'?'Recarga hasta 24 hs':'Entrega inmediata';
+    plans.push({id:`${activeSvc}|${d.label}|${mod}`,name:`${activeSvc} ${d.label}`,mod,days:d.days,price,transferPrice,delivery});
   }));
   $('store-grid').innerHTML=plans.map(p=>`
     <article class="store-card">
       <div class="store-img" style="background:${info.bg}">
         <span class="tag">${p.mod}</span>
+        <span class="save-tag">Ahorrás 15%</span>
         <span style="font-size:1.15rem;">${activeSvc}</span>
         <small style="opacity:.9">${p.days}</small>
       </div>
       <div class="store-body">
         <span class="store-cat">${info.cat} · ${p.mod}</span>
         <h3 class="store-title">${p.name}</h3>
-        <div class="store-avail">● Disponible · ${p.days}</div>
+        <div class="store-avail">● ${p.delivery} · ${p.days}</div>
         <p class="store-desc">${MOD_DESC[p.mod]}</p>
-        <div class="store-price-lbl">Precio</div>
-        <div class="store-price">${fmt(p.price)}</div>
+        <div class="store-price-lbl">Precio lista: ${fmt(p.price)}</div>
+        <div class="store-price">${fmt(p.transferPrice)}</div>
+        <div class="store-transfer">Ahorrás 15% por transferencia</div>
         <button class="btn-detail" type="button" data-id="${p.id}">Ver detalle</button>
         <button class="btn-cart" type="button" data-id="${p.id}">Agregar al carrito</button>
       </div>
@@ -418,50 +500,79 @@ function renderStoreGrid(){
   });
   $('store-grid').querySelectorAll('.btn-cart').forEach(b=>{
     const p=plans.find(x=>x.id===b.dataset.id);
-    b.onclick=()=>addCart(p);
+    b.onclick=()=>addCart(p,b);
   });
 }
 
-function addCart(p){
+function addCart(p,btn){
   const f=cart.find(x=>x.id===p.id);
   if(f) f.qty++; else cart.push({...p,qty:1});
+  saveCart();
   renderCart();
+  if(btn){
+    const prev=btn.textContent;
+    btn.textContent='Agregado ✓';
+    setTimeout(()=>{btn.textContent=prev;},1200);
+  }
 }
 
-function buildWhatsAppUrl(total){
-  const lines=cart.map(x=>`• ${x.qty}x ${x.name} (${x.mod}, ${x.days}) — ${fmt(x.price*x.qty)}`);
+function buildSummaryText(){
+  const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const discount=Math.round(subtotal*0.15);
+  const total=subtotal-discount;
+  const email=$('recharge-email').value.trim();
   const hasRecharge=cart.some(x=>x.mod==='Recargable');
-  const note=hasRecharge
-    ? '\nNota: Incluye plan recargable; indico mi correo para la recarga.'
-    : '';
-  const msg=`Hola Facundo, quiero pagar y obtener estos servicios en FB DISTRIBUCION:\n\n${lines.join('\n')}\n\nTotal a pagar: ${fmt(total)}\nAlias de pago: ${ALIAS}${note}`;
-  return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  const lines=cart.map(x=>{
+    const deliv=x.mod==='Recargable'?'Recarga hasta 24 hs':'Entrega inmediata';
+    return `• ${x.qty}x ${x.name} (${x.mod}, ${x.days} - ${deliv}) — ${fmt(x.price*x.qty)}`;
+  });
+  let extra='';
+  if(hasRecharge){
+    extra+=`\nCorreo para recarga: ${email||'A confirmar por chat'}`;
+  }
+  const text=`Hola Facundo, quiero pagar y obtener estos servicios en FB DISTRIBUCION (Proveedor: FB Distribuciones):\n\n${lines.join('\n')}\n\nSubtotal: ${fmt(subtotal)}\nAhorro transferencia (15%): -${fmt(discount)}\nTotal transferencia: ${fmt(total)}\nAlias de pago: ${ALIAS}${extra}\nEntrega: Inmediata en todos los servicios; recarga hasta 24 hs.`;
+  return {text,subtotal,discount,total};
 }
 
 function renderCart(){
   const qty=cart.reduce((s,x)=>s+x.qty,0);
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const {text,subtotal,discount,total}=buildSummaryText();
   $('cart').hidden=!qty;
   $('cart').textContent=`🛒 Carrito (${qty})`;
+  $('cart-subtotal').textContent=fmt(subtotal);
+  $('cart-discount').textContent=`-${fmt(discount)}`;
   $('cart-total').textContent=fmt(total);
+  $('recharge-email-wrap').hidden=!cart.some(x=>x.mod==='Recargable');
+
   $('cart-list').innerHTML=cart.length?cart.map(x=>`
     <div class="cart-row">
-      <div><b>${x.name}</b><br><small>${x.mod} · ${fmt(x.price)}</small></div>
+      <div><b>${x.name}</b><br><small>${x.mod} · ${x.mod==='Recargable'?'Hasta 24 hs':'Inmediata'} · ${fmt(Math.round(x.price*0.85))}</small></div>
       <div class="qty"><button type="button" data-d="-1" data-id="${x.id}">-</button><span>${x.qty}</span><button type="button" data-d="1" data-id="${x.id}">+</button></div>
     </div>
   `).join(''):'<p class="muted">Todavía no agregaste planes.</p>';
+
   $('cart-list').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const it=cart.find(x=>x.id===b.dataset.id);
     if(!it) return;
     it.qty+=Number(b.dataset.d);
     if(it.qty<=0) cart=cart.filter(x=>x.id!==it.id);
+    saveCart();
     renderCart();
   });
-  $('cart-wa').href=buildWhatsAppUrl(total);
+  $('cart-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 }
-function openCart(){$('cart-backdrop').hidden=false;$('cart-drawer').hidden=false;}
-function closeCart(){$('cart-backdrop').hidden=true;$('cart-drawer').hidden=true;}
+
+function openCart(){$('cart-backdrop').classList.add('open');$('cart-drawer').classList.add('open');}
+function closeCart(){$('cart-backdrop').classList.remove('open');$('cart-drawer').classList.remove('open');}
 function copyAlias(btn){navigator.clipboard?.writeText(ALIAS);btn.textContent='Copiado ✓';setTimeout(()=>btn.textContent='Copiar alias',1600);}
+
+$('recharge-email').oninput=()=>{saveCart();renderCart();};
+$('copy-summary').onclick=()=>{
+  const {text}=buildSummaryText();
+  navigator.clipboard?.writeText(text);
+  $('copy-summary').textContent='Resumen copiado ✓';
+  setTimeout(()=>$('copy-summary').textContent='Copiar resumen del pedido',1600);
+};
 
 document.querySelectorAll('#service-menu a').forEach(a=>a.onclick=e=>{
   e.preventDefault();
@@ -506,6 +617,7 @@ const flakes=[...Array(25)].map(()=>{
 let on=true;
 $('snow').onclick=()=>{on=!on;flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos'};
 $('year').textContent=new Date().getFullYear();
+renderCart();
 })();
   </script>
 </body>
