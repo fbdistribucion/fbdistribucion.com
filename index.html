@@ -123,18 +123,18 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center;m
 .star-pick button.on{color:#f3d27a}
 
 /* Tarjetas de servicios 100% parejas en filas y columnas */
-.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;align-items:stretch}
-.svc-card{position:relative;overflow:hidden;border-radius:16px;border:1px solid #2b323f;background:linear-gradient(155deg,#171b24,#0f1116);padding:14px 10px 12px;display:grid;grid-template-rows:40px auto minmax(2.7em,auto) 1fr auto;justify-items:center;gap:6px;text-align:center;height:100%}
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;align-items:stretch;grid-auto-rows:1fr}
+.svc-card{position:relative;overflow:hidden;border-radius:16px;border:1px solid #2b323f;background:linear-gradient(155deg,#171b24,#0f1116);padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;height:100%;box-sizing:border-box}
 .svc-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent)}
 .svc-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--accent);flex-shrink:0}
-.svc-card h3{margin:0;color:#fff;font-size:1rem;line-height:1.2;display:flex;align-items:center;justify-content:center;min-height:2.4em}
-.svc-card p{margin:0;font-size:.8rem;line-height:1.35;color:#a3adbd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;align-self:start}
-.svc-from{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.78rem;line-height:1.15;color:#a3adbd;width:100%}
+.svc-card h3{margin:0;color:#fff;font-size:1rem;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center;width:100%}
+.svc-card p{margin:0;font-size:.8rem;line-height:1.35;color:#a3adbd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;min-height:2.7em}
+.svc-from{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:2.6em;font-size:.78rem;line-height:1.15;color:#a3adbd;width:100%}
 .svc-from b{display:block;font-size:1.12rem;color:#fff;margin-top:2px}
-.svc-btn{width:100%;white-space:nowrap;border:1px solid rgba(224,182,76,.55);background:rgba(224,182,76,.1);color:#f3d27a;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.svc-btn{width:100%;margin-top:2px;white-space:nowrap;border:1px solid rgba(224,182,76,.55);background:rgba(224,182,76,.1);color:#f3d27a;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:520px){
   .svc-grid{gap:8px}
-  .svc-card{padding:12px 8px 10px;gap:5px;grid-template-rows:38px auto minmax(2.6em,auto) 1fr auto}
+  .svc-card{padding:12px 8px 10px;gap:5px}
   .svc-icon{width:38px;height:38px}
   .svc-card h3{font-size:.94rem}
   .svc-card p{font-size:.75rem}
@@ -259,13 +259,13 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center;m
   <section class="detail-page" id="faq-page" hidden>
     <div class="sp-topbar"><button class="chip on" type="button" id="faq-back">← Volver al inicio</button></div>
     <h2>Preguntas frecuentes</h2>
-    <details><summary>¿Cómo comprar?</summary><ol><li><b>Elegí tu plan</b> y agregalo al carrito para revisar modalidad, duración y precio final.</li><li><b>Pagá:</b> con transferencia al alias <b>fb.digital.mp</b> tenés 15% OFF; también podés coordinar otro medio desde el carrito.</li><li><b>Enviá tu comprobante</b> por WhatsApp junto con el detalle del pedido para activar o coordinar la entrega.</li></ol></details>
-    <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> acceso compartido con otros usuarios bajo reglas de perfil y PIN. <b>Privada:</b> uso exclusivo para vos, sin acceso al correo principal. <b>Recargable:</b> recarga o activación aplicada sobre tu cuenta. <b>Acceso Completo:</b> cuenta entregada con acceso completo desde nuestro correo.</p></details>
-    <details><summary>¿Cuánto tarda la entrega?</summary><p>La mayoría de los servicios tienen <b>entrega inmediata</b> tras confirmar el pago. La modalidad <b>Recargable</b> o las gestiones manuales pueden demorar hasta <b>24 horas</b> según la verificación del proveedor.</p></details>
-    <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>Al comprar por la web recibís los accesos automáticamente, salvo en <b>Recargable</b>, que se gestiona de forma manual. Si pagás por <b>transferencia</b>, te enviamos todo por <b>WhatsApp</b> una vez acreditado el comprobante.</p></details>
-    <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>Solo en la modalidad <b>Recargable</b> te pediremos correo y contraseña (o el dato que exija el juego/plataforma) para completar el proceso. Al terminar, podés cambiar la contraseña y activar la seguridad en dos pasos.</p></details>
+    <details><summary>¿Cómo realizar una compra?</summary><ol><li><b>Selección del plan:</b> elija el servicio, la modalidad y la duración deseada, y agréguelo al carrito para verificar el detalle y el importe final.</li><li><b>Confirmación del pago:</b> las transferencias acreditadas al alias oficial <b>fb.digital.mp</b> cuentan con un 15% de descuento; también puede coordinar otro medio de pago disponible desde el carrito.</li><li><b>Validación y entrega:</b> remita el comprobante correspondiente junto con la referencia del pedido por WhatsApp para proceder con la activación o coordinación.</li></ol></details>
+    <details><summary>¿En qué consisten las distintas modalidades?</summary><p><b>Compartida:</b> acceso compartido con otros usuarios sujeto a normas de perfil y código PIN. <b>Privada:</b> asignación de uso exclusivo, sin acceso a la casilla principal. <b>Recargable:</b> gestión o recarga aplicada directamente sobre la cuenta del cliente. <b>Acceso Completo:</b> cuenta provista con control total desde nuestra casilla administrada.</p></details>
+    <details><summary>¿Cuáles son los plazos estimados de entrega?</summary><p>La mayoría de los servicios se entregan de forma <b>inmediata</b> una vez confirmada la acreditación. Las operaciones bajo modalidad <b>Recargable</b> o las gestiones manuales pueden requerir hasta <b>24 horas</b> en función de la verificación del proveedor.</p></details>
+    <details><summary>¿Cómo se recibe el servicio contratado?</summary><p>En las compras procesadas en el sitio, los datos de acceso se remiten de manera automática, salvo en la modalidad <b>Recargable</b>, que se ejecuta de forma manual. Cuando el pago se abona por <b>transferencia</b>, la entrega se coordina y envía por <b>WhatsApp</b> tras validar el comprobante.</p></details>
+    <details><summary>¿En qué casos se solicitan credenciales o códigos de verificación?</summary><p>Únicamente en la modalidad <b>Recargable</b> se requerirá el correo y la contraseña (o el identificador que exija la plataforma o el juego) para completar la gestión. Finalizado el proceso, se recomienda modificar la contraseña y habilitar la autenticación en dos pasos.</p></details>
     <div class="faq-ps">
-      <p><b>P.D.:</b> No modifiques datos de acceso, perfiles ajenos ni medios de pago en cuentas entregadas (salvo en <b>Recargable</b>), y no compartas accesos de cliente final con terceros. Incumplir estas reglas anula la garantía y puede revocar el servicio sin reembolso.</p>
+      <p><b>P.D.:</b> Absténgase de modificar credenciales, perfiles ajenos o medios de pago en cuentas entregadas (salvo en la modalidad <b>Recargable</b>) y de ceder o compartir accesos de cliente final con terceros. El incumplimiento de estas disposiciones anula la garantía y faculta la revocación del servicio sin reembolso.</p>
     </div>
   </section>
 
