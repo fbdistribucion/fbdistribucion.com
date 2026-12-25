@@ -22,7 +22,7 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
-  background: radial-gradient(ellipse at 12% 8%, rgba(227, 38, 54, .16), transparent 34%), var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family: Inter, system-ui, sans-serif;
   line-height: 1.6;
@@ -127,7 +127,7 @@ nav a:hover,
 main {
   width: min(1100px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 0 0 24px;
+  padding: 0 0 16px;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -140,7 +140,7 @@ main > section {
   border: 0;
   border-radius: 0;
   background: transparent;
-  padding: 36px 18px;
+  padding: 24px 14px;
 }
 
 main > section + section {
@@ -148,12 +148,13 @@ main > section + section {
 }
 
 .hero {
-  min-height: 410px;
+  min-height: 360px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
   position: relative;
+  background: radial-gradient(ellipse at 50% 0%, rgba(227, 38, 54, .18), transparent 65%);
 }
 
 .status,
@@ -183,7 +184,7 @@ h1 {
   line-height: 1.08;
   letter-spacing: -.055em;
   max-width: 850px;
-  margin: 20px 0 14px;
+  margin: 16px 0 12px;
 }
 
 h1 em {
@@ -195,7 +196,7 @@ h1 em {
   max-width: 720px;
   color: var(--muted);
   font-size: 17px;
-  margin: 0 0 28px;
+  margin: 0 0 22px;
 }
 
 .button {
@@ -225,18 +226,18 @@ h1 em {
   width: 115px;
   border-radius: 5px;
   background: var(--red);
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 .section {
-  padding: 36px 18px;
+  padding: 24px 14px;
 }
 
 h2 {
   font-size: clamp(26px, 4vw, 38px);
   line-height: 1.15;
   letter-spacing: -.04em;
-  margin: 8px 0 20px;
+  margin: 6px 0 16px;
 }
 
 .cards {
@@ -294,24 +295,24 @@ h2 {
 .code-panel {
   width: 100%;
   max-width: 720px;
-  padding: 24px;
+  padding: 20px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: #141414;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .code-panel .button {
-  margin-top: 15px;
-}
-
-.code-panel .form-note {
   margin-top: 12px;
 }
 
+.code-panel .form-note {
+  margin-top: 10px;
+}
+
 .guidance {
-  margin-top: 20px;
-  padding: 17px;
+  margin-top: 16px;
+  padding: 15px;
   border-left: 3px solid var(--red);
   background: #e3263614;
   border-radius: 0 10px 10px 0;
@@ -330,12 +331,12 @@ h2 {
 .request {
   display: grid;
   grid-template-columns: .9fr 1.1fr;
-  gap: 36px;
+  gap: 24px;
   align-items: start;
 }
 
 .notice {
-  margin: 18px auto 0;
+  margin: 12px auto 0;
   max-width: 680px;
   padding: 14px 16px;
   border-left: 3px solid var(--red);
@@ -350,7 +351,7 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 24px;
+  padding: 20px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: #141414;
@@ -398,7 +399,7 @@ textarea {
 }
 
 .contact-whatsapp {
-  gap: 14px;
+  gap: 12px;
 }
 
 .contact-whatsapp p {
@@ -407,7 +408,7 @@ textarea {
 
 .contact-whatsapp .button {
   align-self: center;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .flake {
@@ -416,10 +417,10 @@ textarea {
 }
 
 footer {
-  margin-top: 16px;
+  margin-top: 12px;
   border-top: 1px solid var(--line);
   background: #070708;
-  padding: 28px 20px 36px;
+  padding: 24px 20px 30px;
   text-align: center;
   color: #999;
   font-size: 12px;
@@ -431,7 +432,7 @@ footer {
 }
 
 footer p {
-  margin: 14px 0 4px;
+  margin: 12px 0 4px;
 }
 
 footer small {
@@ -451,15 +452,15 @@ footer small {
 
   main {
     width: calc(100% - 20px);
-    padding: 0 0 20px;
+    padding: 0 0 12px;
   }
 
   main > section {
-    padding: 32px 12px;
+    padding: 20px 10px;
   }
 
   .hero {
-    min-height: 360px;
+    min-height: 310px;
   }
 
   .cards {
@@ -468,7 +469,7 @@ footer small {
 
   .request {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 16px;
   }
 
   h1 {
