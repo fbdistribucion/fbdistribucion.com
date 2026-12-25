@@ -17,6 +17,9 @@
 .chip{border:1px solid #888;background:transparent;color:inherit;border-radius:99px;padding:8px 14px;cursor:pointer;font:inherit;transition:.18s ease}
 .chip:hover{border-color:#e0b64c;box-shadow:0 0 12px rgba(224,182,76,.35)}
 .chip.on{background:#e0b64c;border-color:#e0b64c;color:#111;box-shadow:0 0 14px rgba(224,182,76,.5)}
+/* Botón Ver oferta igual al chip de efectos, manteniendo el rojo actual */
+.xmas-btn{border:1px solid #ff5a67;background:linear-gradient(135deg,#d92332,#9e111d);color:#fff;border-radius:99px;padding:8px 14px;cursor:pointer;font:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 14px rgba(217,35,50,.45);transition:.18s ease}
+.xmas-btn:hover{filter:brightness(1.08);box-shadow:0 0 18px rgba(255,90,103,.6)}
 #search{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #888;font:inherit}
 .item[hidden]{display:none}
 .item button{margin-top:10px}
@@ -52,8 +55,9 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .store-title{margin:0;font-size:1rem;line-height:1.2}
 .store-avail{font-size:.78rem;color:#39d98a;font-weight:600}
 .store-desc{font-size:.8rem;color:#b8c0cc;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.store-price-lbl{font-size:.75rem;color:#9aa3b2;margin-top:4px}
+.store-price-row{display:flex;align-items:baseline;gap:8px;margin-top:2px}
 .store-price{font-size:1.35rem;font-weight:900;color:#fff}
+.store-old{font-size:.82rem;color:#8f98a6;text-decoration:line-through}
 .store-transfer{font-size:.78rem;color:#39d98a;font-weight:700;margin-bottom:4px}
 .btn-detail{width:100%;padding:10px;border-radius:10px;border:1px solid #4a3548;background:#2a1d2b;color:#fff;font-weight:700;cursor:pointer}
 .btn-cart{width:100%;padding:10px;border-radius:10px;border:0;background:#ff4d6d;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(255,77,109,.35)}
@@ -72,6 +76,9 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .detail-meta>div:nth-child(2n){text-align:right;align-items:flex-end}
 .detail-meta small{line-height:1.25}
 .detail-meta b{line-height:1.3;word-break:break-word}
+.detail-price-wrap{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.detail-price-main{font-size:1.2rem;font-weight:900;color:#39d98a}
+.detail-price-old{font-size:.85rem;color:#9aa3b2;text-decoration:line-through}
 
 .inc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:560px){.inc-grid{grid-template-columns:1fr}}
@@ -110,8 +117,8 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       </div>
       <a href="#oferta" class="home-nav">Ofertas</a>
       <a href="#catalogo" class="home-nav">Catálogo</a>
-      <a href="#codigos" class="home-nav">Códigos</a>
       <a href="#asistencia" class="home-nav">Asistencia</a>
+      <a href="#codigos" class="home-nav">Códigos</a>
     </nav>
   </header>
 
@@ -154,22 +161,17 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
           <div><small class="muted">Proveedor</small><b style="color:#f3d27a;">FB Distribuciones</b></div>
           <div><small class="muted">Modalidad</small><b id="dp-mod">Compartida</b></div>
           <div><small class="muted">Duración</small><b id="dp-days">30 días</b></div>
-          <div><small class="muted">Precio (-15% transf.)</small><b id="dp-price" style="font-size:1.15rem;color:#39d98a;">$7.650</b></div>
-        </div>
-
-        <div class="inc-grid">
-          <div class="inc-box">
-            <b style="color:#39d98a;">✓ Qué incluye</b>
-            <ul id="dp-includes"></ul>
-          </div>
-          <div class="inc-box">
-            <b style="color:#ff7b93;">✕ Qué NO incluye</b>
-            <ul id="dp-excludes"></ul>
+          <div>
+            <small class="muted">Transferencia (-15%)</small>
+            <div class="detail-price-wrap">
+              <span class="detail-price-main" id="dp-price">$7.650</span>
+              <span class="detail-price-old" id="dp-price-old">$9.000</span>
+            </div>
           </div>
         </div>
 
         <div class="detail-guarantee">
-          <b style="color:#39d98a;">✓ Garantía de longevidad y funcionamiento</b>
+          <b style="color:#39d98a;">Garantía de longevidad y funcionamiento</b>
           <p style="margin:8px 0 0;">
             En <b>FB Distribuciones</b> garantizamos la longevidad, estabilidad y correcto funcionamiento de cada servicio durante todo el período contratado. Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.
           </p>
@@ -182,6 +184,17 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
           <p style="margin:8px 0 0;font-size:.9rem;color:#f3d27a;">
             <b>Proveedor:</b> FB Distribuciones
           </p>
+        </div>
+
+        <div class="inc-grid">
+          <div class="inc-box">
+            <b style="color:#39d98a;">Qué incluye ✓</b>
+            <ul id="dp-includes"></ul>
+          </div>
+          <div class="inc-box">
+            <b style="color:#ff7b93;">Qué NO incluye ✕</b>
+            <ul id="dp-excludes"></ul>
+          </div>
         </div>
 
         <div class="alias-box">
@@ -203,16 +216,10 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
         <div><b id="d">0</b>días</div><div><b id="h">0</b>horas</div><div><b id="m">0</b>min</div><div><b id="sec">0</b>seg</div>
       </div>
       <p>Válida hasta el 25 de enero de 2027.</p>
-      <a class="button" id="promo" href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quiero%20consultar%20la%20oferta%20de%20Navidad." target="_blank" rel="noopener">Ver oferta <b>→</b></a>
-      <div class="row"><button class="chip" id="snow" type="button">Pausar efectos</button></div>
-    </section>
-
-    <section class="hero">
-      <div class="status"><span></span> CENTRO DE SERVICIOS Y ATENCIÓN</div>
-      <h1>Bienvenido a <em>FB DISTRIBUCION</em></h1>
-      <p>Un espacio profesional para conocer nuestros servicios digitales, solicitar asistencia y recibir orientación sobre los procesos de verificación de las distintas plataformas.</p>
-      <a class="button" href="#servicios-disponibles">Conocer los servicios <b>→</b></a>
-      <div class="accent-line"></div>
+      <div class="row">
+        <a class="xmas-btn" id="promo" href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quiero%20consultar%20la%20oferta%20de%20Navidad." target="_blank" rel="noopener">Ver oferta →</a>
+        <button class="chip" id="snow" type="button">Pausar efectos</button>
+      </div>
     </section>
 
     <section class="section" id="servicios-disponibles">
@@ -240,21 +247,12 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       </div>
     </section>
 
-    <section class="section code-help" id="codigos">
-      <p class="eyebrow">ORIENTACIÓN DE VERIFICACIÓN</p>
-      <h2>Ayuda con códigos de verificación</h2>
-      <p class="muted">Ingresá el correo asociado a tu cuenta para recibir indicaciones generales sobre dónde encontrar el mensaje de verificación.</p>
-      <div class="code-panel">
-        <label for="account-email">Correo de tu cuenta</label>
-        <input id="account-email" type="email" placeholder="fbdistribuciones@gmail.com.ar" autocomplete="email">
-        <button class="button" id="show-guidance" type="button">Ver indicaciones <b>→</b></button>
-        <p class="form-note">Ejemplo de correo: fbdistribuciones@gmail.com.ar. Es solo ilustrativo.</p>
-        <div class="guidance" id="guidance" hidden aria-live="polite">
-          <b>Cómo encontrar tu código</b>
-          <p>Solicitá el código desde la aplicación o el sitio oficial del servicio. Luego revisá la bandeja de entrada y las carpetas de spam o correo no deseado. El código se muestra únicamente en tu propio correo y debés ingresarlo directamente en el sitio oficial.</p>
-          <p class="security-note">Por seguridad, este sitio no lee correos ni muestra, almacena o comparte códigos de acceso. Nunca compartas un código de verificación con otra persona.</p>
-        </div>
-      </div>
+    <section class="hero">
+      <div class="status"><span></span> CENTRO DE SERVICIOS Y ATENCIÓN</div>
+      <h1>Bienvenido a <em>FB DISTRIBUCION</em></h1>
+      <p>Un espacio profesional para conocer nuestros servicios digitales, solicitar asistencia y recibir orientación sobre los procesos de verificación de las distintas plataformas.</p>
+      <a class="button" href="#catalogo">Conocer los servicios <b>→</b></a>
+      <div class="accent-line"></div>
     </section>
 
     <section class="section" id="catalogo">
@@ -306,6 +304,23 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
         <p class="muted">Podés comunicarte directamente con nuestro equipo de atención al cliente mediante WhatsApp. Se abrirá una conversación con un mensaje preparado.</p>
         <a class="button" href="https://wa.me/5493585133408?text=Hola%2C%20me%20comunico%20con%20FB%20DISTRIBUCION%20para%20solicitar%20atenci%C3%B3n%20al%20cliente.%20Quisiera%20realizar%20una%20consulta%20y%20recibir%20asistencia.%20Muchas%20gracias." target="_blank" rel="noopener">Contactar atención al cliente <b>→</b></a>
         <p class="form-note">WhatsApp de atención al cliente: +54 9 358 513-3408.</p>
+      </div>
+    </section>
+
+    <section class="section code-help" id="codigos">
+      <p class="eyebrow">ORIENTACIÓN DE VERIFICACIÓN</p>
+      <h2>Ayuda con códigos de verificación</h2>
+      <p class="muted">Ingresá el correo asociado a tu cuenta para recibir indicaciones generales sobre dónde encontrar el mensaje de verificación.</p>
+      <div class="code-panel">
+        <label for="account-email">Correo de tu cuenta</label>
+        <input id="account-email" type="email" placeholder="fbdistribuciones@gmail.com.ar" autocomplete="email">
+        <button class="button" id="show-guidance" type="button">Ver indicaciones <b>→</b></button>
+        <p class="form-note">Ejemplo de correo: fbdistribuciones@gmail.com.ar. Es solo ilustrativo.</p>
+        <div class="guidance" id="guidance" hidden aria-live="polite">
+          <b>Cómo encontrar tu código</b>
+          <p>Solicitá el código desde la aplicación o el sitio oficial del servicio. Luego revisá la bandeja de entrada y las carpetas de spam o correo no deseado. El código se muestra únicamente en tu propio correo y debés ingresarlo directamente en el sitio oficial.</p>
+          <p class="security-note">Por seguridad, este sitio no lee correos ni muestra, almacena o comparte códigos de acceso. Nunca compartas un código de verificación con otra persona.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -453,7 +468,8 @@ function openDetailPage(p){
   $('dp-sub').textContent=`${p.mod} · ${p.days}`;
   $('dp-mod').textContent=p.mod;
   $('dp-days').textContent=p.days;
-  $('dp-price').textContent=`${fmt(transferPrice)} (antes ${fmt(p.price)})`;
+  $('dp-price').textContent=fmt(transferPrice);
+  $('dp-price-old').textContent=fmt(p.price);
   $('dp-mod-desc').textContent=MOD_DESC[p.mod];
   $('dp-includes').innerHTML=guide.inc.map(i=>`<li>${i}</li>`).join('');
   $('dp-excludes').innerHTML=guide.exc.map(e=>`<li>${e}</li>`).join('');
@@ -485,8 +501,10 @@ function renderStoreGrid(){
         <h3 class="store-title">${p.name}</h3>
         <div class="store-avail">● ${p.delivery} · ${p.days}</div>
         <p class="store-desc">${MOD_DESC[p.mod]}</p>
-        <div class="store-price-lbl">Precio lista: ${fmt(p.price)}</div>
-        <div class="store-price">${fmt(p.transferPrice)}</div>
+        <div class="store-price-row">
+          <span class="store-price">${fmt(p.transferPrice)}</span>
+          <span class="store-old">${fmt(p.price)}</span>
+        </div>
         <div class="store-transfer">Ahorrás 15% por transferencia</div>
         <button class="btn-detail" type="button" data-id="${p.id}">Ver detalle</button>
         <button class="btn-cart" type="button" data-id="${p.id}">Agregar al carrito</button>
