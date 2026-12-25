@@ -4,33 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="FB DISTRIBUCION: servicios digitales, orientación y atención al cliente.">
-  <title>FB DISTRIBUCION</title>
+  <meta name="description" content="FB Distribuciones: servicios digitales, orientación y atención al cliente.">
+  <title>FB Distribuciones</title>
   <link rel="stylesheet" href="styles.css">
 <style>
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.menu-btn{border:1px solid #e0b64c88;background:#161920;color:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
-.menu-btn:hover{border-color:#e0b64c;box-shadow:0 0 12px rgba(224,182,76,.3)}
+.menu-btn{border:1px solid #d92332;background:#161920;color:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
+.menu-btn:hover{border-color:#ff3b4a;box-shadow:0 0 12px rgba(217,35,50,.5)}
 
 /* Barra lateral derecha de navegación */
 .nav-backdrop{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .nav-backdrop.open{opacity:1;pointer-events:auto}
-.side-drawer{position:fixed;top:0;right:0;width:min(320px,88vw);height:100dvh;max-height:100dvh;z-index:48;background:#111318;border-left:1px solid #e0b64c;padding:18px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s ease}
+.side-drawer{position:fixed;top:0;right:0;width:min(320px,88vw);height:100dvh;max-height:100dvh;z-index:48;background:#111318;border-left:1px solid #d92332;padding:18px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s ease}
 .side-drawer.open{transform:translateX(0);visibility:visible}
-.side-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #2b3038}
+.side-head{display:flex;justify-content:flex-end}
 .side-nav{display:flex;flex-direction:column;gap:6px}
 .side-link,.side-acc-btn{width:100%;text-align:left;background:#171b22;border:1px solid #2b3038;color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
-.side-link:hover,.side-acc-btn:hover{border-color:#e0b64c;color:#f3d27a}
+.side-link:hover,.side-acc-btn:hover{border-color:#d92332;color:#ff6b76}
 .side-sub{display:flex;flex-direction:column;gap:4px;padding:4px 0 4px 10px}
 .side-sub[hidden]{display:none}
 .side-sub a{color:#cbd5e1;text-decoration:none;padding:9px 12px;border-radius:10px;border:1px solid transparent;font-size:.94rem}
-.side-sub a:hover{background:#1d222b;border-color:#e0b64c55;color:#f3d27a}
+.side-sub a:hover{background:#1d222b;border-color:#d9233288;color:#ff6b76}
+#side-drawer .chip:hover{border-color:#d92332;box-shadow:0 0 12px rgba(217,35,50,.45)}
 
 /* Banner de Navidad */
 .xmas{margin:16px;padding:28px 18px;border-radius:18px;text-align:center;color:#fff;border:1px solid #e0b64c;background:linear-gradient(135deg,#7a0c14,#0d3b24);box-shadow:0 0 24px rgba(224,182,76,.22)}
 .xmas h2{margin:6px 0}
-.xmas-gif-wrap{display:flex;justify-content:center;margin:14px auto 12px}
-.xmas-gif{width:min(240px,78%);max-height:150px;object-fit:cover;border-radius:14px;border:1px solid rgba(224,182,76,.55);box-shadow:0 8px 20px rgba(0,0,0,.35);background:rgba(0,0,0,.25)}
 .count{display:flex;gap:10px;justify-content:center;margin:18px 0}
 .count div{background:#0008;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;min-width:64px}
 .count b{display:block;font-size:1.7rem}
@@ -39,8 +38,8 @@
 /* Botones Navidad: transparentes y apilados uno arriba del otro */
 .xmas-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px auto 4px;width:100%;max-width:260px}
 .xmas-btn,.xmas-btn-sec{width:100%;box-sizing:border-box;justify-content:center;background:transparent;backdrop-filter:blur(4px);color:#fff;border-radius:99px;padding:11px 18px;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.2s ease}
-.xmas-btn{border:1px solid rgba(224,182,76,.85);box-shadow:0 0 12px rgba(224,182,76,.18)}
-.xmas-btn:hover{border-color:#f3d27a;background:rgba(224,182,76,.14);box-shadow:0 0 18px rgba(224,182,76,.35)}
+.xmas-btn{border:1px solid #d92332;box-shadow:0 0 12px rgba(217,35,50,.35)}
+.xmas-btn:hover{border-color:#ff3b4a;background:rgba(217,35,50,.25);box-shadow:0 0 18px rgba(217,35,50,.55)}
 .xmas-btn-sec{border:1px solid rgba(255,255,255,.45);color:#f1f5f9}
 .xmas-btn-sec:hover{border-color:#fff;background:rgba(255,255,255,.1)}
 
@@ -63,24 +62,6 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .card{box-shadow:0 0 0 1px rgba(224,182,76,.14),0 10px 26px rgba(0,0,0,.28)}
 .card:hover{box-shadow:0 0 18px rgba(224,182,76,.28)}
 .button{box-shadow:0 0 16px rgba(224,182,76,.25)}
-
-/* Más comprados */
-.top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-@media(max-width:720px){.top-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-.top-card{position:relative;overflow:hidden;background:linear-gradient(160deg,#161a22,#0f1217);border:1px solid #2b323f;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.top-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,#e0b64c)}
-.top-card:hover{transform:translateY(-2px);border-color:rgba(224,182,76,.55);box-shadow:0 10px 22px rgba(0,0,0,.4)}
-.top-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.top-cat{font-size:.66rem;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#f3d27a;background:rgba(224,182,76,.12);border:1px solid rgba(224,182,76,.28);padding:3px 8px;border-radius:99px}
-.top-title{font-size:1rem;font-weight:800;color:#fff;margin-top:6px;display:block}
-.top-price-wrap{margin-top:4px;display:flex;flex-direction:column;gap:2px}
-.top-price{color:#39d98a;font-weight:900;font-size:1.25rem;line-height:1.1}
-.top-sub{font-size:.72rem;color:#9aa3b2}
-.top-actions{display:grid;grid-template-columns:1.2fr .8fr;gap:6px}
-.top-btn-add{border-radius:10px;padding:9px 8px;background:rgba(57,217,138,.16);border:1px solid rgba(57,217,138,.45);color:#39d98a;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;transition:.16s ease}
-.top-btn-add:hover{background:#39d98a;color:#052113}
-.top-btn-view{border:1px solid #394150;border-radius:10px;padding:9px 8px;background:transparent;color:#e2e8f0;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:.16s ease}
-.top-btn-view:hover{border-color:#e0b64c;color:#f3d27a}
 
 /* Catálogo */
 .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
@@ -164,15 +145,14 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" id="brand-home"><span class="brand-mark">FB</span><span>FB <b>DISTRIBUCION</b></span></a>
-    <button class="menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="side-drawer">☰ Menú</button>
+    <a class="brand" href="#" id="brand-home"><span class="brand-mark">FB</span><span>FB <b>Distribuciones</b></span></a>
+    <button class="menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="side-drawer" aria-label="Abrir barra lateral">☰</button>
   </header>
 
   <div class="nav-backdrop" id="nav-backdrop"></div>
   <aside class="side-drawer" id="side-drawer" aria-label="Menú lateral">
     <div class="side-head">
-      <b>Navegación</b>
-      <button class="chip" type="button" id="menu-close">Cerrar ✕</button>
+      <button class="chip" type="button" id="menu-close" aria-label="Cerrar">✕</button>
     </div>
     <nav class="side-nav">
       <button class="side-acc-btn" type="button" id="side-svc-toggle" aria-expanded="false" aria-controls="side-service-menu">
@@ -257,11 +237,16 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
   </section>
 
   <main id="home-main">
+    <section class="hero">
+      <div class="status"><span></span> CENTRO DE SERVICIOS Y ATENCIÓN</div>
+      <h1>Bienvenido a <em>FB Distribuciones</em></h1>
+      <p>Un espacio profesional para conocer nuestros servicios digitales, solicitar asistencia y recibir orientación sobre los procesos de verificación de las distintas plataformas.</p>
+      <a class="button" href="#catalogo">Conocer los servicios <b>→</b></a>
+      <div class="accent-line"></div>
+    </section>
+
     <section class="xmas" id="oferta">
-      <p>🎄 ¡Felices fiestas te desea FB DISTRIBUCION! 🎅</p>
-      <div class="xmas-gif-wrap">
-        <img class="xmas-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaG5tM3J2cXNtbW1pOGs2eHhwcnBxd3F0Z2p4ZzQ0OHB1aW9yZGRmbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o6fJdYXEvMa5ZmlI4/giphy.gif" alt="¡Felices fiestas!" loading="lazy">
-      </div>
+      <p>🎄 ¡Felices fiestas te desea FB Distribuciones! 🎅</p>
       <h2>Oferta de Navidad</h2>
       <p>Consultá las promociones especiales en nuestros servicios digitales · <b>15% OFF por transferencia</b>.</p>
       <div class="count" id="count" role="timer">
@@ -269,17 +254,13 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       </div>
       <p>Válida hasta el 25 de enero de 2027.</p>
       <div class="xmas-actions">
-        <a class="xmas-btn" id="promo" href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quiero%20consultar%20la%20oferta%20de%20Navidad." target="_blank" rel="noopener">Ver oferta →</a>
+        <a class="xmas-btn" id="promo" href="https://wa.me/5491178250353?text=Hola%20Facundo%2C%20quiero%20consultar%20la%20oferta%20de%20Navidad." target="_blank" rel="noopener">Ver oferta</a>
         <button class="xmas-btn-sec" id="snow" type="button">Pausar efectos</button>
       </div>
     </section>
 
     <section class="section" id="catalogo">
-      <p class="eyebrow">MÁS COMPRADOS</p>
-      <h2>Los más elegidos</h2>
-      <div class="top-grid" id="top-grid"></div>
-
-      <p class="eyebrow" style="margin-top:32px;">CATÁLOGO</p>
+      <p class="eyebrow">CATÁLOGO</p>
       <h2>Elegí tu servicio</h2>
       <input id="search" type="search" placeholder="Buscar un servicio..." aria-label="Buscar un servicio">
       <div class="row">
@@ -341,8 +322,8 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       </div>
       <div class="form contact-whatsapp">
         <p class="muted">Podés comunicarte directamente con nuestro equipo de atención al cliente mediante WhatsApp. Se abrirá una conversación con un mensaje preparado.</p>
-        <a class="button" href="https://wa.me/5493585133408?text=Hola%2C%20me%20comunico%20con%20FB%20DISTRIBUCION%20para%20solicitar%20atenci%C3%B3n%20al%20cliente.%20Quisiera%20realizar%20una%20consulta%20y%20recibir%20asistencia.%20Muchas%20gracias." target="_blank" rel="noopener">Contactar atención al cliente <b>→</b></a>
-        <p class="form-note">WhatsApp de atención al cliente: +54 9 358 513-3408.</p>
+        <a class="button" href="https://wa.me/5491178250353?text=Hola%2C%20me%20comunico%20con%20FB%20Distribuciones%20para%20solicitar%20atenci%C3%B3n%20al%20cliente.%20Quisiera%20realizar%20una%20consulta%20y%20recibir%20asistencia.%20Muchas%20gracias." target="_blank" rel="noopener">Contactar atención al cliente <b>→</b></a>
+        <p class="form-note">WhatsApp de atención al cliente: +54 9 11 7825-0353.</p>
       </div>
     </section>
 
@@ -355,19 +336,11 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>No. Nunca compartas códigos de verificación ni contraseñas. Cabe señalar que, según el servicio y la modalidad solicitada —en particular en los planes <b>Recargables</b>—, será necesario indicar el correo electrónico asociado a tu cuenta para procesar la recarga, sin que ello implique solicitar claves ni códigos de acceso por este medio.</p></details>
       <p class="faq-ps"><b>P.D.:</b> En resguardo de la integridad operativa y la seguridad de las cuentas provistas, cualquier intento de modificar el correo electrónico, la contraseña, el número de teléfono, el método de pago y/o el PIN —con excepción de los planes en modalidad <b>Recargable</b>— implicará la revocación inmediata del servicio, sin derecho a reembolso.</p>
     </section>
-
-    <section class="hero">
-      <div class="status"><span></span> CENTRO DE SERVICIOS Y ATENCIÓN</div>
-      <h1>Bienvenido a <em>FB DISTRIBUCION</em></h1>
-      <p>Un espacio profesional para conocer nuestros servicios digitales, solicitar asistencia y recibir orientación sobre los procesos de verificación de las distintas plataformas.</p>
-      <a class="button" href="#catalogo">Conocer los servicios <b>→</b></a>
-      <div class="accent-line"></div>
-    </section>
   </main>
 
   <footer>
-    <div class="brand footer-brand"><span class="brand-mark">FB</span><span>FB <b>DISTRIBUCION</b></span></div>
-    <p>© <span id="year"></span> FB DISTRIBUCION. Todos los derechos reservados.</p>
+    <div class="brand footer-brand"><span class="brand-mark">FB</span><span>FB <b>Distribuciones</b></span></div>
+    <p>© <span id="year"></span> FB Distribuciones. Todos los derechos reservados.</p>
     <small>Sitio independiente; no está afiliado a OpenAI ni a los servicios mencionados.</small>
   </footer>
 
@@ -445,25 +418,6 @@ function saveCart(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({items:c
 function openSideMenu(){$('nav-backdrop').classList.add('open');$('side-drawer').classList.add('open');$('menu-open').setAttribute('aria-expanded','true');}
 function closeSideMenu(){$('nav-backdrop').classList.remove('open');$('side-drawer').classList.remove('open');$('menu-open').setAttribute('aria-expanded','false');}
 
-function renderTopGrid(){
-  const names=Object.keys(SVC);
-  $('top-grid').innerHTML=names.map(name=>{
-    const info=SVC[name];
-    const price=Math.round(info.base/500)*500;
-    const transferPrice=Math.round(price*0.85);
-    return `<article class="top-card" style="--accent:${info.bg}"><div><div class="top-head"><span class="top-cat">${info.cat}</span></div><b class="top-title">${name}</b><div class="top-price-wrap"><span class="top-price">${fmt(transferPrice)}</span><span class="top-sub">1 mes · -15% transf.</span></div></div><div class="top-actions"><button class="top-btn-add" type="button" data-add="${name}">Agregar</button><button class="top-btn-view" type="button" data-open="${name}">Ver</button></div></article>`;
-  }).join('');
-
-  $('top-grid').querySelectorAll('[data-add]').forEach(btn=>{
-    const name=btn.dataset.add;
-    const info=SVC[name];
-    const price=Math.round(info.base/500)*500;
-    const plan={id:`${name}|1 mes|Compartida`,name,mod:'Compartida',days:'30 días',price,transferPrice:Math.round(price*0.85),delivery:'Entrega inmediata'};
-    btn.onclick=()=>addCart(plan,btn);
-  });
-  $('top-grid').querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>openServicePage(btn.dataset.open));
-}
-
 function openServicePage(name){
   closeSideMenu();activeSvc=name;activeMod='Todas';
   const info=SVC[name];
@@ -515,7 +469,7 @@ function buildSummaryText(){
   const email=$('recharge-email').value.trim(),hasRecharge=cart.some(x=>x.mod==='Recargable');
   const lines=cart.map(x=>`• ${x.qty}x ${x.name} (${x.mod}, ${x.days} - ${x.mod==='Recargable'?'Recarga hasta 24 hs':'Entrega inmediata'}) — ${fmt(x.price*x.qty)}`);
   const extra=hasRecharge?`\nCorreo para recarga: ${email||'A confirmar por chat'}`:'';
-  const text=`Hola Facundo, quiero pagar y obtener estos servicios en FB DISTRIBUCION (Proveedor: FB Distribuciones):\n\n${lines.join('\n')}\n\nSubtotal: ${fmt(subtotal)}\nAhorro transferencia (15%): -${fmt(discount)}\nTotal transferencia: ${fmt(total)}\nAlias de pago: ${ALIAS}${extra}\nEntrega: Inmediata en todos los servicios; recarga hasta 24 hs.`;
+  const text=`Hola Facundo, quiero pagar y obtener estos servicios en FB Distribuciones (Proveedor: FB Distribuciones):\n\n${lines.join('\n')}\n\nSubtotal: ${fmt(subtotal)}\nAhorro transferencia (15%): -${fmt(discount)}\nTotal transferencia: ${fmt(total)}\nAlias de pago: ${ALIAS}${extra}\nEntrega: Inmediata en todos los servicios; recarga hasta 24 hs.`;
   return {text,subtotal,discount,total};
 }
 
@@ -558,7 +512,7 @@ $('search').oninput=filter;document.querySelectorAll('.cat').forEach(b=>b.onclic
 const flakes=[...Array(25)].map(()=>{const e=document.createElement('span');e.className='flake';e.textContent='❄';e.setAttribute('aria-hidden','true');e.style.left=Math.random()*98+'vw';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';return document.body.appendChild(e);});
 let on=true;$('snow').onclick=()=>{on=!on;flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos'};
 $('year').textContent=new Date().getFullYear();
-renderTopGrid();renderCart();
+renderCart();
 })();
   </script>
 </body>
