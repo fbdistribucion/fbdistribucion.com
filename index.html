@@ -35,7 +35,7 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 
 #home-main,#service-page,#detail-page,#terms-page,#faq-page{flex:none!important;width:100%}
 
-/* Home limpio, sin franjas raras ni saltos desparejos */
+/* Home limpio */
 #home-main .hero,
 #home-main .section{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
 #home-main .section{padding-top:20px!important;padding-bottom:20px!important}
@@ -72,19 +72,32 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 
 footer{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:12px!important;width:100%;position:relative;z-index:2}
 
-/* Oferta de Navidad compacta (mismo degradado, borde y botones) */
-.xmas{margin:12px 0;padding:18px 16px;border-radius:18px;text-align:center;color:#fff;border:1px solid #e0b64c;background:linear-gradient(135deg,#7a0c14,#0d3b24)}
-.xmas p{margin:4px 0}
-.xmas h2{margin:4px 0 6px}
-.count{display:flex;gap:8px;justify-content:center;margin:12px 0}
-.count div{background:#0008;border-radius:10px;padding:8px 10px;min-width:60px}
-.count b{display:block;font-size:1.5rem}
+/* Oferta de Navidad compacta y centrada (sobreescribe main > section) */
+#home-main > section.xmas{
+  width:min(720px,calc(100% - 8px))!important;
+  max-width:720px!important;
+  margin:14px auto!important;
+  padding:16px 14px!important;
+  border-radius:18px!important;
+  border:1px solid #e0b64c!important;
+  border-top:1px solid #e0b64c!important;
+  text-align:center!important;
+  color:#fff!important;
+  background:linear-gradient(135deg,#7a0c14,#0d3b24)!important;
+  box-sizing:border-box;
+}
+#home-main > section.xmas p{margin:4px 0;font-size:.92rem;line-height:1.45}
+#home-main > section.xmas h2{margin:4px 0 6px;font-size:clamp(22px,4.5vw,30px);line-height:1.15}
+.count{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.count div{background:#0008;border-radius:10px;padding:6px 9px;min-width:54px;font-size:.75rem}
+.count b{display:block;font-size:1.25rem;line-height:1.15}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .row[hidden]{display:none}
-.xmas-actions{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px auto 2px;width:100%;max-width:250px}
-.xmas-btn,.xmas-btn-sec{width:100%;box-sizing:border-box;justify-content:center;background:transparent;color:#fff;border-radius:99px;padding:10px 16px;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;display:inline-flex}
+.xmas-actions{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px auto 2px;width:100%;max-width:230px}
+.xmas-btn,.xmas-btn-sec{width:100%;box-sizing:border-box;justify-content:center;background:transparent;color:#fff;border-radius:99px;padding:9px 14px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:700;text-decoration:none;display:inline-flex}
 .xmas-btn{border:1px solid #d92332;box-shadow:0 0 12px rgba(217,35,50,.35)}
 .xmas-btn-sec{border:1px solid rgba(255,255,255,.45)}
+
 .chip{border:1px solid #888;background:transparent;color:inherit;border-radius:99px;padding:8px 14px;cursor:pointer;font:inherit}
 .chip.on{background:#e0b64c;border-color:#e0b64c;color:#111}
 #search{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:14px;border:1px solid #2e3440;background:#12151a;color:#fff;font:inherit;text-align:center}
@@ -93,9 +106,9 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center;m
 .flake{position:fixed;top:-20px;z-index:5;pointer-events:none;color:#fff;opacity:.35;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.flake{display:none}}
-.terms-box{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6;color:#cbd5e1}
-.terms-box h3{margin:0 0 6px;font-size:1rem;color:#fff}
-.terms-box p{margin:0 0 8px}
+.terms-box{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.65;color:#cbd5e1;text-align:left}
+.terms-box h3{margin:0 0 8px;font-size:1.05rem;color:#fff}
+.terms-box p{margin:0 0 10px}
 .terms-box p:last-child{margin-bottom:0}
 
 .review{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:12px 14px;margin:8px 0;overflow-wrap:anywhere}
@@ -109,21 +122,22 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center;m
 .star-pick button{background:none;border:0;padding:4px;font-size:2rem;color:#4b5563;cursor:pointer}
 .star-pick button.on{color:#f3d27a}
 
-/* Tarjetas de servicios parejas en filas y columnas */
-.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;align-items:stretch}
-.svc-card{position:relative;overflow:hidden;border-radius:18px;border:1px solid #2b323f;background:linear-gradient(155deg,#171b24,#0f1116);padding:16px 12px 14px;display:grid;grid-template-rows:42px 2.5em 2.9em 3.1em auto;justify-items:center;align-items:center;gap:8px;text-align:center;height:100%}
+/* Tarjetas de servicios compactas y parejas SIN espacios gigantes */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;align-items:stretch}
+.svc-card{position:relative;overflow:hidden;border-radius:16px;border:1px solid #2b323f;background:linear-gradient(155deg,#171b24,#0f1116);padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;height:100%}
 .svc-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent)}
-.svc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--accent)}
-.svc-card h3{margin:0;color:#fff;font-size:1rem;line-height:1.25;display:flex;align-items:center;justify-content:center;height:100%}
-.svc-card p{margin:0;font-size:.8rem;line-height:1.35;color:#a3adbd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;align-self:center}
-.svc-from{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:.8rem;line-height:1.2;color:#a3adbd;height:100%}
-.svc-from b{display:block;font-size:1.15rem;color:#fff;margin-top:2px}
-.svc-btn{width:100%;white-space:nowrap;border:1px solid rgba(224,182,76,.55);background:rgba(224,182,76,.1);color:#f3d27a;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.svc-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--accent);flex-shrink:0}
+.svc-card h3{margin:2px 0 0;color:#fff;font-size:1rem;line-height:1.2;display:flex;align-items:center;justify-content:center}
+.svc-card p{margin:0;font-size:.8rem;line-height:1.35;color:#a3adbd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
+.svc-from{margin-top:auto;padding-top:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:.78rem;line-height:1.15;color:#a3adbd}
+.svc-from b{display:block;font-size:1.12rem;color:#fff;margin-top:1px}
+.svc-btn{width:100%;white-space:nowrap;border:1px solid rgba(224,182,76,.55);background:rgba(224,182,76,.1);color:#f3d27a;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;margin-top:2px}
 @media(max-width:520px){
-  .svc-grid{gap:9px}
-  .svc-card{padding:14px 8px 12px;grid-template-rows:42px 2.6em 3.2em 3.2em auto}
-  .svc-card h3{font-size:.96rem}
+  .svc-grid{gap:8px}
+  .svc-card{padding:12px 8px 10px;gap:5px}
+  .svc-card h3{font-size:.94rem}
   .svc-card p{font-size:.75rem}
+  .svc-from b{font-size:1.05rem}
 }
 
 .service-page{max-width:1040px;margin:16px auto 0;padding:0 14px 24px;text-align:center}
@@ -197,17 +211,48 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center;m
   <section class="detail-page" id="terms-page" hidden>
     <div class="sp-topbar"><button class="chip on" type="button" id="terms-back">← Volver al inicio</button></div>
     <h2>Términos y Condiciones</h2>
-    <div class="terms-box"><h3>Garantía completa</h3><p>En <b>FB Distribuciones</b> nos comprometemos a brindarle y asegurarle una garantía completa durante toda la vigencia del servicio contratado.</p></div>
-    <div class="terms-box"><h3>Reposición</h3><p>Si alguno de sus servicios deja de funcionar durante el período contratado, le garantizamos un repuesto.</p></div>
-    <div class="terms-box"><h3>Reembolsos y soluciones</h3><p>Ante cualquier inconveniente válido, se le otorgará un reembolso o una solución de forma inmediata. La garantía no cubre los casos en los que se incumplan las condiciones de uso.</p></div>
+
+    <div class="terms-box">
+      <h3>Garantía</h3>
+      <p>En <b>FB Distribuciones</b> nos comprometemos a brindar una garantía integral y efectiva sobre cada suscripción, cuenta, recarga, paquete o tarjeta digital adquirida a través de nuestra tienda, vigente durante todo el período expresamente contratado y sujeta al estricto cumplimiento de las presentes condiciones.</p>
+      <p>Esta garantía cubre fallas técnicas atribuibles al suministro o a la provisión original del servicio, tales como caídas prematuras del plan, pérdida involuntaria de beneficios, revocaciones ajenas a la conducta del comprador o credenciales inválidas al momento de la entrega.</p>
+      <p>Para activar la garantía, el cliente deberá conservar y presentar el comprobante de pago junto con el detalle del pedido por nuestros canales oficiales de WhatsApp. No quedan cubiertos los inconvenientes ocasionados por negligencia, manipulación no autorizada, uso fraudulento, disputas o contracargos indebidos, cambios de región posteriores a la entrega ni incumplimientos de las políticas de la plataforma original.</p>
+    </div>
+
+    <div class="terms-box">
+      <h3>Longevidad</h3>
+      <p>En <b>FB Distribuciones</b> nos comprometemos a otorgar, respaldar y procurar la máxima longevidad posible del servicio contratado por cada cliente, trabajando para asegurar la continuidad, estabilidad y vida útil del acceso durante toda la vigencia acordada.</p>
+      <p>Reconocemos que las plataformas digitales pueden implementar actualizaciones de seguridad, verificaciones adicionales o modificaciones en sus políticas regionales. Frente a esos escenarios, aplicamos criterios operativos orientados a preservar la permanencia del servicio y minimizar cualquier interrupción.</p>
+      <p>La longevidad efectiva depende tanto de nuestra gestión técnica como del uso responsable del cliente: respetar las restricciones de cada modalidad, no alterar configuraciones críticas y seguir las indicaciones de acceso resultan fundamentales para sostener la estabilidad a largo plazo.</p>
+    </div>
+
+    <div class="terms-box">
+      <h3>Reposición</h3>
+      <p>En caso de que alguno de los servicios contratados deje de funcionar, pierda su suscripción o presente una interrupción válida dentro del período de cobertura, <b>FB Distribuciones</b> garantiza la reposición correspondiente o la provisión de un acceso alternativo de características equivalentes.</p>
+      <p>Para iniciar el proceso de reposición, el cliente deberá comunicarse por los canales oficiales informando el correo o identificador asociado, el comprobante de compra y, cuando resulte necesario, capturas o evidencia clara del inconveniente reportado.</p>
+      <p>Los plazos de resolución varían según la naturaleza del producto: las entregas digitales estándar suelen reponerse con celeridad, mientras que las modalidades manuales o <b>Recargables</b> pueden demandar hasta <b>24 horas</b> o el tiempo de verificación requerido por el proveedor.</p>
+    </div>
+
+    <div class="terms-box">
+      <h3>Reembolsos y soluciones</h3>
+      <p>Ante cualquier inconveniente válido que no pueda ser subsanado mediante soporte técnico o reposición en un plazo razonable, <b>FB Distribuciones</b> otorgará una solución inmediata. Según la evaluación del caso, dicha solución podrá consistir en una reposición definitiva, un cambio de modalidad, crédito interno en tienda o un reembolso proporcional al tiempo efectivo no utilizado.</p>
+      <p>Una vez entregado y activado correctamente el servicio, no procederán reembolsos por desistimiento voluntario, error en la elección del plan, falta de consulta previa sobre compatibilidad de dispositivos o regiones, ni por situaciones ajenas a nuestra responsabilidad operativa.</p>
+      <p>El incumplimiento comprobado de cualquiera de las condiciones de uso faculta la revocación o suspensión inmediata del acceso sin derecho a reembolso ni compensación.</p>
+    </div>
+
+    <div class="terms-box">
+      <h3>Privacidad de sus datos</h3>
+      <p>La información que el cliente proporcione para gestionar compras, activaciones o recargas —incluyendo dirección de correo electrónico, contraseña cuando la modalidad <b>Recargable</b> lo requiera, identificador de jugador o comprobantes de pago— será utilizada exclusivamente para ejecutar y verificar la operación solicitada.</p>
+      <p>Una vez finalizado el procedimiento de recarga o activación, las credenciales temporales o sensibles son eliminadas de nuestros registros operativos. Recomendamos encarecidamente al cliente cambiar su contraseña inmediatamente después de completada una recarga y activar la autenticación en dos pasos siempre que la plataforma lo permita.</p>
+      <p><b>FB Distribuciones</b> no comercializa, alquila, cede ni divulga datos personales a terceros ajenos a la prestación del servicio, salvo requerimiento legal válido de autoridad competente.</p>
+    </div>
+
     <div class="terms-box">
       <h3>Condiciones de uso</h3>
-      <p>Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de la modalidad <b>Recargable</b>.</p>
-      <p>Por otra parte, los clientes finales no están autorizados a compartir con terceros los servicios proporcionados. Esta condición no se aplica a los revendedores.</p>
-      <p>El incumplimiento de cualquiera de estas condiciones podrá dar lugar a la revocación inmediata del servicio, sin derecho a reembolso.</p>
+      <p>Para resguardar la seguridad, integridad y correcto funcionamiento de las cuentas proporcionadas, queda estrictamente prohibido modificar los datos de acceso o cualquier información vinculada a ellas, incluyendo correo electrónico, contraseña, número de teléfono, método de pago, perfiles ajenos o PIN de seguridad. Esta restricción aplica a todos los usuarios, incluidos los revendedores, <b>con excepción de la modalidad Recargable</b>.</p>
+      <p>Los clientes finales no están autorizados a compartir, revender, ceder ni subarrendar con terceros los servicios o accesos asignados. Esta limitación no alcanza a revendedores previamente autorizados bajo acuerdos específicos.</p>
+      <p>El descuento del <b>15% OFF</b> aplica únicamente a pagos confirmados mediante transferencia al alias oficial informado (<b>fb.digital.mp</b>) y no es acumulable con otras promociones salvo indicación expresa. Asimismo, todo uso automatizado, abusivo o contrario a los términos de la plataforma original anulará cualquier cobertura o garantía vigente.</p>
     </div>
-    <div class="terms-box"><h3>Descuento por transferencia</h3><p>El <b>15% OFF</b> aplica únicamente a los pagos por transferencia.</p></div>
-    <div class="terms-box"><h3>Privacidad de sus datos</h3><p>El correo y la contraseña que nos proporcione para una recarga se utilizan únicamente para realizarla y se eliminan de nuestros registros una vez finalizado el procedimiento. Le recomendamos cambiar su contraseña después de la recarga.</p></div>
   </section>
 
   <section class="detail-page" id="faq-page" hidden>
