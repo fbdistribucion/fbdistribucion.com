@@ -340,6 +340,11 @@ const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SECCIONES=[['planes','Suscripciones'],['cuentas','Cuentas'],['recargas','Recargas'],['tarjetas','Tarjetas de regalo']];
 const bg=s=>`linear-gradient(135deg,${s.color[0]},${s.color[1]})`;
+/* Mismos nombres y mismo orden de modalidad en todos los servicios */
+const NOMBRE_MODO={'Desde nuestro correo':'Acceso Completo','Recarga en tu correo':'Recargable'};
+const verModo=m=>NOMBRE_MODO[m]||m;
+const ORDEN_MODOS=['Compartida','Privada','Recargable','Acceso Completo'];
+const ordenarModos=s=>[...(s.modos||[])].sort((a,b)=>ORDEN_MODOS.indexOf(verModo(a))-ORDEN_MODOS.indexOf(verModo(b)));
 let svc=CATALOGO[0],sec='planes',plan=0,modo='Todas',cart=[],actual=[];
 
 /* Vistas */
@@ -361,12 +366,26 @@ const COLOR_MARCA={
 'GTA 5':'14532d 65a30d','League of Legends':'0a1428 c89b3c','Genshin Impact':'1e3a5f c9a35b','Free Fire':'9a3412 f59e0b','PUBG Mobile':'1f1a0d d99a00','EA SPORTS FC':'022c22 059669','Steam':'171a21 1a9fff','Apex Legends':'450a0a da292a','Forza Horizon 6':'831843 f97316'
 };
 CATALOGO.forEach(s=>{if(COLOR_MARCA[s.nombre])s.color=COLOR_MARCA[s.nombre].split(' ').map(c=>'#'+c);});
-CATALOGO.forEach(s=>{if(s.desc.startsWith('Juego: '))s.desc='Juego: '+['cuentas','recargas','tarjetas'].filter(x=>s.desc.includes(x)).join(', ')+'.';});
+const MUSICA=['Spotify','YouTube Music','Apple Music','Apple One','Deezer','Tidal','Qobuz','Anghami'];
+/* Todos los servicios de una categoría ofrecen las mismas opciones (precios provisorios) */
+const giftCards=()=>[10,15,20,25,50,100].map(m=>({monto:'USD '+m,precio:m*100}));
+CATALOGO.forEach(s=>{
+  const juego=s.cat.includes('juegos');
+  if(!juego&&!s.planes?.length)return;
+  if(!s.tarjetas?.length){s.tarjetas=giftCards();s.infoTarjeta=[`Saldo para ${s.nombre}`,'La región y la plataforma deben coincidir'];}
+  if(juego){
+    s.desc='Juego: cuentas, recargas, tarjetas.';
+    if(!s.cuentas?.length)s.cuentas=[{nombre:'Cuenta',precio:1000,incluye:[`Cuenta de ${s.nombre}`,'Nivel y contenido a confirmar por WhatsApp']}];
+    if(!s.recargas?.length)s.recargas=['chico','mediano','grande'].map((t,i)=>({nombre:`Recarga: paquete ${t}`,precio:(i+1)*1000,incluye:[`Recarga para ${s.nombre}`,'Cantidad exacta a confirmar por WhatsApp','Necesitamos tu ID o datos de la cuenta']}));
+  }else if(!MUSICA.includes(s.nombre))s.modos=[...ORDEN_MODOS];
+});
+
+/* Planes de Netflix: Estándar, Premium y Extra */
+CATALOGO.filter(s=>s.nombre==='Netflix').forEach(s=>{s.planes=s.planes.filter(p=>p.nombre!=='Estándar con anuncios').map(p=>p.nombre==='Miembro extra'?{...p,nombre:'Extra'}:p);});
 
 /* Catálogo en inicio, barra lateral y reseñas */
 $('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p><button class="svc-btn" type="button">Ver opciones</button></article>`).join('');
 const GRUPOS=[['ia','Inteligencia Artificial'],['streaming','Streaming'],['musica','Música'],['diseno','Diseño'],['juegos','Juegos'],['tarjetas','Tarjetas de regalo']];
-const MUSICA=['Spotify','YouTube Music','Apple Music','Apple One','Deezer','Tidal','Qobuz','Anghami'];
 const SOLO_TARJETAS=['Cinemark','Ticketmaster'];
 /* De más conocido a menos conocido */
 const ORDEN=['ChatGPT','Gemini','Claude','Grok','Perplexity','DeepSeek','Midjourney','Suno','Google Veo','Runway','Kling AI','HeyGen','Adobe Firefly','Stable Diffusion','Flux AI','Ideogram','Rita AI',
@@ -397,7 +416,7 @@ document.querySelectorAll('#side-service-menu a').forEach(a=>a.onclick=e=>{e.pre
 
 /* Servicio */
 function openService(s,inicial){
-  svc=s;sec=inicial||SECCIONES.find(([k])=>s[k]?.length)[0];plan=0;modo='Todas';
+  svc=s;sec=inicial||SECCIONES.find(([k])=>s[k]?.length)[0];plan=0;modo=MUSICA.includes(s.nombre)?ordenarModos(s)[0]:'Todas';
   menu(false);showView('service-page');
   $('sp-title').textContent=s.nombre;$('sp-desc').textContent=s.desc;
   renderService();top0();
@@ -411,8 +430,8 @@ function productos(){
   const s=svc;
   if(sec==='planes'){
     const p=s.planes[plan],out=[];
-    (modo==='Todas'?s.modos:[modo]).forEach(m=>DURACIONES.forEach(d=>out.push({
-      id:`${s.nombre}|${p.nombre}|${d.nombre}|${m}`,name:`${s.nombre} ${p.nombre} ${d.nombre}`,tipo:m,medida:d.dias,
+    (modo==='Todas'?ordenarModos(s):[modo]).forEach(m=>DURACIONES.forEach(d=>out.push({
+      id:`${s.nombre}|${p.nombre}|${d.nombre}|${m}`,name:`${s.nombre} ${p.nombre} ${d.nombre}`,tipo:verModo(m),medida:d.dias,
       price:Math.round(p.precio*d.factor*MODOS[m].factor/500)*500,incluye:p.incluye,entrega:MODOS[m].desc,recarga:!!MODOS[m].recarga})));
     return out;
   }
@@ -422,10 +441,14 @@ function productos(){
     tipo,medida:x.monto||x.nombre,price:x.precio,incluye:x.incluye||s.infoTarjeta||[],entrega:'',recarga:sec==='recargas'}));
 }
 function renderService(){
-  const secs=SECCIONES.filter(([k])=>svc[k]?.length);
-  chips('sp-sections',secs.length>1?secs:[],sec,v=>sec=v);
-  chips('sp-plans',sec==='planes'?svc.planes.map((p,i)=>[i,p.nombre]):[],plan,v=>plan=v);
-  chips('sp-mods',sec==='planes'?['Todas',...svc.modos].map(m=>[m,m]):[],modo,v=>modo=v);
+  const secs=SECCIONES.filter(([k])=>svc[k]?.length),conPlanes=!!svc.planes?.length;
+  chips('sp-sections',!conPlanes&&secs.length>1?secs:[],sec,v=>sec=v);
+  chips('sp-plans',conPlanes?svc.planes.map((p,i)=>[i,p.nombre]):[],sec==='planes'?plan:null,v=>{sec='planes';plan=v;});
+  /* Con planes, siempre en este orden: Todos, modalidades, Tarjetas de regalo. En música, sin "Todos" */
+  const musica=MUSICA.includes(svc.nombre),mods=conPlanes?ordenarModos(svc).map(m=>[m,verModo(m)]):[];
+  if(conPlanes&&!musica)mods.unshift(['Todas','Todos']);
+  if(conPlanes&&svc.tarjetas?.length)mods.push(['tarjetas','Tarjetas de regalo']);
+  chips('sp-mods',mods,sec==='tarjetas'?'tarjetas':modo,v=>{if(v==='tarjetas')sec='tarjetas';else{sec='planes';modo=v;}});
   actual=productos();
   $('store-grid').innerHTML=actual.map((p,i)=>`<article class="store-card"><div class="store-img" style="background:${bg(svc)}"><span>${p.name}</span></div><div class="store-body"><h3 class="store-title">${p.tipo}</h3><div class="store-avail">● ${p.recarga?'Recarga hasta 24 hs':'Entrega inmediata'} · ${p.medida}</div><span class="store-price">${fmt(p.price)}</span><div class="store-transfer">Transferencia: ${fmt(p.price*0.85)}</div><button class="btn-detail" type="button" data-i="${i}">Ver detalle</button><button class="btn-cart" type="button" data-i="${i}">Agregar al carrito</button></div></article>`).join('');
   document.querySelectorAll('#store-grid .btn-detail').forEach(b=>b.onclick=()=>openDetail(actual[b.dataset.i]));
