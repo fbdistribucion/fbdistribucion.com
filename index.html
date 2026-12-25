@@ -61,8 +61,11 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .detail-card{background:#15181c;border:1px solid #e0b64c;border-radius:20px;overflow:hidden;box-shadow:0 0 28px rgba(224,182,76,.18)}
 .detail-banner{padding:30px 20px;text-align:center;color:#fff}
 .detail-body{padding:22px;display:flex;flex-direction:column;gap:14px}
-.detail-guarantee{background:#0f1419;border:1px solid #39d98a66;border-radius:14px;padding:16px;line-height:1.55;color:#dbe4ee}
-.detail-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;background:#1b2028;border:1px solid #2f3744;border-radius:12px;padding:12px 14px}
+.detail-guarantee{background:#0f1419;border:1px solid #39d98a66;border-radius:14px;padding:16px;line-height:1.6;color:#dbe4ee;text-align:left}
+.detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;background:#1b2028;border:1px solid #2f3744;border-radius:12px;padding:14px 16px}
+.detail-meta>div{min-width:0}
+.detail-meta>div:nth-child(2n){text-align:right}
+.detail-meta b{display:block;margin-top:3px;overflow-wrap:anywhere}
 
 /* Drawer carrito */
 .cart-backdrop{position:fixed;inset:0;background:#0009;z-index:45}
@@ -129,14 +132,14 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <div class="detail-banner" id="dp-banner">
         <p style="margin:0 0 6px;font-size:.82rem;opacity:.9;text-transform:uppercase;letter-spacing:1px;" id="dp-cat">SERVICIO</p>
         <h2 id="dp-title" style="margin:0;">ChatGPT 1 mes</h2>
-        <p id="dp-sub" style="margin:6px 0 0;opacity:.95;">Acceso Completo · 30 días</p>
+        <p id="dp-sub" style="margin:6px 0 0;opacity:.95;">Compartida · 30 días</p>
       </div>
       <div class="detail-body">
         <div class="detail-meta">
-          <div><small class="muted">Proveedor</small><br><b style="color:#f3d27a;">FB Distribuciones</b></div>
-          <div><small class="muted">Modalidad</small><br><b id="dp-mod">Acceso Completo</b></div>
-          <div><small class="muted">Duración</small><br><b id="dp-days">30 días</b></div>
-          <div><small class="muted">Precio</small><br><b id="dp-price" style="font-size:1.25rem;color:#fff;">$22.500</b></div>
+          <div><small class="muted">Proveedor</small><b style="color:#f3d27a;">FB Distribuciones</b></div>
+          <div><small class="muted">Modalidad</small><b id="dp-mod">Compartida</b></div>
+          <div><small class="muted">Duración</small><b id="dp-days">30 días</b></div>
+          <div><small class="muted">Precio</small><b id="dp-price" style="font-size:1.25rem;color:#fff;">$9.000</b></div>
         </div>
 
         <div class="detail-guarantee">
@@ -259,6 +262,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <h2>Preguntas frecuentes</h2>
       <details><summary>¿Cómo hago un pedido?</summary><p>Agregá servicios al carrito y tocá el botón para enviarlo por WhatsApp.</p></details>
       <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> ingreso compartido con demás usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
+      <details><summary>¿Necesitan acceso a mi correo para hacer una recarga?</summary><p>Dependiendo del servicio y la modalidad que pidas (en especial en los planes <b>Recargables</b>), necesitaremos el correo asociado a tu cuenta para cumplir con la recarga. Nunca te pediremos contraseñas ni códigos de verificación por este sitio.</p></details>
       <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>No. Nunca compartas códigos de verificación ni contraseñas.</p></details>
     </section>
 
@@ -299,7 +303,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px;">
         <span>Total</span><span id="cart-total">$0</span>
       </div>
-      <a class="button" id="cart-wa" target="_blank" rel="noopener" style="width:100%;justify-content:center;">Enviar pedido por WhatsApp →</a>
+      <a class="button" id="cart-wa" target="_blank" rel="noopener" style="width:100%;justify-content:center;">Pagar y enviar por WhatsApp →</a>
     </div>
   </aside>
 
@@ -423,6 +427,17 @@ function addCart(p){
   if(f) f.qty++; else cart.push({...p,qty:1});
   renderCart();
 }
+
+function buildWhatsAppUrl(total){
+  const lines=cart.map(x=>`• ${x.qty}x ${x.name} (${x.mod}, ${x.days}) — ${fmt(x.price*x.qty)}`);
+  const hasRecharge=cart.some(x=>x.mod==='Recargable');
+  const note=hasRecharge
+    ? '\nNota: Incluye plan recargable; indico mi correo para la recarga.'
+    : '';
+  const msg=`Hola Facundo, quiero pagar y obtener estos servicios en FB DISTRIBUCION:\n\n${lines.join('\n')}\n\nTotal a pagar: ${fmt(total)}\nAlias de pago: ${ALIAS}${note}`;
+  return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+
 function renderCart(){
   const qty=cart.reduce((s,x)=>s+x.qty,0);
   const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
@@ -442,8 +457,7 @@ function renderCart(){
     if(it.qty<=0) cart=cart.filter(x=>x.id!==it.id);
     renderCart();
   });
-  const lines=cart.map(x=>`- ${x.qty}x ${x.name} (${x.mod}) = ${fmt(x.price*x.qty)}`);
-  $('cart-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Hola Facundo, quiero pedir:\n${lines.join('\n')}\nTotal: ${fmt(total)}\nAlias: ${ALIAS}`)}`;
+  $('cart-wa').href=buildWhatsAppUrl(total);
 }
 function openCart(){$('cart-backdrop').hidden=false;$('cart-drawer').hidden=false;}
 function closeCart(){$('cart-backdrop').hidden=true;$('cart-drawer').hidden=true;}
