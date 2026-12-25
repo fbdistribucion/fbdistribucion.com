@@ -14,7 +14,7 @@
 #service-page[hidden],
 #detail-page[hidden]{display:none!important}
 
-body{min-height:auto!important;display:block!important}
+body{min-height:auto!important;display:block!important;background:var(--bg)!important}
 
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 /* Barra superior fija */
@@ -38,9 +38,9 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 /* Home limpio, sin franjas raras ni saltos desparejos */
 #home-main .hero,
 #home-main .section{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
-#home-main .section{padding-top:28px!important;padding-bottom:28px!important}
+#home-main .section{padding-top:20px!important;padding-bottom:20px!important}
 #home-main .section .eyebrow{margin:0 0 4px!important}
-#home-main .section h2{margin:0 0 16px!important}
+#home-main .section h2{margin:0 0 12px!important}
 #home-main .hero h1,#home-main .hero p{margin-left:auto;margin-right:auto;text-align:center}
 #home-main .hero .status{justify-content:center}
 #home-main .hero .button{align-self:center}
@@ -49,36 +49,40 @@ header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a
 #home-main .code-panel>*,#home-main .contact-whatsapp>*{max-width:100%;text-align:center;justify-content:center}
 #home-main .code-panel input{width:100%;box-sizing:border-box;text-align:center}
 
-#faq-page{text-align:center;max-width:760px;margin:18px auto 0!important;padding:0 14px 16px!important}
+/* Vistas secundarias aisladas con fondo sólido */
+#faq-page,#terms-page,#service-page,#detail-page{background:var(--bg);position:relative;z-index:2}
+
+#faq-page{text-align:center;max-width:760px;margin:16px auto 0!important;padding:0 14px 16px!important}
 #faq-page details{background:#12151a;border:1px solid #2d3542;border-radius:12px;padding:12px 14px;margin:10px auto;text-align:left}
 #faq-page summary{cursor:pointer;font-weight:700;color:#fff}
 #faq-page details p,#faq-page details ol{color:#cbd5e1;margin:10px 0 0}
 #faq-page details p+p{margin-top:8px}
 #faq-page details ol{padding-left:20px;list-style-position:outside}
 #faq-page details ol li{margin:10px 0;line-height:1.6}
-.faq-ps{margin:20px 0 0;padding:14px 16px;border-top:3px solid #d92332;background:#11141a;border-radius:10px;font-size:.9rem;line-height:1.55;color:#cbd5e1;text-align:left}
+.faq-ps{margin:18px 0 0;padding:14px 16px;border-top:3px solid #d92332;background:#11141a;border-radius:10px;font-size:.9rem;line-height:1.55;color:#cbd5e1;text-align:left}
 .faq-ps p{margin:0 0 8px}
 .faq-ps p:last-child{margin-bottom:0}
 
-#terms-page{max-width:760px;margin:18px auto 0!important;padding:0 14px 16px!important}
+#terms-page{max-width:760px;margin:16px auto 0!important;padding:0 14px 16px!important}
 
 #faq-page .sp-topbar,
 #terms-page .sp-topbar,
 #service-page .sp-topbar,
 #detail-page .sp-topbar{width:100%;display:flex;justify-content:flex-start;align-items:center;margin-bottom:14px}
 
-footer{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:16px!important;width:100%}
+footer{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:12px!important;width:100%;position:relative;z-index:2}
 
-/* Oferta de Navidad: conservar estilo original */
-.xmas{margin:16px;padding:28px 18px;border-radius:18px;text-align:center;color:#fff;border:1px solid #e0b64c;background:linear-gradient(135deg,#7a0c14,#0d3b24)}
-.xmas h2{margin:6px 0}
-.count{display:flex;gap:10px;justify-content:center;margin:18px 0}
-.count div{background:#0008;border-radius:10px;padding:10px;min-width:64px}
-.count b{display:block;font-size:1.7rem}
-.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+/* Oferta de Navidad compacta (mismo degradado, borde y botones) */
+.xmas{margin:12px 0;padding:18px 16px;border-radius:18px;text-align:center;color:#fff;border:1px solid #e0b64c;background:linear-gradient(135deg,#7a0c14,#0d3b24)}
+.xmas p{margin:4px 0}
+.xmas h2{margin:4px 0 6px}
+.count{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.count div{background:#0008;border-radius:10px;padding:8px 10px;min-width:60px}
+.count b{display:block;font-size:1.5rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .row[hidden]{display:none}
-.xmas-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px auto 4px;width:100%;max-width:260px}
-.xmas-btn,.xmas-btn-sec{width:100%;box-sizing:border-box;justify-content:center;background:transparent;color:#fff;border-radius:99px;padding:11px 18px;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;display:inline-flex}
+.xmas-actions{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px auto 2px;width:100%;max-width:250px}
+.xmas-btn,.xmas-btn-sec{width:100%;box-sizing:border-box;justify-content:center;background:transparent;color:#fff;border-radius:99px;padding:10px 16px;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;display:inline-flex}
 .xmas-btn{border:1px solid #d92332;box-shadow:0 0 12px rgba(217,35,50,.35)}
 .xmas-btn-sec{border:1px solid rgba(255,255,255,.45)}
 .chip{border:1px solid #888;background:transparent;color:inherit;border-radius:99px;padding:8px 14px;cursor:pointer;font:inherit}
@@ -122,7 +126,7 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center;m
   .svc-card p{font-size:.75rem}
 }
 
-.service-page{max-width:1040px;margin:18px auto 0;padding:0 14px 32px;text-align:center}
+.service-page{max-width:1040px;margin:16px auto 0;padding:0 14px 24px;text-align:center}
 .sp-topbar{display:flex;justify-content:space-between;margin-bottom:14px}
 .store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .store-card{background:#15181c;border:1px solid #2b3038;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
@@ -135,7 +139,7 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center;m
 .btn-detail{width:100%;padding:10px;border-radius:10px;border:1px solid #4a3548;background:#2a1d2b;color:#fff;font-weight:700;cursor:pointer}
 .btn-cart{width:100%;padding:10px;border-radius:10px;border:0;background:#ff4d6d;color:#fff;font-weight:800;cursor:pointer}
 
-.detail-page{max-width:760px;margin:18px auto 0;padding:0 14px 32px}
+.detail-page{max-width:760px;margin:16px auto 0;padding:0 14px 24px}
 .detail-card{background:#15181c;border:1px solid #e0b64c;border-radius:20px;overflow:hidden}
 .detail-banner{padding:30px 20px;text-align:center;color:#fff}
 .detail-body{padding:20px;display:flex;flex-direction:column;gap:14px}
