@@ -1,6 +1,6 @@
 /* Descripciones de "Qué ofrece".
    'Plan':['introducción','beneficio|beneficio|beneficio']
-   Un beneficio que empieza con ~ es personal y no se muestra en la modalidad Compartida.
+   Un beneficio que empieza con ~ es personal y no se muestra en la modalidad Compartido.
    Una introducción que empieza con = no lleva adelante el nombre del servicio y del plan. */
 const DESCRIPCIONES={
 /* ===== INTELIGENCIA ARTIFICIAL ===== */
@@ -166,7 +166,7 @@ function describir(p,s,seccion){
   if(seccion==='planes'){
     const d=DESCRIPCIONES[s.nombre]?.[nombre];
     if(!d)return null;
-    const lista=d[1].split('|').filter(x=>p.tipo!=='Compartida'||x[0]!=='~').map(x=>x.replace('~',''));
+    const lista=d[1].split('|').filter(x=>p.tipo!=='Compartido'||x[0]!=='~').map(x=>x.replace('~',''));
     return {intro:(d[0][0]==='='?d[0].slice(1):`${s.nombre} ${nombre} ${d[0]}`)+' Incluye:',incluye:lista};
   }
   const extra=p.incluye.map(punto);
