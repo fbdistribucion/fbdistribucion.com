@@ -52,6 +52,8 @@
 .item[hidden]{display:none}
 details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .faq-ps{margin:14px 0 0;padding:12px 14px;border-left:3px solid #d92332;background:#15181c;border-radius:0 10px 10px 0;font-size:.9rem;line-height:1.55;color:#cbd5e1}
+.faq-ps p{margin:0 0 10px}
+.faq-ps p:last-child{margin-bottom:0}
 #cart{position:fixed;right:16px;bottom:16px;z-index:20;background:#25d366;color:#08210f;padding:13px 18px;border-radius:99px;font-weight:700;border:0;cursor:pointer;box-shadow:0 0 20px rgba(37,211,102,.45);transition:transform .16s ease}
 #cart:active{transform:scale(.94)}
 #cart[hidden]{display:none}
@@ -183,6 +185,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
     <h2 id="sp-title" style="margin:0;">ChatGPT</h2>
     <p class="muted" id="sp-desc" style="margin:6px 0 0;"></p>
     <div class="badges" id="sp-badges"></div>
+    <div class="row" id="sp-plans" style="justify-content:flex-start;margin-bottom:0;"></div>
     <div class="row" id="sp-mods" style="justify-content:flex-start;">
       <button class="chip mod on" type="button" data-mod="Todas">Todas</button>
       <button class="chip mod" type="button" data-mod="Compartida">Compartida</button>
@@ -211,8 +214,8 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
           <div>
             <small class="muted">Transferencia (-15%)</small>
             <div class="detail-price-wrap">
-              <span class="detail-price-main" id="dp-price">$7.650</span>
-              <span class="detail-price-old" id="dp-price-old">$9.000</span>
+              <span class="detail-price-main" id="dp-price">$850</span>
+              <span class="detail-price-old" id="dp-price-old">$1.000</span>
             </div>
           </div>
         </div>
@@ -333,8 +336,12 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <details><summary>¿Cómo hago un pedido?</summary><p>Agregá servicios al carrito y tocá el botón para enviarlo por WhatsApp.</p></details>
       <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> ingreso compartido con demás usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
       <details><summary>¿Cuánto tarda la entrega?</summary><p>Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p></details>
-      <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>No. Nunca compartas códigos de verificación ni contraseñas. Cabe señalar que, según el servicio y la modalidad solicitada —en particular en los planes <b>Recargables</b>—, será necesario indicar el correo electrónico asociado a tu cuenta para procesar la recarga, sin que ello implique solicitar claves ni códigos de acceso por este medio.</p></details>
-      <p class="faq-ps"><b>P.D.:</b> En resguardo de la integridad operativa y la seguridad de las cuentas provistas, cualquier intento de modificar el correo electrónico, la contraseña, el número de teléfono, el método de pago y/o el PIN —con excepción de los planes en modalidad <b>Recargable</b>— implicará la revocación inmediata del servicio, sin derecho a reembolso.</p>
+      <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>Para poder brindarle el servicio en modalidad <b>Recargable</b>, es necesario que nos proporcione tanto el correo electrónico como la contraseña asociados a su cuenta. Estos datos son indispensables para llevar a cabo el proceso de recarga y garantizar la correcta activación del servicio.</p><p>Una vez finalizado el procedimiento, podrá modificar libremente sus credenciales de acceso, tanto el correo electrónico como la contraseña, si así lo desea.</p></details>
+      <div class="faq-ps">
+        <p><b>P.D.:</b> Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de los planes en modalidad <b>Recargable</b>.</p>
+        <p>Por otra parte, los clientes finales no están autorizados a compartir con terceros los servicios proporcionados. Esta condición no se aplica a los revendedores.</p>
+        <p>El incumplimiento de cualquiera de estas condiciones podrá dar lugar a la revocación inmediata del servicio, sin derecho a reembolso.</p>
+      </div>
     </section>
   </main>
 
@@ -380,16 +387,25 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 const $=id=>document.getElementById(id);
 const ALIAS='fb.digital.mp';
 const WA='5491178250353';
-const STORAGE_KEY='fb_dist_cart_v1';
+const STORAGE_KEY='fb_dist_cart_v2';
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
 
 const SVC={
-  'ChatGPT':{cat:'IA',desc:'Razonamiento, archivos, código y redacción.',badges:['🏆 #1 IA','⚡ Rápido','💻 Código PRO'],base:9000,bg:'linear-gradient(135deg,#0f766e,#10b981)'},
-  'Claude':{cat:'IA',desc:'Redacción natural, contextos largos y programación.',badges:['✍️ Redacción','📚 Contexto','🛠️ Dev PRO'],base:10000,bg:'linear-gradient(135deg,#9a3412,#f97316)'},
-  'Gemini':{cat:'IA',desc:'Multimodalidad, búsqueda y productividad.',badges:['🌐 Multimodal','🔎 Veloz','☁️ Google'],base:8500,bg:'linear-gradient(135deg,#1d4ed8,#7c3aed)'},
-  'CapCut':{cat:'DISEÑO',desc:'Edición de video, plantillas y efectos.',badges:['🎬 Reels','✨ Efectos','📱 HD'],base:7000,bg:'linear-gradient(135deg,#111827,#ec4899)'},
-  'Canva':{cat:'DISEÑO',desc:'Diseño gráfico, plantillas y kit de marca.',badges:['🎨 Diseño','🪄 PRO','📦 Marca'],base:5500,bg:'linear-gradient(135deg,#06b6d4,#6366f1)'},
-  'Microsoft Office':{cat:'APPS',desc:'Word, Excel, PowerPoint y suite laboral.',badges:['📊 Excel','📄 Docs','💼 Office'],base:7500,bg:'linear-gradient(135deg,#991b1b,#dc2626)'}
+  'ChatGPT':{cat:'IA',desc:'Razonamiento, archivos, código y redacción.',badges:['🏆 #1 IA','⚡ Rápido','💻 Código PRO'],bg:'linear-gradient(135deg,#0f766e,#10b981)'},
+  'Claude':{cat:'IA',desc:'Redacción natural, contextos largos y programación.',badges:['✍️ Redacción','📚 Contexto','🛠️ Dev PRO'],bg:'linear-gradient(135deg,#9a3412,#f97316)'},
+  'Gemini':{cat:'IA',desc:'Multimodalidad, búsqueda y productividad.',badges:['🌐 Multimodal','🔎 Veloz','☁️ Google'],bg:'linear-gradient(135deg,#1d4ed8,#7c3aed)'},
+  'CapCut':{cat:'DISEÑO',desc:'Edición de video, plantillas y efectos.',badges:['🎬 Reels','✨ Efectos','📱 HD'],bg:'linear-gradient(135deg,#111827,#ec4899)'},
+  'Canva':{cat:'DISEÑO',desc:'Diseño gráfico, plantillas y kit de marca.',badges:['🎨 Diseño','🪄 PRO','📦 Marca'],bg:'linear-gradient(135deg,#06b6d4,#6366f1)'},
+  'Microsoft Office':{cat:'APPS',desc:'Word, Excel, PowerPoint y suite laboral.',badges:['📊 Excel','📄 Docs','💼 Office'],bg:'linear-gradient(135deg,#991b1b,#dc2626)'}
+};
+// Precio de 1 mes Compartida de cada plan (cambialos acá)
+const PLANES={
+  'ChatGPT':{'Go':1000,'Plus':1000,'Pro 5x':1000,'Pro 20x':1000},
+  'Claude':{'Pro':1000,'Max 5x':1000,'Max 20x':1000},
+  'Gemini':{'Plus 400 GB':1000,'Pro 5 TB':1000,'Ultra 5x':1000,'Ultra 20x':1000},
+  'CapCut':{'Plus':1000,'Pro':1000,'Educación':1000},
+  'Canva':{'Pro':1000,'Business':1000,'Educación':1000},
+  'Microsoft Office':{'365 Personal':1000,'365 Familia':1000,'365 Premium':1000}
 };
 const MOD_DESC={
   'Compartida':'Ingreso a una cuenta compartida con demás usuarios.',
@@ -400,13 +416,13 @@ const MOD_DESC={
 const MOD_GUIDE={
   'Compartida':{inc:['Entrega inmediata','Garantía de reposición','Soporte por WhatsApp'],exc:['Correo propio','Cambiar datos de la cuenta']},
   'Privada':{inc:['Entrega inmediata','Cuenta exclusiva para vos','Garantía de vigencia'],exc:['Acceso al correo vinculado','Compartir con terceros']},
-  'Recargable':{inc:['Recarga en tu correo','Control total de tu cuenta','Garantía de vigencia'],exc:['Entrega inmediata (demora hasta 24 hs)','Compartir contraseña']},
-  'Acceso Completo':{inc:['Entrega inmediata','Acceso completo con nuestro correo','Garantía de vigencia'],exc:['Cambiar correo base sin avisar','Uso indebido']}
+  'Recargable':{inc:['Recarga en tu correo','Control total de tu cuenta','Garantía de vigencia'],exc:['Entrega inmediata (demora hasta 24 hs)']},
+  'Acceso Completo':{inc:['Entrega inmediata','Acceso completo con nuestro correo','Garantía de vigencia'],exc:['Cambiar datos de la cuenta','Uso indebido']}
 };
 const DUR=[{label:'1 mes',days:'30 días',m:1},{label:'3 meses',days:'90 días',m:2.7},{label:'6 meses',days:'180 días',m:5},{label:'1 año',days:'365 días',m:9}];
 const MOD_M={'Compartida':1,'Privada':1.65,'Recargable':2.1,'Acceso Completo':2.5};
 
-let activeSvc='ChatGPT', activeMod='Todas', cart=[];
+let activeSvc='ChatGPT', activePlan='Go', activeMod='Todas', cart=[];
 
 try{
   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
@@ -418,14 +434,19 @@ function saveCart(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({items:c
 function openSideMenu(){$('nav-backdrop').classList.add('open');$('side-drawer').classList.add('open');$('menu-open').setAttribute('aria-expanded','true');}
 function closeSideMenu(){$('nav-backdrop').classList.remove('open');$('side-drawer').classList.remove('open');$('menu-open').setAttribute('aria-expanded','false');}
 
-function openServicePage(name){
-  closeSideMenu();activeSvc=name;activeMod='Todas';
+function renderPlanChips(){
+  $('sp-plans').innerHTML=Object.keys(PLANES[activeSvc]).map(n=>`<button class="chip plan${n===activePlan?' on':''}" type="button" data-plan="${n}">${n}</button>`).join('');
+  $('sp-plans').querySelectorAll('.plan').forEach(b=>b.onclick=()=>{activePlan=b.dataset.plan;renderPlanChips();renderStoreGrid();});
+}
+
+function openServicePage(name,plan){
+  closeSideMenu();activeSvc=name;activePlan=plan||Object.keys(PLANES[name])[0];activeMod='Todas';
   const info=SVC[name];
   $('home-main').hidden=true;$('detail-page').hidden=true;$('service-page').hidden=false;
   $('sp-cat').textContent=info.cat;$('sp-title').textContent=name;$('sp-desc').textContent=info.desc;
   $('sp-badges').innerHTML=info.badges.map(b=>`<span class="badge">${b}</span>`).join('');
   document.querySelectorAll('.chip.mod').forEach(b=>b.classList.toggle('on',b.dataset.mod==='Todas'));
-  renderStoreGrid();window.scrollTo({top:0,behavior:'smooth'});
+  renderPlanChips();renderStoreGrid();window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function closeServicePage(){closeSideMenu();$('service-page').hidden=true;$('detail-page').hidden=true;$('home-main').hidden=false;}
@@ -447,12 +468,13 @@ function openDetailPage(p){
 }
 
 function renderStoreGrid(){
-  const info=SVC[activeSvc],mods=activeMod==='Todas'?Object.keys(MOD_DESC):[activeMod],plans=[];
+  const info=SVC[activeSvc],full=`${activeSvc} ${activePlan}`,base=PLANES[activeSvc][activePlan];
+  const mods=activeMod==='Todas'?Object.keys(MOD_DESC):[activeMod],plans=[];
   mods.forEach(mod=>DUR.forEach(d=>{
-    const price=Math.round((info.base*d.m*MOD_M[mod])/500)*500;
-    plans.push({id:`${activeSvc}|${d.label}|${mod}`,name:`${activeSvc} ${d.label}`,mod,days:d.days,price,transferPrice:Math.round(price*0.85),delivery:mod==='Recargable'?'Recarga hasta 24 hs':'Entrega inmediata'});
+    const price=Math.round((base*d.m*MOD_M[mod])/500)*500;
+    plans.push({id:`${full}|${d.label}|${mod}`,name:`${full} ${d.label}`,mod,days:d.days,price,transferPrice:Math.round(price*0.85),delivery:mod==='Recargable'?'Recarga hasta 24 hs':'Entrega inmediata'});
   }));
-  $('store-grid').innerHTML=plans.map(p=>`<article class="store-card"><div class="store-img" style="background:${info.bg}"><span class="tag">${p.mod}</span><span class="save-tag">Ahorrás 15%</span><span style="font-size:1.15rem;">${activeSvc}</span><small style="opacity:.9">${p.days}</small></div><div class="store-body"><span class="store-cat">${info.cat} · ${p.mod}</span><h3 class="store-title">${p.name}</h3><div class="store-avail">● ${p.delivery} · ${p.days}</div><p class="store-desc">${MOD_DESC[p.mod]}</p><div class="store-price-row"><span class="store-price">${fmt(p.transferPrice)}</span><span class="store-old">${fmt(p.price)}</span></div><div class="store-transfer">Ahorrás 15% por transferencia</div><button class="btn-detail" type="button" data-id="${p.id}">Ver detalle</button><button class="btn-cart" type="button" data-id="${p.id}">Agregar al carrito</button></div></article>`).join('');
+  $('store-grid').innerHTML=plans.map(p=>`<article class="store-card"><div class="store-img" style="background:${info.bg}"><span class="tag">${p.mod}</span><span class="save-tag">Ahorrás 15%</span><span style="font-size:1.15rem;">${full}</span><small style="opacity:.9">${p.days}</small></div><div class="store-body"><span class="store-cat">${info.cat} · ${p.mod}</span><h3 class="store-title">${p.name}</h3><div class="store-avail">● ${p.delivery} · ${p.days}</div><p class="store-desc">${MOD_DESC[p.mod]}</p><div class="store-price-row"><span class="store-price">${fmt(p.transferPrice)}</span><span class="store-old">${fmt(p.price)}</span></div><div class="store-transfer">Ahorrás 15% por transferencia</div><button class="btn-detail" type="button" data-id="${p.id}">Ver detalle</button><button class="btn-cart" type="button" data-id="${p.id}">Agregar al carrito</button></div></article>`).join('');
   $('store-grid').querySelectorAll('.btn-detail').forEach(b=>{const p=plans.find(x=>x.id===b.dataset.id);b.onclick=()=>openDetailPage(p);});
   $('store-grid').querySelectorAll('.btn-cart').forEach(b=>{const p=plans.find(x=>x.id===b.dataset.id);b.onclick=()=>addCart(p,b);});
 }
@@ -478,42 +500,4 @@ function renderCart(){
   $('cart').hidden=!qty;$('cart').textContent=`🛒 Carrito (${qty})`;
   $('cart-subtotal').textContent=fmt(subtotal);$('cart-discount').textContent=`-${fmt(discount)}`;$('cart-total').textContent=fmt(total);
   $('recharge-email-wrap').hidden=!cart.some(x=>x.mod==='Recargable');
-  $('cart-list').innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${x.name}</b><br><small>${x.mod} · ${x.mod==='Recargable'?'Hasta 24 hs':'Inmediata'} · ${fmt(Math.round(x.price*0.85))}</small></div><div class="qty"><button type="button" data-d="-1" data-id="${x.id}">-</button><span>${x.qty}</span><button type="button" data-d="1" data-id="${x.id}">+</button></div></div>`).join(''):'<p class="muted">Todavía no agregaste planes.</p>';
-  $('cart-list').querySelectorAll('button').forEach(b=>b.onclick=()=>{const it=cart.find(x=>x.id===b.dataset.id);if(!it)return;it.qty+=Number(b.dataset.d);if(it.qty<=0)cart=cart.filter(x=>x.id!==it.id);saveCart();renderCart();});
-  $('cart-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
-}
-
-function openCart(){closeSideMenu();$('cart-backdrop').classList.add('open');$('cart-drawer').classList.add('open');}
-function closeCart(){$('cart-backdrop').classList.remove('open');$('cart-drawer').classList.remove('open');}
-function copyAlias(btn){navigator.clipboard?.writeText(ALIAS);btn.textContent='Copiado ✓';setTimeout(()=>btn.textContent='Copiar alias',1600);}
-
-$('menu-open').onclick=openSideMenu;$('menu-close').onclick=closeSideMenu;$('nav-backdrop').onclick=closeSideMenu;
-$('side-svc-toggle').onclick=()=>{const sub=$('side-service-menu'),open=sub.hidden;sub.hidden=!open;$('side-svc-toggle').setAttribute('aria-expanded',String(open));$('side-svc-arrow').textContent=open?'▴':'▾';};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSideMenu();closeCart();}});
-$('recharge-email').oninput=()=>{saveCart();renderCart();};
-$('copy-summary').onclick=()=>{const {text}=buildSummaryText();navigator.clipboard?.writeText(text);$('copy-summary').textContent='Resumen copiado ✓';setTimeout(()=>$('copy-summary').textContent='Copiar resumen del pedido',1600);};
-document.querySelectorAll('#side-service-menu a').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();openServicePage(a.dataset.service);});
-document.querySelectorAll('.open-svc').forEach(b=>b.onclick=()=>openServicePage(b.closest('.item').dataset.name));
-document.querySelectorAll('.chip.mod').forEach(b=>b.onclick=()=>{activeMod=b.dataset.mod;document.querySelectorAll('.chip.mod').forEach(x=>x.classList.toggle('on',x===b));renderStoreGrid();});
-$('back-home').onclick=closeServicePage;$('back-to-service').onclick=()=>openServicePage(activeSvc);
-$('brand-home').onclick=e=>{e.preventDefault();closeServicePage();};
-document.querySelectorAll('.home-nav').forEach(a=>a.onclick=()=>closeServicePage());
-$('cart').onclick=openCart;$('cart-close').onclick=closeCart;$('cart-backdrop').onclick=closeCart;
-$('copy-alias').onclick=()=>copyAlias($('copy-alias'));$('dp-copy-alias').onclick=()=>copyAlias($('dp-copy-alias'));
-
-const end=new Date('2027-01-25T23:59:59-03:00');
-function tick(){const t=Math.max(0,end-Date.now()),v={d:t/864e5,h:t/36e5%24,m:t/6e4%60,sec:t/1e3%60};for(const k in v)$(k).textContent=Math.floor(v[k]);if(!t){$('count').textContent='La oferta finalizó';$('promo').hidden=true;clearInterval(timer)}}
-const timer=setInterval(tick,1000);tick();
-
-let f='todos';const items=[...document.querySelectorAll('.item')];
-function filter(){const q=$('search').value.toLowerCase(),cats=i=>i.dataset.cat.split(' ');items.forEach(i=>i.hidden=!((f==='todos'||cats(i).includes(f))&&i.dataset.name.toLowerCase().includes(q)));}
-$('search').oninput=filter;document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));filter();});
-
-const flakes=[...Array(25)].map(()=>{const e=document.createElement('span');e.className='flake';e.textContent='❄';e.setAttribute('aria-hidden','true');e.style.left=Math.random()*98+'vw';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';return document.body.appendChild(e);});
-let on=true;$('snow').onclick=()=>{on=!on;flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos'};
-$('year').textContent=new Date().getFullYear();
-renderCart();
-})();
-  </script>
-</body>
-</html>
+  $('cart-list').innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${x.name}</b><br>
