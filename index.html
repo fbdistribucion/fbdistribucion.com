@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="styles.css">
 <style>
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* Barra superior fija */
+header.topbar{position:sticky;top:0;z-index:30;flex-wrap:nowrap;background:#0a0a0b;box-shadow:0 0 0 100vmax #0a0a0b;clip-path:inset(0 -100vmax)}
 .head-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .menu-btn{border:0;background:transparent;box-shadow:none;color:#d92332;padding:8px;font:inherit;line-height:1;cursor:pointer}
 .menu-btn{font-size:1.9rem}
@@ -55,9 +57,8 @@ footer{display:flex;flex-direction:column;align-items:center;text-align:center}
 .item[hidden]{display:none!important}
 details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
 .faq-ps{margin:14px 0 0;padding:12px 14px;border-top:3px solid #d92332;background:transparent;border-radius:10px;font-size:.9rem;line-height:1.55;color:#cbd5e1}
-#cart{position:fixed;right:16px;bottom:16px;z-index:20;background:#25d366;color:#08210f;padding:13px 18px;border-radius:99px;font-weight:700;border:0;cursor:pointer}
-#cart[hidden]{display:none}
-.flake{position:fixed;top:-20px;z-index:15;pointer-events:none;color:#fff;animation:fall linear infinite}
+#cart{background:#d92332;color:#fff;padding:8px 12px;border-radius:99px;font:inherit;font-size:.85rem;font-weight:800;border:0;cursor:pointer;white-space:nowrap}
+.flake{position:fixed;top:-20px;z-index:15;pointer-events:none;color:#fff;opacity:.5;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.flake{display:none}}
 .terms-box{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6;color:#cbd5e1}
@@ -75,7 +76,11 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
 .star-pick button.on{color:#f3d27a}
 
 .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-@media(max-width:520px){.svc-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.svc-grid{gap:9px}.svc-card{padding:14px 8px 10px;gap:7px}.svc-card h3{font-size:.98rem;line-height:1.25}.svc-card p{font-size:.76rem;line-height:1.4}}
+.svc-card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.svc-from{margin-top:auto;font-size:.8rem;color:#a3adbd}
+.svc-from b{display:block;font-size:1.15rem;color:#fff}
+.svc-btn{width:100%;white-space:nowrap}
 .svc-card{position:relative;overflow:hidden;border-radius:18px;border:1px solid #2b323f;background:linear-gradient(155deg,#171b24,#0f1116);padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .svc-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent)}
 .svc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--accent)}
@@ -130,6 +135,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
   <header class="topbar">
     <a class="brand" href="#" id="brand-home"><span class="brand-mark">FB</span><span>FB <b>Distribuciones</b></span></a>
     <div class="head-actions">
+      <button id="cart" type="button" aria-label="Abrir carrito">🛒 0</button>
       <button class="menu-btn" id="menu-open" type="button" aria-label="Abrir barra lateral">☰</button>
     </div>
   </header>
@@ -308,7 +314,6 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px auto}
     <small>Sitio independiente; no está afiliado a las marcas mencionadas.</small>
   </footer>
 
-  <button id="cart" type="button" hidden></button>
   <div class="cart-backdrop" id="cart-backdrop"></div>
   <aside class="cart-drawer" id="cart-drawer">
     <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Tu carrito</h3><button class="chip" type="button" id="cart-close">Cerrar ✕</button></div>
@@ -340,7 +345,7 @@ const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SECCIONES=[['planes','Suscripciones'],['cuentas','Cuentas'],['recargas','Recargas'],['tarjetas','Tarjetas de regalo']];
 const bg=s=>`linear-gradient(135deg,${s.color[0]},${s.color[1]})`;
-/* Mismos nombres y mismo orden de modalidad en todos los servicios */
+/* Mismos nombres de modalidad en todos los servicios */
 const NOMBRE_MODO={'Desde nuestro correo':'Acceso Completo','Recarga en tu correo':'Recargable'};
 const verModo=m=>NOMBRE_MODO[m]||m;
 const ORDEN_MODOS=['Compartida','Privada','Recargable','Acceso Completo'];
@@ -383,8 +388,16 @@ CATALOGO.forEach(s=>{
 /* Planes de Netflix: Estándar, Premium y Extra */
 CATALOGO.filter(s=>s.nombre==='Netflix').forEach(s=>{s.planes=s.planes.filter(p=>p.nombre!=='Estándar con anuncios').map(p=>p.nombre==='Miembro extra'?{...p,nombre:'Extra'}:p);});
 
+/* Precio más bajo de cada servicio, calculado desde el catálogo */
+function desde(s){
+  const v=[];
+  (s.planes||[]).forEach(p=>ordenarModos(s).forEach(m=>v.push(Math.round(p.precio*DURACIONES[0].factor*MODOS[m].factor/500)*500)));
+  ['tarjetas','recargas','cuentas'].forEach(k=>(s[k]||[]).forEach(x=>v.push(x.precio)));
+  return v.length?Math.min(...v):0;
+}
+
 /* Catálogo en inicio, barra lateral y reseñas */
-$('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p><button class="svc-btn" type="button">Ver opciones</button></article>`).join('');
+$('svc-grid').innerHTML=CATALOGO.map((s,i)=>`<article class="svc-card item" data-i="${i}" style="--accent:${bg(s)}"><div class="svc-icon">${s.icono}</div><h3>${s.nombre}</h3><p>${s.desc}</p>${desde(s)?`<div class="svc-from">Desde<b>${fmt(desde(s))}</b></div>`:''}<button class="svc-btn" type="button">Ver opciones</button></article>`).join('');
 const GRUPOS=[['ia','Inteligencia Artificial'],['streaming','Streaming'],['musica','Música'],['diseno','Diseño'],['juegos','Juegos'],['tarjetas','Tarjetas de regalo']];
 const SOLO_TARJETAS=['Cinemark','Ticketmaster'];
 /* De más conocido a menos conocido */
@@ -487,7 +500,7 @@ function resumen(){
 }
 function renderCart(){
   const qty=cart.reduce((s,x)=>s+x.qty,0),r=resumen();
-  $('cart').hidden=!qty;$('cart').textContent=`🛒 (${qty}) · ${fmt(r.total)}`;
+  $('cart').textContent=qty?`🛒 ${qty} · ${fmt(r.total)}`:'🛒 0';
   $('cart-subtotal').textContent=fmt(r.subtotal);$('cart-discount').textContent=`-${fmt(r.discount)}`;$('cart-total').textContent=fmt(r.total);
   $('cart-discount-row').style.display=r.discount?'flex':'none';
   $('recharge-email-wrap').hidden=!cart.some(x=>x.recarga);
@@ -573,7 +586,7 @@ document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{f=b.dataset.f;docume
 const end=new Date('2027-01-25T23:59:59-03:00');
 function tick(){const t=Math.max(0,end-Date.now()),v={d:t/864e5,h:t/36e5%24,m:t/6e4%60,sec:t/1e3%60};for(const k in v){if($(k))$(k).textContent=Math.floor(v[k]);}if(!t){$('count').textContent='La oferta finalizó';$('promo').hidden=true;}}
 setInterval(tick,1000);tick();
-const flakes=[...Array(25)].map(()=>{const e=document.createElement('span');e.className='flake';e.textContent='❄';e.style.left=Math.random()*98+'vw';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';return document.body.appendChild(e);});
+const flakes=[...Array(7)].map(()=>{const e=document.createElement('span');e.className='flake';e.textContent='❄';e.style.left=Math.random()*98+'vw';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';return document.body.appendChild(e);});
 let on=true;$('snow').onclick=()=>{on=!on;flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos';};
 $('year').textContent=new Date().getFullYear();
 cargarResenas();renderCart();
