@@ -263,7 +263,7 @@ box-sizing:border-box;
     <div class="sp-topbar"><button class="chip on" type="button" id="faq-back">← Volver al inicio</button></div>
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿Cómo comprar?</summary><ol><li>Seleccione su plan y agréguelo al carrito. Allí podrá revisar en detalle la modalidad elegida, la duración del servicio y el importe final antes de avanzar.</li><li>Elija el medio de pago desde el carrito según su preferencia. Dispone de distintas opciones para abonar y, en caso de optar por transferencia al alias <b>fb.digital.mp</b>, se aplica un 15% OFF sobre el total.</li><li>Envíe la confirmación del pago junto con el detalle del pedido a través de nuestro WhatsApp para que nuestro equipo valide la operación y proceda con la activación o coordinación de la entrega.</li></ol></details>
-    <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> acceso compartido con otros usuarios bajo reglas de perfil y PIN. <b>Privada:</b> uso exclusivo para el cliente, sin acceso al correo principal. <b>Recargable:</b> recarga o activación aplicada sobre la cuenta del cliente. <b>Acceso Completo:</b> cuenta entregada con acceso completo desde nuestro correo.</p></details>
+    <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartido:</b> acceso compartido con otros usuarios bajo reglas de perfil y PIN. <b>Privado:</b> uso exclusivo para el cliente, sin acceso al correo principal. <b>Recargable:</b> recarga o activación aplicada sobre la cuenta del cliente. <b>Acceso Completo:</b> cuenta entregada con acceso completo desde nuestro correo.</p></details>
     <details><summary>¿Cuánto tarda la entrega?</summary><p>La mayoría de los servicios tienen <b>entrega inmediata</b> tras confirmar el pago. La modalidad <b>Recargable</b> o las gestiones manuales pueden demorar hasta <b>24 horas</b> según la verificación del proveedor.</p></details>
     <details><summary>¿Cómo recibo el servicio que contraté?</summary><p>En las compras realizadas a través de la página web, los datos de acceso se entregan de forma automática una vez confirmado el pago, con excepción de la modalidad <b>Recargable</b>, que se gestiona manualmente. Si el pago se realiza por transferencia al alias <b>fb.digital.mp</b>, la entrega se coordina y envía por WhatsApp tras verificar el comprobante correspondiente. Ante cualquier consulta o inconveniente, puede comunicarse por nuestros canales de atención.</p></details>
     <details><summary>¿Cuándo es necesario brindar los datos de mi cuenta?</summary><p>La solicitud de credenciales (correo electrónico y contraseña, o el identificador correspondiente) aplica exclusivamente a la modalidad <b>Recargable</b>, ya que resulta indispensable para llevar a cabo la gestión en su cuenta. Al finalizar el servicio, se aconseja actualizar la clave y activar la autenticación en dos pasos como medida de seguridad. Para el resto de las modalidades, no deberá facilitar contraseñas ni códigos de verificación.</p></details>
@@ -413,8 +413,8 @@ box-sizing:border-box;
     </div>
   </aside>
   <script src="script.js"></script>
-  <script src="catalogo.js?v=2"></script>
-  <script src="descripciones.js"></script>
+  <script src="catalogo.js?v=3"></script>
+  <script src="descripciones.js?v=2"></script>
   <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -423,10 +423,9 @@ const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SECCIONES=[['planes','Suscripciones'],['cuentas','Cuentas'],['recargas','Recargas'],['tarjetas','Tarjetas de regalo']];
 const bg=s=>`linear-gradient(135deg,${s.color[0]},${s.color[1]})`;
-const NOMBRE_MODO={'Desde nuestro correo':'Acceso Completo','Recarga en tu correo':'Recargable'};
-const verModo=m=>NOMBRE_MODO[m]||m;
-const ORDEN_MODOS=['Compartida','Privada','Recargable','Acceso Completo'];
-const ordenarModos=s=>[...(s.modos||[])].sort((a,b)=>ORDEN_MODOS.indexOf(verModo(a))-ORDEN_MODOS.indexOf(verModo(b)));
+const ORDEN_MODOS=['Compartido','Privado','Recargable','Acceso Completo'];
+const factorModo=(s,m)=>s.factores?.[m]??MODOS[m].factor;
+const ordenarModos=s=>[...(s.modos||[])].sort((a,b)=>ORDEN_MODOS.indexOf(a)-ORDEN_MODOS.indexOf(b));
 let svc=CATALOGO[0],sec='planes',plan=0,modo='Todas',cart=[],actual=[];
 
 /* Vistas aisladas (solo una visible a la vez) */
@@ -466,14 +465,14 @@ CATALOGO.forEach(s=>{
     s.desc='Cuentas, recargas y tarjetas de regalo.';
     if(!s.cuentas?.length)s.cuentas=[{nombre:'Cuenta',precio:1000,incluye:[`Cuenta de ${s.nombre}`,'Nivel y contenido a confirmar por WhatsApp']}];
     if(!s.recargas?.length)s.recargas=['chico','mediano','grande'].map((t,i)=>({nombre:`Recarga: paquete ${t}`,precio:(i+1)*1000,incluye:[`Recarga para ${s.nombre}`,'Cantidad exacta a confirmar por WhatsApp','Necesitamos tu ID o datos de la cuenta']}));
-  }else if(!MUSICA.includes(s.nombre))s.modos=[...ORDEN_MODOS];
+  }else if(!MUSICA.includes(s.nombre)){s.modos=[...ORDEN_MODOS];s.factores=null;}
 });
 
 CATALOGO.filter(s=>s.nombre==='Netflix').forEach(s=>{s.planes=s.planes.filter(p=>p.nombre!=='Estándar con anuncios').map(p=>p.nombre==='Miembro extra'?{...p,nombre:'Extra'}:p);});
 
 function desde(s){
   const v=[];
-  (s.planes||[]).forEach(p=>ordenarModos(s).forEach(m=>v.push(Math.round(p.precio*DURACIONES[0].factor*MODOS[m].factor/500)*500)));
+  (s.planes||[]).forEach(p=>ordenarModos(s).forEach(m=>v.push(Math.round(p.precio*DURACIONES[0].factor*factorModo(s,m)/500)*500)));
   ['tarjetas','recargas','cuentas'].forEach(k=>(s[k]||[]).forEach(x=>v.push(x.precio)));
   return v.length?Math.min(...v):0;
 }
@@ -526,8 +525,8 @@ function productos(){
   if(sec==='planes'){
     const p=s.planes[plan],out=[];
     (modo==='Todas'?ordenarModos(s):[modo]).forEach(m=>DURACIONES.forEach(d=>out.push({
-      id:`${s.nombre}|${p.nombre}|${d.nombre}|${m}`,name:`${s.nombre} ${p.nombre} ${d.nombre}`,tipo:verModo(m),medida:d.dias,
-      price:Math.round(p.precio*d.factor*MODOS[m].factor/500)*500,incluye:p.incluye,entrega:MODOS[m].desc,recarga:!!MODOS[m].recarga})));
+      id:`${s.nombre}|${p.nombre}|${d.nombre}|${m}`,name:`${s.nombre} ${p.nombre} ${d.nombre}`,tipo:m,medida:d.dias,
+      price:Math.round(p.precio*d.factor*factorModo(s,m)/500)*500,incluye:p.incluye,entrega:MODOS[m].desc,recarga:!!MODOS[m].recarga})));
     return out;
   }
   const tipo={tarjetas:'Tarjeta de regalo',recargas:'Recarga',cuentas:'Cuenta'}[sec];
@@ -539,7 +538,7 @@ function renderService(){
   const secs=SECCIONES.filter(([k])=>svc[k]?.length),conPlanes=!!svc.planes?.length;
   chips('sp-sections',!conPlanes&&secs.length>1?secs:[],sec,v=>sec=v);
   chips('sp-plans',conPlanes?svc.planes.map((p,i)=>[i,p.nombre]):[],sec==='planes'?plan:null,v=>{sec='planes';plan=v;});
-  const musica=MUSICA.includes(svc.nombre),mods=conPlanes?ordenarModos(svc).map(m=>[m,verModo(m)]):[];
+  const musica=MUSICA.includes(svc.nombre),mods=conPlanes?ordenarModos(svc).map(m=>[m,m]):[];
   if(conPlanes&&!musica)mods.unshift(['Todas','Todos']);
   if(conPlanes&&svc.tarjetas?.length)mods.push(['tarjetas','Tarjetas de regalo']);
   chips('sp-mods',mods,sec==='tarjetas'?'tarjetas':modo,v=>{if(v==='tarjetas')sec='tarjetas';else{sec='planes';modo=v;}});
