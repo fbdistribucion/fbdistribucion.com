@@ -9,23 +9,28 @@
   <link rel="stylesheet" href="styles.css">
 <style>
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.menu-btn{border:1px solid #d92332;background:#161920;color:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
-.menu-btn:hover{border-color:#ff3b4a;box-shadow:0 0 12px rgba(217,35,50,.5)}
+.menu-btn{border:0;background:transparent;box-shadow:none;color:#d92332;padding:8px;font:inherit;font-size:1.9rem;line-height:1;cursor:pointer;flex-shrink:0}
 
 /* Barra lateral derecha de navegación */
 .nav-backdrop{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .nav-backdrop.open{opacity:1;pointer-events:auto}
-.side-drawer{position:fixed;top:0;right:0;width:min(320px,88vw);height:100dvh;max-height:100dvh;z-index:48;background:#111318;border-left:1px solid #d92332;padding:18px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s ease}
+.side-drawer{position:fixed;top:0;right:0;width:min(320px,88vw);height:100dvh;max-height:100dvh;z-index:48;background:#0b0b0b;border:0;padding:18px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s ease}
 .side-drawer.open{transform:translateX(0);visibility:visible}
 .side-head{display:flex;justify-content:flex-end}
 .side-nav{display:flex;flex-direction:column;gap:6px}
-.side-link,.side-acc-btn{width:100%;text-align:left;background:#171b22;border:1px solid #2b3038;color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
-.side-link:hover,.side-acc-btn:hover{border-color:#d92332;color:#ff6b76}
+.side-link,.side-acc-btn{width:100%;text-align:left;background:#141414;border:1px solid #262626;color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box}
+.side-link:hover,.side-acc-btn:hover{color:#ff6b76}
 .side-sub{display:flex;flex-direction:column;gap:4px;padding:4px 0 4px 10px}
 .side-sub[hidden]{display:none}
-.side-sub a{color:#cbd5e1;text-decoration:none;padding:9px 12px;border-radius:10px;border:1px solid transparent;font-size:.94rem}
-.side-sub a:hover{background:#1d222b;border-color:#d9233288;color:#ff6b76}
-#side-drawer .chip:hover{border-color:#d92332;box-shadow:0 0 12px rgba(217,35,50,.45)}
+.side-sub a{color:#cbd5e1;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:.94rem}
+.side-sub a:hover{background:#1a1a1a;color:#ff6b76}
+
+/* Bienvenida centrada */
+#home-main .hero{display:flex;flex-direction:column;align-items:center;text-align:center}
+#home-main .hero h1,#home-main .hero p{margin-left:auto;margin-right:auto;text-align:center}
+#home-main .hero .status{justify-content:center}
+#home-main .hero .button{align-self:center}
+#home-main .hero .accent-line{margin-left:auto;margin-right:auto}
 
 /* Banner de Navidad */
 .xmas{margin:16px;padding:28px 18px;border-radius:18px;text-align:center;color:#fff;border:1px solid #e0b64c;background:linear-gradient(135deg,#7a0c14,#0d3b24);box-shadow:0 0 24px rgba(224,182,76,.22)}
@@ -65,7 +70,8 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 /* Términos */
 .terms-box{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.6;color:#cbd5e1}
 .terms-box h3{margin:0 0 6px;font-size:1rem;color:#fff}
-.terms-box p{margin:0}
+.terms-box p{margin:0 0 8px}
+.terms-box p:last-child{margin-bottom:0}
 
 /* Reseñas */
 .review{background:#15181c;border:1px solid #2b3038;border-radius:14px;padding:12px 14px;margin:8px 0}
@@ -111,21 +117,19 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .store-card{background:#15181c;border:1px solid #2b3038;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 26px rgba(0,0,0,.35)}
 .store-img{position:relative;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 14px 14px;text-align:center;color:#fff;font-weight:800;overflow:hidden}
 .store-img .tag{position:absolute;top:8px;left:8px;background:#000a;border:1px solid #fff3;padding:3px 9px;border-radius:999px;font-size:.72rem}
-.store-img .save-tag{position:absolute;top:8px;right:8px;background:#10b981;color:#062015;padding:3px 8px;border-radius:999px;font-size:.7rem;font-weight:900}
+.store-img .save-tag{position:absolute;bottom:8px;right:8px;background:#10b981;color:#062015;padding:3px 8px;border-radius:999px;font-size:.7rem;font-weight:900}
 .store-body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .store-cat{font-size:.72rem;letter-spacing:.8px;color:#9aa3b2;font-weight:700;text-transform:uppercase}
 .store-title{margin:0;font-size:1rem;line-height:1.2}
 .store-avail{font-size:.78rem;color:#39d98a;font-weight:600}
 .store-desc{font-size:.8rem;color:#b8c0cc;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.store-price-row{display:flex;align-items:baseline;gap:8px;margin-top:2px}
 .store-price{font-size:1.35rem;font-weight:900;color:#fff}
-.store-old{font-size:.82rem;color:#8f98a6;text-decoration:line-through}
 .store-transfer{font-size:.78rem;color:#39d98a;font-weight:700;margin-bottom:4px}
 .btn-detail{width:100%;padding:10px;border-radius:10px;border:1px solid #4a3548;background:#2a1d2b;color:#fff;font-weight:700;cursor:pointer}
 .btn-cart{width:100%;padding:10px;border-radius:10px;border:0;background:#ff4d6d;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(255,77,109,.35)}
 
 /* Ventana separada de detalle del plan */
-.detail-page{max-width:760px;margin:18px auto;padding:0 14px 48px}
+.detail-page{max-width:760px;margin:18px auto;padding:0 14px 90px}
 .detail-page[hidden]{display:none}
 .detail-card{background:#15181c;border:1px solid #e0b64c;border-radius:20px;overflow:hidden;box-shadow:0 0 28px rgba(224,182,76,.18)}
 .detail-banner{padding:30px 20px;text-align:center;color:#fff}
@@ -137,9 +141,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 .detail-meta>div:nth-child(2n){text-align:right;align-items:flex-end}
 .detail-meta small{line-height:1.25}
 .detail-meta b{line-height:1.3;word-break:break-word}
-.detail-price-wrap{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .detail-price-main{font-size:1.2rem;font-weight:900;color:#39d98a}
-.detail-price-old{font-size:.85rem;color:#9aa3b2;text-decoration:line-through}
 
 .inc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:560px){.inc-grid{grid-template-columns:1fr}}
@@ -149,16 +151,19 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
 /* Drawer carrito */
 .cart-backdrop{position:fixed;inset:0;background:#0009;z-index:45;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .cart-backdrop.open{opacity:1;pointer-events:auto}
-.cart-drawer{position:fixed;top:0;right:0;width:min(395px,100vw);height:100dvh;max-height:100dvh;z-index:50;background:#111115;border-left:1px solid #e0b64c;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s ease}
+.cart-drawer{position:fixed;top:0;right:0;width:min(395px,100vw);height:100dvh;max-height:100dvh;z-index:50;background:#111115;border-left:1px solid #e0b64c;padding:14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s ease}
 .cart-drawer.open{transform:translateX(0);visibility:visible}
 .cart-head,.cart-footer{flex-shrink:0}
-#cart-list{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow-y:auto;padding-right:2px}
+#cart-list{display:flex;flex-direction:column;gap:8px;flex:1;min-height:90px;overflow-y:auto;padding-right:2px}
 .alias-box{border:1px dashed #e0b64c;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#e0b64c14;flex-shrink:0}
 .cart-row{border:1px solid #8885;border-radius:12px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
 .qty{display:flex;align-items:center;gap:6px}
 .qty button{width:26px;height:26px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;cursor:pointer}
 .cart-email{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid #e0b64c88;background:#181a20;color:#fff;font:inherit;margin-top:4px}
 .cart-summary-box{background:#161920;border:1px solid #2d3542;border-radius:12px;padding:10px 12px;font-size:.84rem;margin-bottom:8px}
+.pay-options{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;font-size:.86rem}
+.pay-options label{display:flex;align-items:center;gap:8px;border:1px solid #2d3542;border-radius:10px;padding:8px 10px;cursor:pointer}
+.pay-options input{accent-color:#d92332}
 </style>
 </head>
 <body>
@@ -186,14 +191,46 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
         <a href="#servicio" data-service="Microsoft Office">Microsoft Office</a>
       </div>
       <a href="#oferta" class="side-link home-nav">Ofertas</a>
-      <a href="#catalogo" class="side-link home-nav">Catálogo</a>
       <a href="#codigos" class="side-link home-nav">Códigos</a>
       <a href="#asistencia" class="side-link home-nav">Asistencia</a>
       <a href="#ayuda" class="side-link home-nav">FAQ</a>
-      <a href="#terminos" class="side-link home-nav">Términos y reembolsos</a>
       <a href="#resenas" class="side-link home-nav">Reseñas</a>
+      <button class="side-link" type="button" id="side-terms">Términos y Condiciones</button>
     </nav>
   </aside>
+
+  <section class="detail-page" id="terms-page" hidden>
+    <div class="sp-topbar">
+      <button class="chip on" type="button" id="terms-back">← Volver al inicio</button>
+    </div>
+    <h2>Términos y Condiciones</h2>
+    <div class="terms-box">
+      <h3>Garantía completa</h3>
+      <p>En <b>FB Distribuciones</b> nos comprometemos a brindarle y asegurarle una garantía completa durante toda la vigencia del servicio contratado.</p>
+    </div>
+    <div class="terms-box">
+      <h3>Reposición</h3>
+      <p>Si alguno de sus servicios deja de funcionar durante el período contratado, le garantizamos un repuesto.</p>
+    </div>
+    <div class="terms-box">
+      <h3>Reembolsos y soluciones</h3>
+      <p>Ante cualquier inconveniente válido, se le otorgará un reembolso o una solución de forma inmediata. La garantía no cubre los casos en los que se incumplan las condiciones de uso.</p>
+    </div>
+    <div class="terms-box">
+      <h3>Condiciones de uso</h3>
+      <p>Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de los planes en modalidad <b>Recargable</b>.</p>
+      <p>Por otra parte, los clientes finales no están autorizados a compartir con terceros los servicios proporcionados. Esta condición no se aplica a los revendedores.</p>
+      <p>El incumplimiento de cualquiera de estas condiciones podrá dar lugar a la revocación inmediata del servicio, sin derecho a reembolso.</p>
+    </div>
+    <div class="terms-box">
+      <h3>Descuento por transferencia</h3>
+      <p>El <b>15% OFF</b> aplica únicamente a los pagos por transferencia.</p>
+    </div>
+    <div class="terms-box">
+      <h3>Privacidad de sus datos</h3>
+      <p>El correo y la contraseña que nos proporcione para una recarga se utilizan únicamente para realizarla y se eliminan de nuestros registros una vez finalizado el procedimiento. Le recomendamos cambiar su contraseña después de la recarga.</p>
+    </div>
+  </section>
 
   <section class="service-page" id="service-page" hidden>
     <div class="sp-topbar">
@@ -230,17 +267,15 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
           <div><small class="muted">Modalidad</small><b id="dp-mod">Compartida</b></div>
           <div><small class="muted">Duración</small><b id="dp-days">30 días</b></div>
           <div>
-            <small class="muted">Transferencia (-15%)</small>
-            <div class="detail-price-wrap">
-              <span class="detail-price-main" id="dp-price">$850</span>
-              <span class="detail-price-old" id="dp-price-old">$1.000</span>
-            </div>
+            <small class="muted">Precio</small>
+            <span class="detail-price-main" id="dp-price">$1.000</span>
+            <small class="muted">Por transferencia: <b id="dp-transfer">$850</b></small>
           </div>
         </div>
         <div class="detail-guarantee">
           <b style="color:#39d98a;">Garantía de longevidad y funcionamiento</b>
           <p style="margin:8px 0 0;">En <b>FB Distribuciones</b> garantizamos la longevidad, estabilidad y correcto funcionamiento de cada servicio durante todo el período contratado. Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p>
-          <p style="margin:8px 0 0;font-size:.9rem;color:#cbd5e1;"><b>Política de reposición / comprobantes:</b> para activar la garantía enviá tu comprobante de transferencia al alias <b>fb.digital.mp</b> y el detalle del pedido por WhatsApp dentro de la vigencia del plan.</p>
+          <p style="margin:8px 0 0;font-size:.9rem;color:#cbd5e1;"><b>Política de reposición / comprobantes:</b> para activar la garantía enviá tu comprobante de pago y el detalle del pedido por WhatsApp dentro de la vigencia del plan.</p>
           <p style="margin:10px 0 0;font-size:.9rem;color:#9aa3b2;"><b>Descripción de la modalidad:</b> <span id="dp-mod-desc"></span></p>
           <p style="margin:8px 0 0;font-size:.9rem;color:#f3d27a;"><b>Proveedor:</b> FB Distribuciones</p>
         </div>
@@ -249,7 +284,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
           <div class="inc-box"><b style="color:#ff7b93;">Qué NO incluye ✕</b><ul id="dp-excludes"></ul></div>
         </div>
         <div class="alias-box">
-          <div><small>Alias de pago Mercado Pago (15% OFF)</small><br><b>fb.digital.mp</b></div>
+          <div><small>Alias para transferencia (15% OFF)</small><br><b>fb.digital.mp</b></div>
           <button class="chip" type="button" id="dp-copy-alias">Copiar alias</button>
         </div>
         <button class="btn-cart" type="button" id="dp-add" style="padding:14px;font-size:1rem;">Agregar al carrito</button>
@@ -269,7 +304,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
     <section class="xmas" id="oferta">
       <p>🎄 ¡Felices fiestas te desea FB Distribuciones! 🎅</p>
       <h2>Oferta de Navidad</h2>
-      <p>Consultá las promociones especiales en nuestros servicios digitales · <b>15% OFF por transferencia</b>.</p>
+      <p>Consultá las promociones especiales en nuestros servicios digitales · <b>15% OFF solo por transferencia</b>.</p>
       <div class="count" id="count" role="timer">
         <div><b id="d">0</b>días</div><div><b id="h">0</b>horas</div><div><b id="m">0</b>min</div><div><b id="sec">0</b>seg</div>
       </div>
@@ -351,7 +386,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
     <section class="section" id="ayuda">
       <p class="eyebrow">CENTRO DE AYUDA</p>
       <h2>Preguntas frecuentes</h2>
-      <details><summary>¿Cómo comprar?</summary><ol><li><b>Elegí tu plan:</b> entrá al servicio, seleccioná el plan, la modalidad y la duración, y agregalo al carrito.</li><li><b>Transferí:</b> pagá al alias <b>fb.digital.mp</b> y aprovechá el 15% OFF.</li><li><b>Enviá tu comprobante:</b> mandalo por WhatsApp junto con el detalle del pedido.</li></ol></details>
+      <details><summary>¿Cómo comprar?</summary><ol><li><b>Elegí tu plan:</b> entrá al servicio, seleccioná el plan, la modalidad y la duración, y agregalo al carrito.</li><li><b>Pagá:</b> elegí el medio de pago en el carrito. Con transferencia al alias <b>fb.digital.mp</b> tenés 15% OFF.</li><li><b>Enviá tu comprobante:</b> mandalo por WhatsApp junto con el detalle del pedido.</li></ol></details>
       <details><summary>¿Qué diferencia hay entre las modalidades?</summary><p><b>Compartida:</b> ingreso compartido con demás usuarios. <b>Privada:</b> exclusiva para vos, sin acceso al correo. <b>Recargable:</b> recarga en tu correo. <b>Acceso Completo:</b> acceso completo con nuestro correo.</p></details>
       <details><summary>¿Cuánto tarda la entrega?</summary><p>Todos los servicios tienen <b>entrega inmediata</b>, excepto la <b>recarga</b>, que puede demorar un plazo de <b>24 horas</b>.</p></details>
       <details><summary>¿Me van a pedir códigos o contraseñas?</summary><p>Para poder brindarle el servicio en modalidad <b>Recargable</b>, es necesario que nos proporcione tanto el correo electrónico como la contraseña asociados a su cuenta. Estos datos son indispensables para llevar a cabo el proceso de recarga y garantizar la correcta activación del servicio.</p><p>Una vez finalizado el procedimiento, podrá modificar libremente sus credenciales de acceso, tanto el correo electrónico como la contraseña, si así lo desea.</p></details>
@@ -359,27 +394,6 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
         <p><b>P.D.:</b> Para garantizar la seguridad y el correcto funcionamiento de las cuentas proporcionadas, no está permitido modificar los datos de acceso ni la información vinculada a ellas, incluyendo el correo electrónico, la contraseña, el número de teléfono, el método de pago o el PIN. Esta restricción se aplica a todos los usuarios, incluidos los revendedores, con excepción de los planes en modalidad <b>Recargable</b>.</p>
         <p>Por otra parte, los clientes finales no están autorizados a compartir con terceros los servicios proporcionados. Esta condición no se aplica a los revendedores.</p>
         <p>El incumplimiento de cualquiera de estas condiciones podrá dar lugar a la revocación inmediata del servicio, sin derecho a reembolso.</p>
-      </div>
-    </section>
-
-    <section class="section" id="terminos">
-      <p class="eyebrow">NUESTRO COMPROMISO</p>
-      <h2>Términos y reembolsos</h2>
-      <div class="terms-box">
-        <h3>Garantía completa</h3>
-        <p>En <b>FB Distribuciones</b> nos comprometemos a brindarle y asegurarle una garantía completa durante toda la vigencia del servicio contratado.</p>
-      </div>
-      <div class="terms-box">
-        <h3>Reposición</h3>
-        <p>Si alguno de sus servicios deja de funcionar durante el período contratado, le garantizamos un repuesto.</p>
-      </div>
-      <div class="terms-box">
-        <h3>Reembolsos y soluciones</h3>
-        <p>Ante cualquier inconveniente válido, se le otorgará un reembolso o una solución de forma inmediata. La garantía no cubre los casos en los que se incumplan las condiciones de uso indicadas en la posdata.</p>
-      </div>
-      <div class="terms-box">
-        <h3>Privacidad de sus datos</h3>
-        <p>El correo y la contraseña que nos proporcione para una recarga se utilizan únicamente para realizarla y se eliminan de nuestros registros una vez finalizado el procedimiento. Le recomendamos cambiar su contraseña después de la recarga.</p>
       </div>
     </section>
 
@@ -420,7 +434,7 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
       <button class="chip" type="button" id="cart-close">Cerrar ✕</button>
     </div>
     <div class="alias-box">
-      <div><small>Alias de pago (15% OFF)</small><br><b>fb.digital.mp</b></div>
+      <div><small>Alias para transferencia (15% OFF)</small><br><b>fb.digital.mp</b></div>
       <button class="chip" type="button" id="copy-alias">Copiar alias</button>
     </div>
     <div id="cart-list"></div>
@@ -429,10 +443,14 @@ details{border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}
         <label for="recharge-email" style="font-size:.82rem;color:#f3d27a;font-weight:700;">Correo para recarga (Recargables)</label>
         <input class="cart-email" id="recharge-email" type="email" placeholder="tu-correo@ejemplo.com">
       </div>
+      <div class="pay-options">
+        <label><input type="radio" name="pay" id="pay-transfer" checked> Transferencia (15% OFF)</label>
+        <label><input type="radio" name="pay" id="pay-other"> Otro medio de pago (sin descuento)</label>
+      </div>
       <div class="cart-summary-box">
         <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
-        <div style="display:flex;justify-content:space-between;color:#39d98a;"><span>Ahorro transferencia (15%)</span><span id="cart-discount">-$0</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:1.05rem;font-weight:900;margin-top:4px;"><span>Total transferencia</span><span id="cart-total">$0</span></div>
+        <div id="cart-discount-row" style="display:flex;justify-content:space-between;color:#39d98a;"><span>Descuento transferencia (15%)</span><span id="cart-discount">-$0</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:1.15rem;font-weight:900;margin-top:4px;"><span>Precio final</span><span id="cart-total">$0</span></div>
         <small class="muted" style="display:block;margin-top:4px;">Entrega inmediata; recarga hasta 24 hs.</small>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px;">
@@ -498,6 +516,10 @@ function saveCart(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({items:c
 function openSideMenu(){$('nav-backdrop').classList.add('open');$('side-drawer').classList.add('open');$('menu-open').setAttribute('aria-expanded','true');}
 function closeSideMenu(){$('nav-backdrop').classList.remove('open');$('side-drawer').classList.remove('open');$('menu-open').setAttribute('aria-expanded','false');}
 
+function showView(id){
+  ['home-main','service-page','detail-page','terms-page'].forEach(v=>$(v).hidden=v!==id);
+}
+
 function renderPlanChips(){
   $('sp-plans').innerHTML=Object.keys(PLANES[activeSvc]).map(n=>`<button class="chip plan${n===activePlan?' on':''}" type="button" data-plan="${n}">${n}</button>`).join('');
   $('sp-plans').querySelectorAll('.plan').forEach(b=>b.onclick=()=>{activePlan=b.dataset.plan;renderPlanChips();renderStoreGrid();});
@@ -506,23 +528,24 @@ function renderPlanChips(){
 function openServicePage(name,plan){
   closeSideMenu();activeSvc=name;activePlan=plan||Object.keys(PLANES[name])[0];activeMod='Todas';
   const info=SVC[name];
-  $('home-main').hidden=true;$('detail-page').hidden=true;$('service-page').hidden=false;
+  showView('service-page');
   $('sp-cat').textContent=info.cat;$('sp-title').textContent=name;$('sp-desc').textContent=info.desc;
   $('sp-badges').innerHTML=info.badges.map(b=>`<span class="badge">${b}</span>`).join('');
   document.querySelectorAll('.chip.mod').forEach(b=>b.classList.toggle('on',b.dataset.mod==='Todas'));
   renderPlanChips();renderStoreGrid();window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function closeServicePage(){closeSideMenu();$('service-page').hidden=true;$('detail-page').hidden=true;$('home-main').hidden=false;}
+function closeServicePage(){closeSideMenu();showView('home-main');}
+function openTerms(){closeSideMenu();showView('terms-page');window.scrollTo({top:0,behavior:'smooth'});}
 
 function openDetailPage(p){
-  const info=SVC[activeSvc],transferPrice=Math.round(p.price*0.85),guide=MOD_GUIDE[p.mod];
-  closeSideMenu();$('home-main').hidden=true;$('service-page').hidden=true;$('detail-page').hidden=false;
+  const info=SVC[activeSvc],guide=MOD_GUIDE[p.mod];
+  closeSideMenu();showView('detail-page');
   $('dp-banner').style.background=info.bg;
   $('dp-cat').textContent=`${info.cat} · ${activeSvc}`;
   $('dp-title').textContent=p.name;$('dp-sub').textContent=`${p.mod} · ${p.days}`;
   $('dp-mod').textContent=p.mod;$('dp-days').textContent=p.days;
-  $('dp-price').textContent=fmt(transferPrice);$('dp-price-old').textContent=fmt(p.price);
+  $('dp-price').textContent=fmt(p.price);$('dp-transfer').textContent=fmt(p.price*0.85);
   $('dp-mod-desc').textContent=MOD_DESC[p.mod];
   $('dp-includes').innerHTML=guide.inc.map(i=>`<li>${i}</li>`).join('');
   $('dp-excludes').innerHTML=guide.exc.map(e=>`<li>${e}</li>`).join('');
@@ -536,9 +559,9 @@ function renderStoreGrid(){
   const mods=activeMod==='Todas'?Object.keys(MOD_DESC):[activeMod],plans=[];
   mods.forEach(mod=>DUR.forEach(d=>{
     const price=Math.round((base*d.m*MOD_M[mod])/500)*500;
-    plans.push({id:`${full}|${d.label}|${mod}`,name:`${full} ${d.label}`,mod,days:d.days,price,transferPrice:Math.round(price*0.85),delivery:mod==='Recargable'?'Recarga hasta 24 hs':'Entrega inmediata'});
+    plans.push({id:`${full}|${d.label}|${mod}`,name:`${full} ${d.label}`,mod,days:d.days,price,delivery:mod==='Recargable'?'Recarga hasta 24 hs':'Entrega inmediata'});
   }));
-  $('store-grid').innerHTML=plans.map(p=>`<article class="store-card"><div class="store-img" style="background:${info.bg}"><span class="tag">${p.mod}</span><span class="save-tag">Ahorrás 15%</span><span style="font-size:1.15rem;">${full}</span><small style="opacity:.9">${p.days}</small></div><div class="store-body"><span class="store-cat">${info.cat} · ${p.mod}</span><h3 class="store-title">${p.name}</h3><div class="store-avail">● ${p.delivery} · ${p.days}</div><p class="store-desc">${MOD_DESC[p.mod]}</p><div class="store-price-row"><span class="store-price">${fmt(p.transferPrice)}</span><span class="store-old">${fmt(p.price)}</span></div><div class="store-transfer">Ahorrás 15% por transferencia</div><button class="btn-detail" type="button" data-id="${p.id}">Ver detalle</button><button class="btn-cart" type="button" data-id="${p.id}">Agregar al carrito</button></div></article>`).join('');
+  $('store-grid').innerHTML=plans.map(p=>`<article class="store-card"><div class="store-img" style="background:${info.bg}"><span class="tag">${p.mod}</span><span class="save-tag">-15% transf.</span><span style="font-size:1.15rem;">${full}</span><small style="opacity:.9">${p.days}</small></div><div class="store-body"><span class="store-cat">${info.cat} · ${p.mod}</span><h3 class="store-title">${p.name}</h3><div class="store-avail">● ${p.delivery} · ${p.days}</div><p class="store-desc">${MOD_DESC[p.mod]}</p><span class="store-price">${fmt(p.price)}</span><div class="store-transfer">Por transferencia: ${fmt(p.price*0.85)}</div><button class="btn-detail" type="button" data-id="${p.id}">Ver detalle</button><button class="btn-cart" type="button" data-id="${p.id}">Agregar al carrito</button></div></article>`).join('');
   $('store-grid').querySelectorAll('.btn-detail').forEach(b=>{const p=plans.find(x=>x.id===b.dataset.id);b.onclick=()=>openDetailPage(p);});
   $('store-grid').querySelectorAll('.btn-cart').forEach(b=>{const p=plans.find(x=>x.id===b.dataset.id);b.onclick=()=>addCart(p,b);});
 }
@@ -551,20 +574,23 @@ function addCart(p,btn){
 }
 
 function buildSummaryText(){
-  const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0),discount=Math.round(subtotal*0.15),total=subtotal-discount;
+  const transfer=$('pay-transfer').checked;
+  const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0),discount=transfer?Math.round(subtotal*0.15):0,total=subtotal-discount;
   const email=$('recharge-email').value.trim(),hasRecharge=cart.some(x=>x.mod==='Recargable');
   const lines=cart.map(x=>`• ${x.qty}x ${x.name} (${x.mod}, ${x.days} - ${x.mod==='Recargable'?'Recarga hasta 24 hs':'Entrega inmediata'}) — ${fmt(x.price*x.qty)}`);
   const extra=hasRecharge?`\nCorreo para recarga: ${email||'A confirmar por chat'}`:'';
-  const text=`Hola Facundo, quiero pagar y obtener estos servicios en FB Distribuciones (Proveedor: FB Distribuciones):\n\n${lines.join('\n')}\n\nSubtotal: ${fmt(subtotal)}\nAhorro transferencia (15%): -${fmt(discount)}\nTotal transferencia: ${fmt(total)}\nAlias de pago: ${ALIAS}${extra}\nEntrega: Inmediata en todos los servicios; recarga hasta 24 hs.`;
+  const pay=transfer?`Medio de pago: Transferencia\nDescuento (15%): -${fmt(discount)}\nPrecio final: ${fmt(total)}\nAlias de pago: ${ALIAS}`:`Medio de pago: Otro (a coordinar)\nPrecio final: ${fmt(total)}`;
+  const text=`Hola Facundo, quiero pagar y obtener estos servicios en FB Distribuciones (Proveedor: FB Distribuciones):\n\n${lines.join('\n')}\n\nSubtotal: ${fmt(subtotal)}\n${pay}${extra}\nEntrega: Inmediata en todos los servicios; recarga hasta 24 hs.`;
   return {text,subtotal,discount,total};
 }
 
 function renderCart(){
   const qty=cart.reduce((s,x)=>s+x.qty,0),{text,subtotal,discount,total}=buildSummaryText();
-  $('cart').hidden=!qty;$('cart').textContent=`🛒 Carrito (${qty})`;
+  $('cart').hidden=!qty;$('cart').textContent=`🛒 (${qty}) · ${fmt(total)}`;
   $('cart-subtotal').textContent=fmt(subtotal);$('cart-discount').textContent=`-${fmt(discount)}`;$('cart-total').textContent=fmt(total);
+  $('cart-discount-row').style.display=discount?'flex':'none';
   $('recharge-email-wrap').hidden=!cart.some(x=>x.mod==='Recargable');
-  $('cart-list').innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${x.name}</b><br><small>${x.mod} · ${x.mod==='Recargable'?'Hasta 24 hs':'Inmediata'} · ${fmt(Math.round(x.price*0.85))}</small></div><div class="qty"><button type="button" data-d="-1" data-id="${x.id}">-</button><span>${x.qty}</span><button type="button" data-d="1" data-id="${x.id}">+</button></div></div>`).join(''):'<p class="muted">Todavía no agregaste planes.</p>';
+  $('cart-list').innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${x.name}</b><br><small>${x.mod} · ${x.mod==='Recargable'?'Hasta 24 hs':'Inmediata'} · ${fmt(x.price)}</small></div><div class="qty"><button type="button" data-d="-1" data-id="${x.id}">-</button><span>${x.qty}</span><button type="button" data-d="1" data-id="${x.id}">+</button></div></div>`).join(''):'<p class="muted">Todavía no agregaste planes.</p>';
   $('cart-list').querySelectorAll('button').forEach(b=>b.onclick=()=>{const it=cart.find(x=>x.id===b.dataset.id);if(!it)return;it.qty+=Number(b.dataset.d);if(it.qty<=0)cart=cart.filter(x=>x.id!==it.id);saveCart();renderCart();});
   $('cart-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 }
@@ -589,8 +615,10 @@ $('review-send').onclick=()=>{
 
 $('menu-open').onclick=openSideMenu;$('menu-close').onclick=closeSideMenu;$('nav-backdrop').onclick=closeSideMenu;
 $('side-svc-toggle').onclick=()=>{const sub=$('side-service-menu'),open=sub.hidden;sub.hidden=!open;$('side-svc-toggle').setAttribute('aria-expanded',String(open));$('side-svc-arrow').textContent=open?'▴':'▾';};
+$('side-terms').onclick=openTerms;$('terms-back').onclick=closeServicePage;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSideMenu();closeCart();}});
 $('recharge-email').oninput=()=>{saveCart();renderCart();};
+$('pay-transfer').onchange=renderCart;$('pay-other').onchange=renderCart;
 $('copy-summary').onclick=()=>{const {text}=buildSummaryText();navigator.clipboard?.writeText(text);$('copy-summary').textContent='Resumen copiado ✓';setTimeout(()=>$('copy-summary').textContent='Copiar resumen del pedido',1600);};
 document.querySelectorAll('#side-service-menu a').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();openServicePage(a.dataset.service);});
 document.querySelectorAll('.open-svc').forEach(b=>b.onclick=()=>openServicePage(b.closest('.item').dataset.name));
