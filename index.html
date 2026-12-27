@@ -715,27 +715,39 @@ const centro=$('faq-page');
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 centro.querySelector('h2').textContent='Centro de preguntas';
 centro.querySelector('h2').insertAdjacentHTML('afterend',`<p class="cp-sub">Preguntas frecuentes, consultas y reclamos.</p>
-<a class="cp-btn" target="_blank" rel="noopener" href="${wa('Hola, quisiera solicitar atención al cliente.')}">🎧&nbsp; Soporte y atención al cliente</a>
+<a class="cp-btn" target="_blank" rel="noopener" href="${wa('Hola, quisiera solicitar atención al cliente.')}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>Soporte y atención al cliente</a>
 `);
 const card=document.createElement('div');card.className='cp-card';
 card.append(centro.querySelector('h2'),centro.querySelector('.cp-sub'),...centro.querySelectorAll('.cp-btn'),centro.querySelector('.faq-list'));
 centro.append(card);
-centro.insertAdjacentHTML('beforeend',`<a class="cp-wa" target="_blank" rel="noopener" aria-label="WhatsApp" href="${wa('Hola, quiero hacer una consulta.')}">💬</a>`);
+centro.insertAdjacentHTML('beforeend',`<a class="cp-wa" target="_blank" rel="noopener" aria-label="WhatsApp" href="${wa('Hola, quiero hacer una consulta.')}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>`);
 $('asistencia').remove();
 document.head.insertAdjacentHTML('beforeend',`<style>
-#faq-page .cp-card{border:1px solid #46604f;border-radius:24px;background:#161d20;padding:24px 18px;text-align:left}
+#faq-page .cp-card{border:1px solid #e0b64c;border-radius:24px;background:#15181c;padding:24px 18px;text-align:left}
 #faq-page .cp-card h2{margin:0 0 10px;font-size:1.7rem;color:#fff}
-.cp-sub{margin:0 0 20px;color:#b4bdd0}
-.cp-btn{display:block;text-align:center;padding:17px 10px;margin-bottom:12px;border-radius:14px;border:1px solid #363a4b;background:#1b1d29;color:#eef;font-weight:700;text-decoration:none}
+.cp-sub{margin:0 0 20px;color:#cbd5e1}
+.cp-btn{display:block;text-align:center;padding:17px 10px;margin-bottom:12px;border-radius:14px;border:1px solid #2b3038;background:#141414;color:#eef;font-weight:700;text-decoration:none}
 .cp-verde{background:#182a27;border-color:#3b6b55;color:#98e8c0}
 #faq-page .faq-list{margin-top:18px}
-#faq-page .faq-list details{background:#10121d;border:1px solid #2a2e42;border-radius:16px;padding:0 16px;margin:0 0 12px}
+#faq-page .faq-list details{background:#12151a;border:1px solid #2d3542;border-radius:16px;padding:0 16px;margin:0 0 12px}
 #faq-page summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
 #faq-page summary::-webkit-details-marker{display:none}
-#faq-page summary::after{content:"";flex:none;width:8px;height:8px;border:solid #ff8595;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#faq-page summary::after{content:"";flex:none;width:8px;height:8px;border:solid #ff6b76;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #faq-page details[open] summary::after{transform:rotate(225deg)}
 #faq-page details>:last-child{padding-bottom:16px}
-.cp-wa{position:fixed;right:16px;bottom:20px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#17865c;border:1px solid #4cc295;font-size:1.6rem;text-decoration:none;z-index:20}
+.cp-wa{position:fixed;right:16px;bottom:20px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#d92332;color:#fff;border:1px solid #ff6b76;font-size:1.6rem;text-decoration:none;z-index:20}
+</style>`);
+/* Grupo de WhatsApp */
+$('resenas').insertAdjacentHTML('beforebegin',`<section class="section" id="comunidad"><div class="og-card"><div class="og-bell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 21a2 2 0 0 0 3.4 0M3.3 15.3A1 1 0 0 0 4 17h16a1 1 0 0 0 .7-1.7C19.4 14 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.4 6-2.7 7.3"/></svg></div><h2>Ofertas y novedades</h2><p>Seguí a FB Distribuciones en nuestro grupo oficial de WhatsApp para enterarte de nuevos servicios, promociones y actualizaciones.</p><a class="og-btn" target="_blank" rel="noopener" href="https://chat.whatsapp.com/KY9lSFpWa96B6XxwX7b8tC?s=cl&p=a&iam=2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Unirme al grupo</a></div></section>`);
+document.head.insertAdjacentHTML('beforeend',`<style>
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:10px}
+.og-card{border:1px solid #e0b64c;border-radius:24px;padding:28px 18px;text-align:center;background:radial-gradient(circle at 0 0,rgba(217,35,50,.3),transparent 65%),#15181c}
+.og-bell{width:84px;height:84px;margin:0 auto 18px;display:grid;place-items:center;border-radius:28px;background:rgba(217,35,50,.18);border:1px solid #d92332;color:#ff6b76}
+.og-bell .ic{width:40px;height:40px;margin:0}
+.og-card h2{color:#fff}
+.og-card p{color:#cbd5e1;line-height:1.6;margin:0 0 22px}
+.og-btn{display:block;padding:18px 10px;border-radius:14px;background:#d92332;border:1px solid #ff6b76;color:#fff;font-weight:800;text-decoration:none}
+.cp-wa .ic{margin:0;width:28px;height:28px}
 </style>`);
 $('side-faq').textContent='Centro de preguntas';
 document.querySelector('.side-nav a[href="#asistencia"]').remove();
