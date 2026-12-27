@@ -656,6 +656,18 @@ CATALOGO.forEach(s=>{
 
 CATALOGO.filter(s=>s.nombre==='Netflix').forEach(s=>{s.planes=s.planes.filter(p=>p.nombre!=='Estándar con anuncios').map(p=>p.nombre==='Miembro extra'?{...p,nombre:'Extra'}:p);});
 
+/* ===== MÚSICA: Compartido y Privado, un solo "Individual" ===== */
+function precioPlan(s,p,m,d){const base=p.precios?.[m]??p.precio*factorModo(s,m);return Math.round(base*d.factor/500)*500;}
+CATALOGO.filter(s=>MUSICA.includes(s.nombre)&&s.planes?.length).forEach(s=>{
+  const ind=s.planes.filter(p=>/individual/i.test(p.nombre));
+  if(ind.length){
+    const unico={...(ind.find(p=>!/compartido|privado/i.test(p.nombre))||ind[0]),nombre:'Individual',precios:{}};
+    ind.forEach(p=>{const m=/compartido/i.test(p.nombre)?'Compartido':/privado/i.test(p.nombre)?'Privado':'';if(m)unico.precios[m]=p.precio;});
+    s.planes=[unico,...s.planes.filter(p=>!ind.includes(p))];
+  }
+  s.modos=[...new Set(['Compartido','Privado',...(s.modos||[])])];
+});
+
 /* ===== MEJORAS: agregado automáticamente ===== */
 const CON_TARJETA=['Apple TV','Apple Music','Apple One','Nintendo eShop','PlayStation','Valorant','Roblox','Google Play','Free Fire','Xbox','Netflix','Fortnite'];
 const pesos=u=>Math.ceil(u*DOLAR/100)*100;
@@ -911,7 +923,7 @@ document.querySelector('.side-nav a[href="#asistencia"]').remove();
 
 function desde(s){
   const v=[];
-  (s.planes||[]).forEach(p=>ordenarModos(s).forEach(m=>v.push(Math.round(p.precio*DURACIONES[0].factor*factorModo(s,m)/500)*500)));
+  (s.planes||[]).forEach(p=>ordenarModos(s).forEach(m=>v.push(precioPlan(s,p,m,DURACIONES[0]))));
   ['tarjetas','recargas','cuentas'].forEach(k=>(s[k]||[]).forEach(x=>v.push(x.precio)));
   return v.length?Math.min(...v):0;
 }
@@ -981,7 +993,7 @@ function productos(){
     const p=s.planes[plan],out=[];
     (modo==='Todas'?ordenarModos(s):[modo]).forEach(m=>DURACIONES.forEach(d=>out.push({
       id:`${s.nombre}|${p.nombre}|${d.nombre}|${m}`,name:`${s.nombre} ${p.nombre} ${d.nombre}`,tipo:m,medida:d.dias,
-      price:Math.round(p.precio*d.factor*factorModo(s,m)/500)*500,incluye:p.incluye,entrega:MODOS[m].desc,recarga:!!MODOS[m].recarga})));
+      price:precioPlan(s,p,m,d),incluye:p.incluye,entrega:MODOS[m].desc,recarga:!!MODOS[m].recarga})));
     return out;
   }
   const tipo={tarjetas:'Tarjeta de regalo',recargas:'Recarga',cuentas:'Cuenta'}[sec];
@@ -1165,5 +1177,21 @@ cargarResenas();renderCart();
 .detail-guarantee p:last-child{margin-bottom:0!important}
 </style>
 <style>.store-img{text-align:center}.store-img span,#dp-title{text-transform:uppercase}</style>
+<style>
+.svc-card p{display:flex;align-items:center;justify-content:center;align-self:stretch;min-height:var(--alto-desc,0px)}
+.svc-card p span{text-wrap:balance}
+.svc-card p br{display:none!important}
+</style>
+<script>
+/* Todas las descripciones con la misma altura y centradas */
+['svc-grid','top-grid'].forEach(id=>{
+  const g=document.getElementById(id);
+  g.querySelectorAll('.svc-card p').forEach(p=>p.innerHTML='<span>'+p.innerHTML+'</span>');
+  new ResizeObserver(()=>{
+    const h=Math.max(0,...[...g.querySelectorAll('p span')].map(s=>s.offsetHeight));
+    if(h)g.style.setProperty('--alto-desc',h+'px');
+  }).observe(g);
+});
+</script>
 </body>
 </html>
