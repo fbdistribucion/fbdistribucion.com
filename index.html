@@ -788,6 +788,11 @@ ${sel(' .sp-topbar .chip')}{font-size:1rem;padding:10px 16px}
 #faq-page .faq-list details{padding:0 16px}
 #faq-page summary{min-height:56px;padding:10px 0}
 #faq-page .faq-ps{font-size:.95rem;line-height:1.6;padding:16px;text-align:center;margin-top:16px}
+@media(min-width:700px) and (orientation:portrait){
+.vista{max-width:560px;zoom:1.3}
+#wa-page .vista,#acceso-page .vista{zoom:1.55}
+${sel(' .sp-topbar .chip')}{font-size:1.3rem;padding:13px 22px}
+}
 </style>`);
 $('side-faq').textContent='Centro de ayuda';
 document.querySelector('.side-nav a[href="#asistencia"]').remove();
