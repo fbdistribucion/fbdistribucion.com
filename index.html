@@ -1197,37 +1197,11 @@ cargarResenas();renderCart();
   }).observe(g);
 });
 </script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-const auth = getAuth(initializeApp({apiKey:"AIzaSyAVZ3M_fWS3SogwLPdvg_UvviQBudyUmT0",authDomain:"fb-panel-b92aa.firebaseapp.com",projectId:"fb-panel-b92aa",appId:"1:809695685407:web:307fabd23f89dc1fbf9e2a"}));
-const $ = id => document.getElementById(id);
-const FORM = `<button type="button" id="c-google"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="20" height="20">Continuar con Google</button>
-<form id="c-form"><input id="c-email" type="email" placeholder="Correo" autocomplete="username" required>
-<input id="c-pass" type="password" placeholder="Contraseña (mínimo 6)" autocomplete="current-password" minlength="6" required>
-<button class="rojo">Iniciar sesión</button><button type="button" id="c-new">Crear cuenta</button><button type="button" id="c-reset">Olvidé mi contraseña</button></form>
-<button type="button" id="c-out" hidden>Cerrar sesión</button><p id="c-msg" role="status"></p>`;
-const CSS = `<style>.caja input,.caja button{width:100%;box-sizing:border-box;margin-top:10px;padding:12px;border-radius:12px;border:1px solid #2e3440;background:#12151a;color:#fff;font:inherit}
-.caja #c-google{display:flex;justify-content:center;align-items:center;gap:10px;background:#fff;color:#1f1f1f}
-.caja .rojo{background:#d92332;border-color:#ff6b76;font-weight:700}.caja [hidden]{display:none!important}</style>`;
-function activar(alCambiar){
-  const aviso = t => $("c-msg").textContent = t;
-  const fallo = e => aviso({"auth/unauthorized-domain":"Falta autorizar este dominio en Firebase.","auth/email-already-in-use":"Ese correo ya tiene cuenta. Iniciá sesión.","auth/weak-password":"La contraseña necesita al menos 6 caracteres."}[e.code] || "No se pudo. Revisá tus datos e intentá de nuevo.");
-  const datos = () => [auth, $("c-email").value.trim(), $("c-pass").value];
-  $("c-google").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(fallo);
-  $("c-form").onsubmit = e => { e.preventDefault(); signInWithEmailAndPassword(...datos()).catch(fallo); };
-  $("c-new").onclick = () => { if ($("c-form").reportValidity()) createUserWithEmailAndPassword(...datos()).then(r => sendEmailVerification(r.user)).then(() => aviso("Cuenta creada. Revisá tu correo para verificarla.")).catch(fallo); };
-  $("c-reset").onclick = () => { if ($("c-email").value && $("c-email").reportValidity()) sendPasswordResetEmail(auth, $("c-email").value.trim()).then(() => aviso("Si ese correo tiene cuenta, te llegará un enlace. Revisá también spam.")).catch(fallo); else aviso("Escribí tu correo arriba y volvé a tocar el botón."); };
-  $("c-out").onclick = () => signOut(auth).then(() => aviso(""));
-  onAuthStateChanged(auth, u => { $("c-form").hidden = $("c-google").hidden = !!u; $("c-out").hidden = !u; aviso(u ? "Entraste como " + u.email : ""); alCambiar(u); });
-}
-document.body.insertAdjacentHTML("beforeend", CSS + `<style>#cuenta{width:min(360px,92vw);box-sizing:border-box;background:#15181c;color:#fff;border:1px solid #e0b64c;border-radius:18px;padding:20px;text-align:center}#cuenta::backdrop{background:#000b}#entrar{background:none;border:1px solid #e0b64c;color:#fff;border-radius:99px;padding:8px 12px;font:inherit;font-size:.8rem;font-weight:700;white-space:nowrap}</style>
-<dialog id="cuenta" class="caja"><h2>Tu cuenta</h2>${FORM}<button type="button" id="c-close">Cerrar ventana</button></dialog>`);
-document.querySelector(".head-actions").insertAdjacentHTML("afterbegin", '<button type="button" id="entrar">Iniciar sesión</button>');
-document.querySelector(".side-nav").insertAdjacentHTML("beforeend", '<a class="side-link" href="panel.html">Panel administrativo</a>');
-$("entrar").onclick = () => $("cuenta").showModal();
-$("c-close").onclick = () => $("cuenta").close();
-activar(u => $("entrar").textContent = u ? "Mi cuenta" : "Iniciar sesión");
+<!--cuenta-->
+<script>
+document.querySelector(".head-actions").insertAdjacentHTML("afterbegin",'<a href="cuenta.html" style="border:1px solid #e0b64c;color:#fff;border-radius:99px;padding:8px 12px;font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap">Iniciar sesión</a>');
+document.querySelector(".side-nav").insertAdjacentHTML("beforeend",'<a class="side-link" href="cuenta.html?panel">Panel administrativo</a>');
 </script>
+<!--/cuenta-->
 </body>
 </html>
