@@ -914,6 +914,8 @@ openDetail=p=>{
  else if(sec==='cuentas'||svc.nombre==='GTA'){info='Le damos acceso a una cuenta para iniciar sesión y jugar.';entrega='Enviamos los datos de acceso una vez confirmado el pago.';}
  else if(p.tipo==='Recargable'){info='Se activa sobre su propia cuenta, por eso le vamos a pedir los datos de acceso.';entrega='La recarga puede demorar hasta 24 horas.';}
  else{info=MODOS[p.tipo]?.desc||'Suscripción por el período elegido.';entrega='Enviamos el acceso o la activación una vez confirmado el pago.';}
+ /* Spotify compartido */
+ if(svc.nombre==='Spotify'&&p.tipo==='Compartido'&&p.id.split('|')[1]==='Individual')info='La suscripción se comparte con otros usuarios, dado que corresponde a un plan familiar.';
  const que=QUE[categorias(svc)[0]]||'servicio digital';
  $('dp-includes').insertAdjacentHTML('beforeend',[`${svc.nombre}: ${que[0].toUpperCase()+que.slice(1)}.`,`Usted eligió: ${p.name}.`,info,'La coordinación y el soporte son por WhatsApp.'].map(x=>`<li>${x}</li>`).join(''));
  document.querySelector('.detail-guarantee p:nth-child(2)').innerHTML=`<b style="color:#39d98a">Entrega:</b> Depende de su medio de pago. Si paga a través de la página web, recibirá su servicio automáticamente, con excepción de la modalidad <b>Recargable</b>. Si paga por transferencia, coordinaremos la entrega por WhatsApp.${sec==='recargas'||p.tipo==='Recargable'?' '+entrega:''}`;
