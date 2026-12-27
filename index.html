@@ -877,6 +877,19 @@ renderService=()=>{renderTxt();
  if(svc.nombre==='GTA'&&$('sp-sections').children[0])$('sp-sections').children[0].textContent='Versiones';
  if(svc.nombre==='Roblox'&&sec==='recargas')document.querySelectorAll('.store-avail').forEach(e=>e.textContent='● Se acredita en 7 días aprox.');};
 
+/* GTA: se elige la versión y después el dispositivo (del más nuevo al más viejo); Recargas va al final */
+const ORDEN_DISP=['PS5','PS4','PS3','Xbox Series X|S','Xbox One','Xbox 360','Nintendo Switch','PC','Android','iPhone / iPad'];
+let dispGta='PS5';
+const dispDe=()=>ORDEN_DISP.filter(d=>svc.planes[plan].dur.some(x=>x[0]===d));
+const dispActual=()=>{const l=dispDe();return l.includes(dispGta)?dispGta:l[0];};
+const prodDisp=productos;
+productos=()=>svc.nombre==='GTA'&&sec==='planes'?prodDisp().filter(x=>x.medida===dispActual()):prodDisp();
+const renderDisp=renderService;
+renderService=()=>{renderDisp();
+ if(svc.nombre!=='GTA')return;
+ chips('sp-sections',[...dispDe().map(d=>[d,d]),['recargas','Recargas']],sec==='recargas'?'recargas':dispActual(),v=>{if(v==='recargas')sec='recargas';else{sec='planes';dispGta=v;}});
+};
+
 /* Descripciones detalladas con método de entrega */
 const QUE={ia:'herramienta de inteligencia artificial',streaming:'servicio de entretenimiento',musica:'servicio de música',diseno:'herramienta de diseño y productividad',juegos:'producto para videojuegos',tarjetas:'saldo digital'};
 const detalleBase=openDetail;
