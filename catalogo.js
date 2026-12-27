@@ -1,5 +1,5 @@
 // VERSIÓN 2
-// URL de tu Apps Script para las reseñas (termina en /exec)
+// URL de su Apps Script para las reseñas (termina en /exec)
 const RESENAS_URL='';
 
 // "precio" de cada plan = 1 mes. Los factores calculan el resto.
@@ -11,8 +11,8 @@ const DURACIONES=[
 ];
 const MODOS={
   'Compartido':{factor:1,desc:'Cuenta compartida con otros usuarios. Los límites de uso se comparten y los beneficios personales (créditos de API, almacenamiento o regalos) no están incluidos.'},
-  'Privado':{factor:1.65,desc:'Cuenta exclusiva para vos, sin acceso al correo vinculado.'},
-  'Recargable':{factor:2.1,recarga:true,desc:'Activamos el plan en tu propia cuenta. Puede demorar hasta 24 horas.'},
+  'Privado':{factor:1.65,desc:'Cuenta exclusiva para usted, sin acceso al correo vinculado.'},
+  'Recargable':{factor:2.1,recarga:true,desc:'Activamos el plan en su propia cuenta. Puede demorar hasta 24 horas.'},
   'Acceso Completo':{factor:2.5,desc:'Cuenta con nuestro correo y acceso completo.'}
 };
 const IA=['Compartido','Privado','Recargable','Acceso Completo'];
@@ -22,7 +22,7 @@ const COLORES={ia:['#1e1b4b','#6366f1'],'diseno apps':['#831843','#ec4899'],apps
 const S=(cat,nombre,desc,planes,extra={})=>({cat,nombre,desc,planes,modos:IA,color:COLORES[cat],icono:nombre.slice(0,2).toUpperCase(),...extra});
 const T=(montos=[10,15,20,25,50,100])=>montos.map(m=>({monto:'USD '+m,precio:m*100}));
 const G=texto=>({tarjetas:T(),infoTarjeta:texto.split('|')});
-const SALDO=(que)=>[5,10,20,50].map(m=>({nombre:`${que} USD ${m}`,precio:m*100,incluye:[`${que} por USD ${m}`,'Se acredita en tu cuenta','El consumo depende del modelo que uses']}));
+const SALDO=(que)=>[5,10,20,50].map(m=>({nombre:`${que} USD ${m}`,precio:m*100,incluye:[`${que} por USD ${m}`,'Se acredita en su cuenta','El consumo depende del modelo que use']}));
 
 // Planes con Individual / Compartido / Dúo / Familiar
 function fam(beneficios,{duo=true,cupos=6}={}){
@@ -170,7 +170,7 @@ S('streaming','Netflix','Series y películas.',[
   P('Estándar','Full HD|2 pantallas a la vez|Sin anuncios|Descargas en 2 dispositivos'),
   P('Premium','4K con HDR|4 pantallas a la vez|Audio espacial|Descargas en 6 dispositivos'),
   P('Miembro extra','Cuenta propia para alguien fuera del hogar|1 pantalla|Depende de un plan Estándar o Premium')
-],G('Saldo para Netflix|La región debe coincidir con la de tu cuenta')),
+],G('Saldo para Netflix|La región debe coincidir con la de su cuenta')),
 S('streaming','Disney+','Disney, Pixar, Marvel, Star Wars y más.',[
   P('Estándar con anuncios','Full HD|2 pantallas|Con anuncios'),
   P('Estándar','Full HD|2 pantallas|Sin anuncios|Descargas'),
@@ -251,7 +251,7 @@ const TARJETAS=['Roblox','Fortnite','Minecraft','Call of Duty','Diablo IV','Stea
 [...new Set([...Object.keys(RECARGAS),...CUENTAS])].forEach(j=>{
   const m=RECARGAS[j];
   CATALOGO.push(S('juegos',j,'Juego: '+[m&&'recargas',CUENTAS.includes(j)&&'cuentas',TARJETAS.includes(j)&&'tarjetas'].filter(Boolean).join(', ')+'.',undefined,{
-    recargas:m&&['chico','mediano','grande'].map((t,i)=>({nombre:`${m}: paquete ${t}`,precio:(i+1)*1000,incluye:[`${m} para ${j}`,'Cantidad exacta a confirmar por WhatsApp','Necesitamos tu ID o datos de la cuenta']})),
+    recargas:m&&['chico','mediano','grande'].map((t,i)=>({nombre:`${m}: paquete ${t}`,precio:(i+1)*1000,incluye:[`${m} para ${j}`,'Cantidad exacta a confirmar por WhatsApp','Necesitamos su ID o los datos de su cuenta']})),
     cuentas:CUENTAS.includes(j)?[{nombre:'Cuenta',precio:1000,incluye:[`Cuenta de ${j}`,'Nivel y contenido a confirmar por WhatsApp']}]:undefined,
     tarjetas:TARJETAS.includes(j)?T([10,20,25,50,100]):undefined,
     infoTarjeta:[`Saldo oficial para ${j}`,'La región y la plataforma deben coincidir']
