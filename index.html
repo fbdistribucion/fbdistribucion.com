@@ -916,6 +916,8 @@ openDetail=p=>{
  else{info=MODOS[p.tipo]?.desc||'Suscripción por el período elegido.';entrega='Enviamos el acceso o la activación una vez confirmado el pago.';}
  /* Spotify compartido */
  if(svc.nombre==='Spotify'&&p.tipo==='Compartido'&&p.id.split('|')[1]==='Individual')info='La suscripción se comparte con otros usuarios, dado que corresponde a un plan familiar.';
+ /* Spotify duo */
+ if(svc.nombre==='Spotify'&&/d[uú]o/i.test(p.id.split('|')[1]))info='Cuenta exclusiva para usted y para quien desee incluir en su plan, sin acceso al correo vinculado.';
  const que=QUE[categorias(svc)[0]]||'servicio digital';
  $('dp-includes').insertAdjacentHTML('beforeend',[`${svc.nombre}: ${que[0].toUpperCase()+que.slice(1)}.`,`Usted eligió: ${p.name}.`,info,'La coordinación y el soporte son por WhatsApp.'].map(x=>`<li>${x}</li>`).join(''));
  document.querySelector('.detail-guarantee p:nth-child(2)').innerHTML=`<b style="color:#39d98a">Entrega:</b> Depende de su medio de pago. Si paga a través de la página web, recibirá su servicio automáticamente, con excepción de la modalidad <b>Recargable</b>. Si paga por transferencia, coordinaremos la entrega por WhatsApp.${sec==='recargas'||p.tipo==='Recargable'?' '+entrega:''}`;
