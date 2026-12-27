@@ -812,6 +812,23 @@ ${sel(' .sp-topbar .chip')}{font-size:.9rem;padding:9px 15px}
 /* Celular en "Sitio de escritorio" */
 @media(min-width:700px) and (orientation:portrait){.vista,#wa-page .vista,#acceso-page .vista{zoom:1.35}}
 </style>`);
+/* Planes primero, después las modalidades */
+$('sp-sections').before($('sp-plans'));
+const renderOrden=renderService;
+renderService=()=>{renderOrden();if(svc.fijos)chips('sp-plans',svc.planes.map((p,i)=>[i,p.nombre]),sec==='planes'?plan:null,v=>{sec='planes';plan=v;});};
+
+/* Barra lateral: de más conocido a menos conocido */
+const FAMA=['Netflix','YouTube','Disney+','Prime Video','HBO Max','Apple TV','Paramount+','Crunchyroll','Twitch','ViX','DAZN','Rakuten TV','Cinemark','Ticketmaster',
+'Spotify','YouTube Music','Apple Music','Deezer','Apple One','Tidal','Anghami','Qobuz',
+'PlayStation','Xbox','Nintendo eShop','Roblox','Fortnite','Minecraft','Free Fire','GTA 5','Call of Duty','EA SPORTS FC','League of Legends','Pokémon GO','Steam','Clash of Clans','Clash Royale','Call of Duty: Mobile','PUBG Mobile','Valorant','Brawl Stars','Genshin Impact','Apex Legends',
+'ChatGPT','Gemini','Claude','Grok','DeepSeek','Perplexity','Midjourney','Suno','Google Veo','Runway','Adobe Firefly','Kling AI','Stable Diffusion','HeyGen',
+'Canva','Microsoft Office','CapCut','Acrobat','Adobe Express','Figma AI','Google Play'];
+setTimeout(()=>{
+ const menuS=$('side-service-menu'),grupos={};let actualG;
+ [...menuS.children].forEach(e=>{if(e.classList.contains('side-group'))grupos[e.textContent]=actualG={t:e,l:[]};else actualG.l.push(e);});
+ const puesto=a=>{const i=FAMA.indexOf(a.textContent);return i<0?999:i;};
+ ['Inteligencia Artificial','Streaming','Música','Juegos','Diseño','Tarjetas de regalo'].forEach(n=>{const g=grupos[n];if(g)menuS.append(g.t,...g.l.sort((a,b)=>puesto(a)-puesto(b)));});
+},0);
 $('side-faq').textContent='Centro de ayuda';
 document.querySelector('.side-nav a[href="#asistencia"]').remove();
 
