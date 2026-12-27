@@ -820,8 +820,8 @@ renderService=()=>{renderOrden();if(svc.fijos)chips('sp-plans',svc.planes.map((p
 /* Barra lateral: de más conocido a menos conocido */
 const FAMA=['Netflix','YouTube','Disney+','Prime Video','HBO Max','Apple TV','Paramount+','Crunchyroll','Twitch','ViX','DAZN','Rakuten TV','Cinemark','Ticketmaster',
 'Spotify','YouTube Music','Apple Music','Deezer','Apple One','Tidal','Anghami','Qobuz',
-'PlayStation','Xbox','Nintendo eShop','Roblox','Fortnite','Minecraft','Free Fire','GTA 5','Call of Duty','EA SPORTS FC','League of Legends','Pokémon GO','Steam','Clash of Clans','Clash Royale','Call of Duty: Mobile','PUBG Mobile','Valorant','Brawl Stars','Genshin Impact','Apex Legends',
-'ChatGPT','Gemini','Claude','Grok','DeepSeek','Perplexity','Midjourney','Suno','Google Veo','Runway','Adobe Firefly','Kling AI','Stable Diffusion','HeyGen',
+'PlayStation','Xbox','Nintendo eShop','Roblox','Fortnite','Minecraft','Free Fire','GTA','Call of Duty','EA SPORTS FC','League of Legends','Pokémon GO','Steam','Clash of Clans','Clash Royale','Call of Duty: Mobile','PUBG Mobile','Valorant','Brawl Stars','Genshin Impact','Apex Legends',
+'ChatGPT','Gemini','Claude','Grok','DeepSeek','ElevenLabs','Codex','Lovable','MiriCanvas','Perplexity','Midjourney','Suno','Google Veo','Runway','Adobe Firefly','Kling AI','Stable Diffusion','HeyGen',
 'Canva','Microsoft Office','CapCut','Acrobat','Adobe Express','Figma AI','Google Play'];
 setTimeout(()=>{
  const menuS=$('side-service-menu'),grupos={};let actualG;
@@ -829,6 +829,50 @@ setTimeout(()=>{
  const puesto=a=>{const i=FAMA.indexOf(a.textContent);return i<0?999:i;};
  ['Inteligencia Artificial','Streaming','Música','Juegos','Diseño','Tarjetas de regalo'].forEach(n=>{const g=grupos[n];if(g)menuS.append(g.t,...g.l.sort((a,b)=>puesto(a)-puesto(b)));});
 },0);
+/* Steam: cuentas, recargas y tarjetas */
+const JUEGOS_STEAM=['Cyberpunk 2077','EA Sports FC 26','Battlefield 6','Modern Warfare 4','Call of Duty: Black Ops 7','Resident Evil Requiem','Rust','Stardew Valley Standard Edition','ARC Raiders','Dead by Daylight','Palworld','Escape from Tarkov','Euro Truck Simulator 2','Diablo IV','Civilization VII','DayZ Standard Edition','PEAK','Subnautica 2','Marathon',"Don't Starve Together",'Ready or Not','The Outer Worlds 2','RV There Yet?','Dispatch','Escape from Duckov'];
+upsert('Steam',{nuevo:true,desc:'Cuentas, recargas y tarjetas.',cuentas:JUEGOS_STEAM.map(n=>({nombre:n,precio:1000,incluye:[`Cuenta de Steam con ${n}`]})),recargas:saldo('Steam',[5,10,20,50,100]),tarjetas:giftc('Steam',[10,20,25,50,100])});
+
+/* GTA: versión y plataforma */
+const vers=(nombre,dur)=>({nombre,incluye:[`Cuenta con ${nombre}`],dur});
+const gta=CATALOGO.find(x=>x.nombre==='GTA 5');
+if(gta)Object.assign(gta,{nombre:'GTA',nuevo:true,fijos:true,modos:[],cuentas:[],desc:'Cuentas y recargas.',planes:[
+ vers('GTA San Andreas',[['PC','PC',19.99],['PS5','PS5',19.99]]),
+ vers('GTA 5',[['PC','PC',29.99],['PS5','PS5',29.99]]),
+ vers('GTA 6',[['PS5','PS5',79.99]])]});
+const prodGta=productos;
+productos=()=>prodGta().map(x=>svc.nombre==='GTA'&&sec==='planes'?{...x,tipo:'Cuenta'}:x);
+
+/* IA nuevas */
+const ia=(n,icono,color,planes)=>upsert(n,{icono,color,cat:['ia'],nuevo:true,modos:[...ORDEN_MODOS],desc:'Planes de inteligencia artificial.',planes:planes.map(([nombre,u,que])=>({nombre,precio:pesos(u),incluye:[que]}))});
+ia('ElevenLabs','11',['#111111','#6b7280'],[['Starter',6,'Voces con IA: 30.000 créditos por mes.'],['Creator',22,'Voces con IA: 121.000 créditos por mes.'],['Pro',99,'Voces con IA: 600.000 créditos por mes.'],['Scale',299,'1,8 millones de créditos y 3 usuarios.']]);
+ia('Lovable','L',['#be185d','#f97316'],[['Pro',25,'Creación de webs y apps con IA.'],['Business',50,'Creación de apps con IA, para equipos.']]);
+ia('Codex','CX',['#111827','#10b981'],[['Plus',20,'Agente de programación de OpenAI, incluido en ChatGPT Plus.'],['Pro 5x',100,'Cinco veces más uso de Codex que Plus.'],['Pro 20x',200,'Veinte veces más uso de Codex que Plus.']]);
+ia('MiriCanvas','M',['#0ea5e9','#6366f1'],[['Pro',10,'Diseño de piezas gráficas con plantillas e IA.']]);
+CATALOGO.forEach(s=>{if(!s.fijos&&s.planes)s.planes=[...s.planes].sort((a,b)=>a.precio-b.precio);});
+
+/* Roblox y GTA: textos en la lista */
+const renderTxt=renderService;
+renderService=()=>{renderTxt();
+ if(svc.nombre==='GTA'&&$('sp-sections').children[0])$('sp-sections').children[0].textContent='Cuentas';
+ if(svc.nombre==='Roblox'&&sec==='recargas')document.querySelectorAll('.store-avail').forEach(e=>e.textContent='● Se acredita en 7 días aprox.');};
+
+/* Descripciones detalladas con método de entrega */
+const QUE={ia:'herramienta de inteligencia artificial',streaming:'servicio de entretenimiento',musica:'servicio de música',diseno:'herramienta de diseño y productividad',juegos:'producto para videojuegos',tarjetas:'saldo digital'};
+const detalleBase=openDetail;
+openDetail=p=>{
+ detalleBase(p);
+ let info,entrega;
+ if(sec==='tarjetas'){info='Es un código digital de un solo uso: revisá la región de tu cuenta antes de comprar.';entrega='Te enviamos el código y lo canjeás en la plataforma oficial.';}
+ else if(sec==='recargas'&&svc.nombre==='Roblox'){info='Tenés que crear un Game Pass y nosotros lo compramos por la cantidad de Robux que quieras. Roblox cobra una comisión del 30% que no cubrimos: recibís el 70%. Si querés cubrirla, tenés que comprar más (para recibir 1.000, unos 1.430).';entrega='Los Robux se acreditan alrededor de una semana después de la compra.';}
+ else if(sec==='recargas'){info='La recarga se aplica sobre tu propia cuenta: envianos los datos o el ID que correspondan.';entrega='La recarga puede demorar hasta 24 horas.';}
+ else if(sec==='cuentas'||svc.nombre==='GTA'){info='Te damos acceso a una cuenta para iniciar sesión y jugar.';entrega='Enviamos los datos de acceso una vez confirmado el pago.';}
+ else if(p.tipo==='Recargable'){info='Se activa sobre tu propia cuenta, por eso te vamos a pedir los datos de acceso.';entrega='La recarga puede demorar hasta 24 horas.';}
+ else{info=MODOS[p.tipo]?.desc||'Suscripción por el período elegido.';entrega='Enviamos el acceso o la activación una vez confirmado el pago.';}
+ const que=QUE[categorias(svc)[0]]||'servicio digital';
+ $('dp-includes').insertAdjacentHTML('beforeend',[`${svc.nombre}: ${que}.`,`Elegiste: ${p.name} (${p.medida}).`,info,`Método de entrega: ${entrega}`,'La coordinación y el soporte son por WhatsApp.'].map(x=>`<li>${x}</li>`).join(''));
+ document.querySelector('.detail-guarantee p:nth-child(2)').innerHTML=`<b style="color:#39d98a">Entrega:</b> ${entrega}`;
+};
 $('side-faq').textContent='Centro de ayuda';
 document.querySelector('.side-nav a[href="#asistencia"]').remove();
 
