@@ -1057,4 +1057,67 @@ $('review-send').onclick=async()=>{
     resenas.unshift({servicio:detalle,nombre,estrellas:rating,comentario});renderReviews();
     $('review-service').value='';cargarPlanes();$('review-name').value='';$('review-text').value='';$('review-count').textContent='0 / 1000';rating=0;stars();
     msg.textContent='¡Gracias! Tu reseña ya está publicada.';
-  }catch(_){msg.textContent='No se pudo publicar
+  }catch(_){msg.textContent='No se pudo publicar. Intentá de nuevo.';}
+  $('review-send').disabled=false;
+};
+
+$('menu-open').onclick=()=>menu(true);$('menu-close').onclick=$('nav-backdrop').onclick=()=>menu(false);
+$('side-home').onclick=$('back-home').onclick=$('terms-back').onclick=$('faq-back').onclick=goHome;
+$('brand-home').onclick=e=>{e.preventDefault();goHome();};
+$('side-svc-toggle').onclick=()=>{const sub=$('side-service-menu');sub.hidden=!sub.hidden;$('side-svc-arrow').textContent=sub.hidden?'▾':'▴';};
+$('side-terms').onclick=()=>{menu(false);showView('terms-page');top0();};
+$('side-faq').onclick=()=>{menu(false);showView('faq-page');top0();};
+document.querySelectorAll('.home-nav').forEach(a=>a.onclick=()=>{menu(false);showView('home-main');});
+$('back-to-service').onclick=()=>{showView('service-page');top0();};
+$('cart').onclick=()=>drawer(true);$('cart-close').onclick=$('cart-backdrop').onclick=()=>drawer(false);
+const copiar=(b,t,label)=>{navigator.clipboard?.writeText(t);b.textContent='Copiado ✓';setTimeout(()=>b.textContent=label,1600);};
+['copy-alias','dp-copy-alias'].forEach(id=>$(id).onclick=()=>copiar($(id),ALIAS,'Copiar alias'));
+$('copy-summary').onclick=()=>copiar($('copy-summary'),resumen().text,'Copiar resumen del pedido');
+$('recharge-email').oninput=()=>{saveCart();renderCart();};
+$('pay-transfer').onchange=$('pay-other').onchange=renderCart;
+
+/* Acceso autorizado: una sola clave para todos. Acá se guarda cifrada; al cambiarla, la anterior deja de servir */
+const CLAVE_CIFRADA='59279341ea59fbf34025024596b670b6df2c9f80e71b9ad19aea71ba43b083fc';
+const ACCESO_KEY='fb_acceso';
+const cifrar=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const leerAcceso=()=>{try{return localStorage.getItem(ACCESO_KEY)||'';}catch(_){return '';}};
+const guardarAcceso=c=>{try{c?localStorage.setItem(ACCESO_KEY,c):localStorage.removeItem(ACCESO_KEY);}catch(_){}};
+function mostrarAcceso(ok){
+  $('codigos').hidden=$('side-codigos').hidden=!ok;
+  $('acceso-clave').hidden=$('acceso-entrar').hidden=ok;$('acceso-salir').hidden=!ok;
+  $('acceso-texto').textContent=ok?'Su acceso está activo en este dispositivo.':'Sección exclusiva para clientes y revendedores autorizados. Ingrese la clave que le entregamos.';
+}
+$('acceso-entrar').onclick=async()=>{
+  const clave=$('acceso-clave').value.trim(),msg=$('acceso-msg');
+  if(!clave){msg.textContent='Ingrese su clave.';return;}
+  if(await cifrar(clave)!==CLAVE_CIFRADA){msg.textContent='La clave no es válida.';return;}
+  guardarAcceso(CLAVE_CIFRADA);mostrarAcceso(true);$('acceso-clave').value='';msg.textContent='';
+  showView('home-main');$('codigos').scrollIntoView({behavior:'smooth'});
+};
+$('acceso-clave').onkeydown=e=>{if(e.key==='Enter')$('acceso-entrar').click();};
+$('acceso-salir').onclick=()=>{guardarAcceso('');mostrarAcceso(false);$('acceso-msg').textContent='Acceso cerrado en este dispositivo.';};
+$('side-acceso').onclick=()=>{menu(false);showView('acceso-page');top0();};
+$('acceso-back').onclick=goHome;
+mostrarAcceso(leerAcceso()===CLAVE_CIFRADA);
+
+function filtrar(){const q=$('search').value.toLowerCase();document.querySelectorAll('.item').forEach(el=>{const s=CATALOGO[el.dataset.i];el.hidden=!((f==='todos'||categorias(s).includes(f))&&s.nombre.toLowerCase().includes(q));});}
+$('search').oninput=filtrar;
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));filtrar();});
+
+const end=new Date('2027-01-25T23:59:59-03:00');
+function tick(){const t=Math.max(0,end-Date.now()),v={d:t/864e5,h:t/36e5%24,m:t/6e4%60,sec:t/1e3%60};for(const k in v){if($(k))$(k).textContent=Math.floor(v[k]);}if(!t){$('count').textContent='La oferta finalizó';$('promo').hidden=true;}}
+setInterval(tick,1000);tick();
+const flakes=[...Array(7)].map(()=>{const e=document.createElement('span');e.className='flake';e.textContent='❄';e.style.left=Math.random()*98+'vw';e.style.animationDuration=7+Math.random()*8+'s';e.style.animationDelay=-Math.random()*10+'s';return document.body.appendChild(e);});
+/* Nieve de la portada */
+const portada=$('oferta');
+$('nieve').innerHTML=[...Array(26)].map(()=>{const t=2+Math.random()*4;return `<i style="left:${Math.random()*100}%;width:${t}px;height:${t}px;opacity:${.3+Math.random()*.6};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*16}s"></i>`;}).join('');
+const medirPortada=()=>{if(!portada.offsetWidth)return;portada.style.setProperty('--alto',portada.offsetHeight+20+'px');};
+medirPortada();new ResizeObserver(medirPortada).observe(portada);
+let on=true;$('snow').onclick=()=>{on=!on;portada.classList.toggle('quieto',!on);flakes.forEach(e=>e.hidden=!on);$('snow').textContent=on?'Pausar efectos':'Activar efectos';};
+$('year').textContent=new Date().getFullYear();
+showView('home-main');
+cargarResenas();renderCart();
+})();
+  </script>
+</body>
+</html>
