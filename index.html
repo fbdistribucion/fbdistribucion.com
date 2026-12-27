@@ -711,12 +711,32 @@ const descBase=window.describir;
 if(descBase)window.describir=(p,s,x)=>s.nuevo?{intro:`${p.name}. Incluye:`,incluye:p.incluye}:descBase(p,s,x);
 
 /* ===== CENTRO DE PREGUNTAS (Asistencia + Preguntas frecuentes) ===== */
-const centro=$('faq-page'),asis=$('asistencia');
+const centro=$('faq-page');
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 centro.querySelector('h2').textContent='Centro de preguntas';
-const caja=document.createElement('div');caja.className='centro-asis';
-caja.append(asis.querySelector('.notice'),asis.querySelector('.contact-whatsapp'));
-centro.querySelector('h2').after(caja);asis.remove();
-document.head.insertAdjacentHTML('beforeend','<style>.centro-asis{margin:0 0 14px}.centro-asis .button{display:block;margin:10px 0;padding:15px;border-radius:14px;border:1px solid #3b7a5a;background:#15291f;color:#8fe6bb;font-weight:700;text-decoration:none}</style>');
+centro.querySelector('h2').insertAdjacentHTML('afterend',`<p class="cp-sub">Preguntas frecuentes, consultas y reclamos.</p>
+<a class="cp-btn" target="_blank" rel="noopener" href="${wa('Hola, quisiera solicitar atención al cliente.')}">🎧&nbsp; Soporte y atención al cliente</a>
+`);
+const card=document.createElement('div');card.className='cp-card';
+card.append(centro.querySelector('h2'),centro.querySelector('.cp-sub'),...centro.querySelectorAll('.cp-btn'),centro.querySelector('.faq-list'));
+centro.append(card);
+centro.insertAdjacentHTML('beforeend',`<a class="cp-wa" target="_blank" rel="noopener" aria-label="WhatsApp" href="${wa('Hola, quiero hacer una consulta.')}">💬</a>`);
+$('asistencia').remove();
+document.head.insertAdjacentHTML('beforeend',`<style>
+#faq-page .cp-card{border:1px solid #46604f;border-radius:24px;background:#161d20;padding:24px 18px;text-align:left}
+#faq-page .cp-card h2{margin:0 0 10px;font-size:1.7rem;color:#fff}
+.cp-sub{margin:0 0 20px;color:#b4bdd0}
+.cp-btn{display:block;text-align:center;padding:17px 10px;margin-bottom:12px;border-radius:14px;border:1px solid #363a4b;background:#1b1d29;color:#eef;font-weight:700;text-decoration:none}
+.cp-verde{background:#182a27;border-color:#3b6b55;color:#98e8c0}
+#faq-page .faq-list{margin-top:18px}
+#faq-page .faq-list details{background:#10121d;border:1px solid #2a2e42;border-radius:16px;padding:0 16px;margin:0 0 12px}
+#faq-page summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
+#faq-page summary::-webkit-details-marker{display:none}
+#faq-page summary::after{content:"";flex:none;width:8px;height:8px;border:solid #ff8595;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#faq-page details[open] summary::after{transform:rotate(225deg)}
+#faq-page details>:last-child{padding-bottom:16px}
+.cp-wa{position:fixed;right:16px;bottom:20px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#17865c;border:1px solid #4cc295;font-size:1.6rem;text-decoration:none;z-index:20}
+</style>`);
 $('side-faq').textContent='Centro de preguntas';
 document.querySelector('.side-nav a[href="#asistencia"]').remove();
 
